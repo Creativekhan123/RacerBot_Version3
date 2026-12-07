@@ -280,13 +280,13 @@
 
     var leftBumper = new THREE.Mesh(new THREE.BoxGeometry(5.2, 5.0, 0.42), mountMat);
     leftBumper.position.set(4.25, 0, 0.05);
-    leftBumper.rotation.y = 0.72;
+    leftBumper.rotation.y = Math.PI / 4;
     leftBumper.castShadow = true;
     grp.add(leftBumper);
 
     var rightBumper = new THREE.Mesh(new THREE.BoxGeometry(5.2, 5.0, 0.42), mountMat);
     rightBumper.position.set(-4.25, 0, 0.05);
-    rightBumper.rotation.y = -0.72;
+    rightBumper.rotation.y = -Math.PI / 4;
     rightBumper.castShadow = true;
     grp.add(rightBumper);
 
@@ -325,7 +325,8 @@
     var yellowRimMat = new THREE.MeshStandardMaterial({
       color: 0xfacc15,
       roughness: 0.36,
-      metalness: 0.06
+      metalness: 0.06,
+      side: THREE.DoubleSide
     });
     var outer = new THREE.Mesh(new THREE.CylinderGeometry(2.25, 2.25, 2.40, 28, 1, true), yellowRimMat);
     outer.rotation.x = Math.PI / 2;
@@ -767,7 +768,7 @@
     var meshTex = makeUltrasonicMeshTexture();
     var faceMat = new THREE.MeshStandardMaterial({ map: meshTex, roughness: 0.4, metalness: 0.6 });
 
-    [-1.25, 1.25].forEach(function (xOff) {
+    [-1.38, 1.38].forEach(function (xOff) {
       var cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 1.15, 22), chromeMat);
       cyl.rotation.x = Math.PI / 2;
       cyl.position.set(xOff, 0, 0.62);
@@ -877,7 +878,8 @@
       roughness: 0.78,
       metalness: 0.05,
       bumpMap: batGripBump,
-      bumpScale: 0.22
+      bumpScale: 0.22,
+      side: THREE.DoubleSide
     });
 
     var motors = [];
@@ -1004,11 +1006,11 @@
       m3Screws.push(sc);
     });
 
-    // 6. Three HC-SR04 Ultrasonic Sensors seated on the 3D-Printed Cobalt Blue Front Mount (@ Y = 6.40)
+    // 6. Three HC-SR04 Ultrasonic Sensors centered inside the 3D-Printed Cobalt Blue Front Mount holes (Y = 7.10 cm)
     var sensorConfigs = [
-      { key: 'left',   pos: new THREE.Vector3( 4.30, 6.40, 6.85), yaw:  0.72 },
-      { key: 'center', pos: new THREE.Vector3( 0.00, 6.40, 8.85), yaw:  0.00 },
-      { key: 'right',  pos: new THREE.Vector3(-4.30, 6.40, 6.85), yaw: -0.72 }
+      { key: 'left',   pos: new THREE.Vector3( 4.21, 7.10, 6.83), yaw:  Math.PI / 4 },
+      { key: 'center', pos: new THREE.Vector3( 0.00, 7.10, 8.57), yaw:  0.00 },
+      { key: 'right',  pos: new THREE.Vector3(-4.21, 7.10, 6.83), yaw: -Math.PI / 4 }
     ];
     var sensors = {};
     sensorConfigs.forEach(function (sc) {

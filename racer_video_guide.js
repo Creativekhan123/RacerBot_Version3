@@ -221,31 +221,31 @@
     {
       s: 230, e: 236, ch: 7, sfx: 'powerup',
       caption: '<strong>LIVE DEMO — Clear Path:</strong> All 3 sensors read clear (&ge;17 cm). Robot launches forward at full speed <strong>motorControl(255, 255)</strong>!',
-      voice: 'Upload the code, switch on the LiPo battery, and watch it race! Path ahead is clear, so all four wheels sprint at full PWM 255!',
+      voice: 'Once the code is uploaded, place the robot on the floor and slide the rear 18650 battery holder switch to ON. Since the path ahead is clear, all four BO wheels roll forward smoothly at PWM 255!',
       panel: { type: 'telemetry' }
     },
     {
       s: 236, e: 242, ch: 7, sfx: 'alert',
       caption: '<strong>LEFT OBSTACLE (&lt;17 cm):</strong> Left radar flashes amber! Arduino executes <strong>motorControl(200, 0)</strong> to pivot cleanly right.',
-      voice: 'Left obstacle detected under seventeen centimeters! Left wheels drive while right wheels brake, pivoting smoothly right!',
+      voice: 'Now a barrier appears on the left within seventeen centimeters. The left ultrasonic alert triggers and Arduino runs motorControl 200 comma 0, pivoting cleanly to the right!',
       panel: { type: 'telemetry' }
     },
     {
       s: 242, e: 248, ch: 7, sfx: 'alert',
       caption: '<strong>RIGHT OBSTACLE (&lt;17 cm):</strong> Right radar flashes amber! Arduino executes <strong>motorControl(0, 255)</strong> to pivot cleanly left.',
-      voice: 'Now a barrier on the right under seventeen centimeters! Right wheels surge to 255, carving a crisp left turn!',
+      voice: 'Next, the right sensor spots an obstacle under seventeen centimeters. The Arduino pivots the robot cleanly to the left with motorControl 0 comma 255!',
       panel: { type: 'telemetry' }
     },
     {
       s: 248, e: 255, ch: 7, sfx: 'alert',
       caption: '<strong>FRONT WALL (&lt;15 cm):</strong> Center radar flashes RED! Compares Left (72 cm) &gt; Right (19 cm) → steers into the open left lane!',
-      voice: 'Dead-end wall straight ahead under fifteen centimeters! The Arduino compares left and right space, finds wide clearance on the left, and turns straight into the escape lane!',
+      voice: 'Now a wall blocks the front path below fifteen centimeters while the right corner is also closed. Comparing sensors, Arduino sees wider open space on the left and turns straight into the clear lane!',
       panel: { type: 'telemetry' }
     },
     {
       s: 255, e: 260, ch: 7, sfx: 'fanfare',
       caption: '<strong>COURSE COMPLETE!</strong> You now know every part, wire, and line of code. Scroll below to download CAD files &amp; start building!',
-      voice: 'Finish line crossed! You now know every part, connection, and line of code. Grab the STL files and Arduino sketch below and build your own Autonomous Racer Robot!',
+      voice: 'And across the finish arch! You have now seen every component, mechanical fit, wire connection, and code block of Version 3. Scroll down to download the STL, DXF, and Arduino sketch to build your own!',
       panel: { type: 'telemetry' }
     }
   ];
@@ -281,7 +281,7 @@
     {
       title: '3. Differential 4WD Motor Control',
       lines: [
-        [27, 'void motor1(int speed) { // Left 2x N20', false],
+        [27, 'void motor1(int speed) { // Left 2x BO', false],
         [28, '  if (speed > 0) {', true],
         [29, '    digitalWrite(IN1, LOW);', true],
         [30, '    analogWrite(IN2, speed); // Forward', true],
@@ -358,7 +358,7 @@
         var a = new Audio();
         a.preload = 'auto';
         if (!isFileProto) a.crossOrigin = 'anonymous';
-        a.volume = (key === 'chime' || key === 'fanfare') ? 0.34 : 0.28;
+        a.volume = (key === 'chime' || key === 'fanfare') ? 0.12 : 0.0;
         a.src = sfxManifest[key];
         sfxPool[key] = a;
       });
@@ -366,7 +366,9 @@
 
     function trigger(kind) {
       if (!enabled) return;
-      var clip = sfxPool[kind] || sfxPool.chime;
+      // Only allow subtle gentle chapter chimes/fanfare so machine clicks/beeps never interrupt the teacher
+      if (kind !== 'chime' && kind !== 'fanfare') return;
+      var clip = sfxPool[kind];
       if (clip) {
         attachAudioElement(clip);
         try {
@@ -416,7 +418,7 @@
     function pickFallbackVoice() {
       if (!synth) return;
       var voices = synth.getVoices() || [];
-      var prefs = ['Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Microsoft Guy', 'Samantha', 'Daniel', 'en-US', 'en-GB'];
+      var prefs = ['Microsoft Prabhat', 'Microsoft Neerja', 'en-IN', 'Ravi', 'Heera', 'Google US English', 'Microsoft Aria', 'Samantha', 'en-US', 'en-GB'];
       for (var p = 0; p < prefs.length; p++) {
         for (var i = 0; i < voices.length; i++) {
           if (voices[i].name.indexOf(prefs[p]) !== -1 || voices[i].lang.indexOf(prefs[p]) !== -1) {
@@ -580,10 +582,10 @@
       var isChapterStart = (i === 0) || (BEATS[i].ch !== BEATS[i - 1].ch);
       var isChapterEnd   = (i === BEATS.length - 1) || (BEATS[i].ch !== BEATS[i + 1].ch);
 
-      // Lead-in breath so chapter chimes / mechanical clicks land cleanly BEFORE the teacher speaks
-      var leadIn = isChapterStart ? 0.55 : 0.18;
-      // Natural human breathing gap after each sentence, slightly longer at the end of a chapter
-      var tailPause = isChapterEnd ? 1.05 : 0.68;
+      // Lead-in breath so chapter chimes land cleanly BEFORE the teacher speaks
+      var leadIn = isChapterStart ? 0.65 : 0.25;
+      // Generous 2-4 second calm classroom pause after each explained point/topic
+      var tailPause = isChapterEnd ? 3.5 : 2.2;
 
       var slot = Number((leadIn + rawDur + tailPause).toFixed(2));
       BEATS[i].s = Number(cursor.toFixed(2));
@@ -749,12 +751,12 @@
     // Align beat/chapter timing to exact ElevenLabs studio MP3 durations if present
     var manifestBeats = syncTimelineWithManifest();
     var durShort = fmtTime(TOTAL_DURATION);
-    var voiceLabel = manifestBeats ? 'Studio Human Teacher Voice' : 'Voiceover + Captions';
+    var voiceLabel = manifestBeats ? 'Indian English Teacher Voice' : 'Voiceover + Captions';
 
     // Update page-level duration pill & Hero CTA button if present
     var durPill = document.querySelector('.rvg-duration-pill');
     if (durPill) {
-      durPill.innerHTML = '<span class="rvg-duration-dot"></span> ' + durShort + ' &bull; 8 Chapters &bull; ' + (manifestBeats ? 'Studio Teacher Voice' : 'Interactive 3D');
+      durPill.innerHTML = '<span class="rvg-duration-dot"></span> ' + durShort + ' &bull; 8 Chapters &bull; ' + (manifestBeats ? 'Indian English Teacher' : 'Interactive 3D');
     }
     var heroCta = document.querySelector('.hero-video-cta');
     if (heroCta) {
@@ -784,10 +786,10 @@
       '    <div class="rvg-poster-overlay" id="rvgPoster">',
       '      <span class="rvg-poster-badge">&#127916; Interactive 3D Guided Video &bull; ' + durShort + '</span>',
       '      <div class="rvg-poster-title">Build &amp; Master the Autonomous Racer Bot</div>',
-      '      <div class="rvg-poster-sub">Watch all 14 parts, real 3D CAD assembly, color-coded pin wiring, Arduino code walkthrough &amp; live obstacle avoidance — pause and orbit the 3D robot anytime!</div>',
+      '      <div class="rvg-poster-sub">Watch all 13 parts, real 3D CAD assembly, color-coded pin wiring, Arduino code walkthrough &amp; live obstacle avoidance — pause and orbit the 3D robot anytime!</div>',
       '      <button type="button" class="rvg-big-play-btn" id="rvgBigPlay">&#9654; Play 3D Video Guide (' + durShort + ')</button>',
       '      <div class="rvg-poster-chips">',
-      '        <span class="rvg-poster-chip">14 Components</span>',
+      '        <span class="rvg-poster-chip">13 Components</span>',
       '        <span class="rvg-poster-chip">Real 3D CAD Assembly</span>',
       '        <span class="rvg-poster-chip">D2–D12 Pin-by-Pin Wiring</span>',
       '        <span class="rvg-poster-chip">Live Code Sync</span>',
@@ -1287,7 +1289,7 @@
           robot.setSonarVisual('center', true, 18, t, 0x38bdf8);
           robot.setSonarVisual('right', true, 16, t, 0x38bdf8);
           callouts = [
-            { pos: new THREE.Vector3(0, 8.2, 8.9), text: '3× HC-SR04 + 3D Front Mount', color: '#38bdf8' },
+            { pos: new THREE.Vector3(0, 8.6, 8.57), text: '3× HC-SR04 + 3D Front Mount', color: '#38bdf8' },
             { pos: new THREE.Vector3(0, 6.2, 2.35), text: 'Arduino UNO (Front-Center)', color: '#10b981' },
             { pos: new THREE.Vector3(7.8, 3.6, 4.65), text: '4WD Yellow BO Wheels', color: '#facc15' }
           ];
@@ -1309,7 +1311,7 @@
           state.camPosGoal.set(-16, 15.5, 22);
           state.camLookGoal.set(1.5, 4.4, 9.0);
           callouts = [
-            { pos: new THREE.Vector3(0, 8.4, 8.9), text: alert ? 'OBSTACLE < 15 cm!' : '40 kHz SONAR', color: alert ? '#ef4444' : '#38bdf8' }
+            { pos: new THREE.Vector3(0, 8.8, 8.57), text: alert ? 'OBSTACLE < 15 cm!' : '40 kHz SONAR', color: alert ? '#ef4444' : '#38bdf8' }
           ];
         } else {
           // Sense -> Think -> Act clean hero angle
@@ -1478,7 +1480,7 @@
         ].forEach(function (entry) {
           var s = robot.sensors[entry[0]];
           s.group.visible = c3 > entry[2];
-          s.group.position.copy(s.group.userData.target).addScaledVector(s.group.userData.outward, 7.5 * (1 - entry[1]));
+          s.group.position.copy(s.group.userData.target).addScaledVector(s.group.userData.outward, -3.8 * (1 - entry[1]));
         });
 
         // Dynamic Camera Tracking Each Assembly Zone!
@@ -1511,9 +1513,9 @@
             robot.setSonarVisual('right', true, 12, t, 0x38bdf8);
           }
           callouts = [
-            { pos: new THREE.Vector3(4.3, 7.8, 6.85), text: 'Left HC-SR04', color: '#38bdf8' },
-            { pos: new THREE.Vector3(0, 8.0, 8.85), text: 'Center HC-SR04', color: '#10b981' },
-            { pos: new THREE.Vector3(-4.3, 7.8, 6.85), text: 'Right HC-SR04', color: '#f97316' }
+            { pos: new THREE.Vector3(4.21, 8.6, 6.83), text: 'Left HC-SR04', color: '#38bdf8' },
+            { pos: new THREE.Vector3(0, 8.6, 8.57), text: 'Center HC-SR04', color: '#10b981' },
+            { pos: new THREE.Vector3(-4.21, 8.6, 6.83), text: 'Right HC-SR04', color: '#f97316' }
           ];
         }
       }
@@ -1551,17 +1553,17 @@
         } else if (c4 < 15) {
           callouts = [
             { pos: robot.pinMap.ard.D2.clone().add(new THREE.Vector3(0, 1.0, 0)), text: 'D2 TRIG / D3 ECHO', color: '#3b82f6' },
-            { pos: new THREE.Vector3(4.3, 7.8, 6.85), text: 'LEFT HC-SR04', color: '#06b6d4' }
+            { pos: new THREE.Vector3(4.21, 8.6, 6.83), text: 'LEFT HC-SR04', color: '#06b6d4' }
           ];
         } else if (c4 < 22) {
           callouts = [
             { pos: robot.pinMap.ard.D4.clone().add(new THREE.Vector3(0, 1.0, 0)), text: 'D4 TRIG / D5 ECHO', color: '#22c55e' },
-            { pos: new THREE.Vector3(0, 8.0, 8.85), text: 'CENTER HC-SR04', color: '#eab308' }
+            { pos: new THREE.Vector3(0, 8.6, 8.57), text: 'CENTER HC-SR04', color: '#eab308' }
           ];
         } else {
           callouts = [
             { pos: robot.pinMap.ard.D6.clone().add(new THREE.Vector3(0, 1.0, 0)), text: 'D6 TRIG / D7 ECHO', color: '#f97316' },
-            { pos: new THREE.Vector3(-4.3, 7.8, 6.85), text: 'RIGHT HC-SR04', color: '#a855f7' }
+            { pos: new THREE.Vector3(-4.21, 8.6, 6.83), text: 'RIGHT HC-SR04', color: '#a855f7' }
           ];
         }
       }
@@ -1743,11 +1745,11 @@
         state.camLookGoal.set(tele.x + fwdX * 6 + 3.5, 4.2, tele.z + fwdZ * 6);
 
         if (tele.dC < 15) {
-          callouts = [{ pos: new THREE.Vector3(0, 8.4, 9.2), text: 'FRONT ' + tele.dC.toFixed(0) + 'cm → COMPARE L/R!', color: '#ef4444' }];
+          callouts = [{ pos: new THREE.Vector3(0, 8.8, 8.57), text: 'FRONT ' + tele.dC.toFixed(0) + 'cm → COMPARE L/R!', color: '#ef4444' }];
         } else if (tele.dL < 17) {
-          callouts = [{ pos: new THREE.Vector3(4.3, 8.2, 6.85), text: 'LEFT ' + tele.dL.toFixed(0) + 'cm → TURN RIGHT', color: '#f59e0b' }];
+          callouts = [{ pos: new THREE.Vector3(4.21, 8.6, 6.83), text: 'LEFT ' + tele.dL.toFixed(0) + 'cm → TURN RIGHT', color: '#f59e0b' }];
         } else if (tele.dR < 17) {
-          callouts = [{ pos: new THREE.Vector3(-4.3, 8.2, 6.85), text: 'RIGHT ' + tele.dR.toFixed(0) + 'cm → TURN LEFT', color: '#f59e0b' }];
+          callouts = [{ pos: new THREE.Vector3(-4.21, 8.6, 6.83), text: 'RIGHT ' + tele.dR.toFixed(0) + 'cm → TURN LEFT', color: '#f59e0b' }];
         } else if (c8 > 25.5) {
           callouts = [{ pos: new THREE.Vector3(0, 8.8, 0), text: '🏁 100% AUTONOMOUS VICTORY!', color: '#10b981' }];
         }
