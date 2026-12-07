@@ -2026,10 +2026,10 @@
   </script>
   <!-- Interactive 3D Video Guide Stylesheet -->
   <link rel="stylesheet" href="racer_video_guide.css">
-  <!-- Preload 3D Model Asset -->
-  <link rel="preload" href="3D_Models/AutonomousRacerBot.glb" as="fetch" type="model/gltf-binary" crossorigin>
-  <link rel="preload" href="3D_Models/motor_clamp.glb" as="fetch" type="model/gltf-binary" crossorigin>
-  <link rel="preload" href="3D_Models/Original_Robojunkies_wheel.glb" as="fetch" type="model/gltf-binary" crossorigin>
+  <!-- Preload 3D Model Assets -->
+  <link rel="preload" href="3D_Models/front_part.glb" as="fetch" type="model/gltf-binary" crossorigin>
+  <link rel="preload" href="3D_Models/arduino_uno.glb" as="fetch" type="model/gltf-binary" crossorigin>
+  <link rel="preload" href="3D_Models/l298n.glb" as="fetch" type="model/gltf-binary" crossorigin>
   <!-- Google model-viewer for Interactive 3D Model Inspection -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <script type="module">
@@ -2083,20 +2083,20 @@
     <section id="overview">
       <div class="hero">
         <div class="hero-image">
-          <img src="Automonus_racer_Bot_v2.jpg" alt="Autonomous Racer Robot v2 — 4WD with L298N and N20 Motors" loading="eager">
+          <img src="Autonomous Racer Robot Poster.png?v=2" alt="Autonomous Racer Robot v3 — 4WD MDF Chassis with 18650 Li-Ion Power, BO Motors and Yellow BO Wheels" loading="eager">
         </div>
         <div class="hero-text">
-          <span class="tag">Robotics Project &middot; 4WD Edition</span>
+          <span class="tag">Robotics Project &middot; Version 3 (MDF &amp; BO Motor Edition)</span>
           <h1>Autonomous Racer Robot</h1>
-          <p class="subtitle">Also known as: <strong>Fork Robot (4WD Edition)</strong></p>
-          <p class="desc">This robot uses an Arduino UNO, three forward ultrasonic sensors, an L298N dual H-bridge motor driver module, and four 300 RPM N20 micro gear motors to detect obstacles and navigate automatically.</p>
+          <p class="subtitle">Also known as: <strong>Fork Robot (MDF + BO 4WD Edition)</strong></p>
+          <p class="desc">This robot uses an Arduino UNO, three forward ultrasonic sensors in a custom 3D-printed front mount, an L298N dual H-bridge motor driver module, four BO DC gear motors mounted underneath the laser-cut MDF chassis via metal L-clamps with yellow BO wheels, and two DMEGC 18650 Li-Ion cells in an enclosed switched holder to detect obstacles and navigate automatically.</p>
           <div class="badges">
             <span class="badge">Arduino UNO</span>
-            <span class="badge">3 Ultrasonic Sensors</span>
-            <span class="badge">4 N20 Motors (300 RPM)</span>
+            <span class="badge">3 Ultrasonic Sensors + 3D Mount</span>
+            <span class="badge">4 BO Motors &amp; Yellow Wheels</span>
             <span class="badge">L298N Motor Driver</span>
-            <span class="badge">7.4V LiPo Power</span>
-            <span class="badge">4WD All-Wheel Drive</span>
+            <span class="badge">2&times; 18650 Li-Ion + Switch</span>
+            <span class="badge">Laser-Cut MDF Chassis</span>
           </div>
           <button type="button" class="hero-video-cta" onclick="scrollToVideoAndPlay()">
             <span>&#9654;</span> Watch Interactive 3D Video Guide (4:20)
@@ -2111,14 +2111,14 @@
         <h2>&#127916; Interactive 3D Build, Wiring &amp; Code Video Guide</h2>
         <span class="rvg-duration-pill"><span class="rvg-duration-dot"></span> 4:20 &bull; 8 Chapters &bull; Interactive 3D</span>
       </div>
-      <p>Watch the entire Autonomous Racer Robot come together in 3D &mdash; all 14 components, step-by-step mechanical assembly, pin-by-pin ultrasonic &amp; L298N wiring, live Arduino code sync, and an autonomous obstacle course run. Pause and drag anytime to inspect any screw or wire up close!</p>
+      <p>Watch the entire Autonomous Racer Robot (Version 3) come together in 3D &mdash; all 13 components, under-MDF BO motors with steel L-clamps, 2&times; 18650 Li-Ion switched power holder, 3D-printed ultrasonic mount, pin-by-pin wiring, live Arduino code sync, and an autonomous obstacle course run. Pause and drag anytime to inspect any wire up close!</p>
       <div id="racerVideoGuideMount"></div>
     </section>
 
     <!-- SECTION 2: COMPONENTS -->
     <section id="components">
       <h2>Required Components</h2>
-      <p>Everything needed to build the Autonomous Racer Robot.</p>
+      <p>Everything needed to build the Autonomous Racer Robot (Version 3 &mdash; MDF &amp; BO Motor Edition).</p>
       <div style="overflow-x:auto">
         <table class="comp-table">
           <thead>
@@ -2147,91 +2147,84 @@
             </tr>
             <tr>
               <td>3</td>
-              <td>Orange 7.4V 850mAh 2S LiPo Battery</td>
-              <td>Rechargeable high-discharge 2S LiPo pack (30C/60C)</td>
-              <td>1</td>
-              <td class="price">&#8377;500 &ndash; &#8377;750</td>
+              <td>DMEGC INR18650-29E 3.7V 2900mAh Li-Ion Battery</td>
+              <td>High-capacity 18650 cylindrical Li-Ion cells wired in 2S series (7.4V nominal, 2900mAh)</td>
+              <td>2</td>
+              <td class="price">&#8377;220 &ndash; &#8377;350 each</td>
             </tr>
             <tr>
               <td>4</td>
+              <td>18650 &times; 2 Battery Holder with Cover &amp; ON/OFF Switch</td>
+              <td>Enclosed dual-18650 series case with sliding protective cover and built-in ON/OFF slide switch</td>
+              <td>1</td>
+              <td class="price">&#8377;60 &ndash; &#8377;110</td>
+            </tr>
+            <tr>
+              <td>5</td>
               <td>L298N Motor Driver Module</td>
               <td>Dual H-Bridge motor driver board (2A per channel)</td>
               <td>1</td>
               <td class="price">&#8377;150 &ndash; &#8377;300</td>
             </tr>
             <tr>
-              <td>5</td>
-              <td>N20 Micro DC Gear Motors</td>
-              <td>300 RPM micro metal reduction gear motors (4WD)</td>
+              <td>6</td>
+              <td>1:48 BO DC Gear Motors (Strong Magnet &amp; EMC)</td>
+              <td>Single-axis 1:48 BO geared DC motors with black strong-magnet EMC noise suppression</td>
               <td>4</td>
-              <td class="price">&#8377;120 &ndash; &#8377;250 each</td>
+              <td class="price">&#8377;70 &ndash; &#8377;130 each</td>
             </tr>
             <tr>
-              <td>6</td>
+              <td>7</td>
+              <td>BO Motor Metal L-Bracket Clamps</td>
+              <td>Galvanized steel L-bracket clamps to bolt all 4 BO motors underneath the MDF deck</td>
+              <td>4</td>
+              <td class="price">&#8377;20 &ndash; &#8377;40 each</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Yellow BO Wheels</td>
+              <td>65 mm yellow 5-spoke plastic rim with high-grip black rubber tire</td>
+              <td>4</td>
+              <td class="price">&#8377;35 &ndash; &#8377;65 each</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>MDF 4WD Robot Chassis Platform</td>
+              <td>Laser-cut 125 &times; 180 mm wooden MDF baseplate with mounting slots for BO motors &amp; electronics</td>
+              <td>1</td>
+              <td class="price">&#8377;150 &ndash; &#8377;300</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>3D-Printed Ultrasonic Sensor Mount</td>
+              <td>Custom 3D-printed 3-way angled holder (Left, Center, Right) for 3&times; HC-SR04 sensors</td>
+              <td>1</td>
+              <td class="price">&#8377;80 &ndash; &#8377;150 (3D printed)</td>
+            </tr>
+            <tr>
+              <td>11</td>
               <td>Multi-Color Jumper Wires</td>
               <td>Male-to-male &amp; male-to-female DuPont interconnect wires</td>
               <td>As required</td>
               <td class="price">&#8377;50 &ndash; &#8377;100</td>
             </tr>
             <tr>
-              <td>7</td>
-              <td>Cricket Bat Grip (Wheel Tire Sleeve)</td>
-              <td>High-traction octopus texture rubber tire wrap for wheels</td>
-              <td>1</td>
-              <td class="price">&#8377;80 &ndash; &#8377;150</td>
-            </tr>
-            <tr>
-              <td>8</td>
+              <td>12</td>
               <td>Double-Sided Tape</td>
-              <td>Heavy-duty acrylic/foam adhesive mounting tape (battery &amp; sensor mounting)</td>
+              <td>Heavy-duty acrylic/foam adhesive mounting tape (battery holder &amp; module mounting)</td>
               <td>1 Roll</td>
               <td class="price">&#8377;100 &ndash; &#8377;200</td>
             </tr>
             <tr>
-              <td>9</td>
-              <td>4WD Robot Chassis Platform</td>
-              <td>Custom 3D-printed chassis baseplate with angled sensor bumper (<code>AutonomousRacerBot.stl</code>)</td>
-              <td>1</td>
-              <td class="price">&#8377;250 &ndash; &#8377;500 (3D printed)</td>
-            </tr>
-            <tr>
-              <td>10</td>
-              <td>Wheel 3D model &times;4</td>
-              <td>Custom 3D-printable drive wheels with N20 D-shaft hub (<code>Original Robojunkies.step</code>)</td>
-              <td>4</td>
-              <td class="price">&#8377;40 &ndash; &#8377;100 (4&times; 3D printed)</td>
-            </tr>
-            <tr>
-              <td>11</td>
-              <td>3D-Printed Motor Mounting Clamps</td>
-              <td>Custom 3D-printable brackets to clamp 4&times; micro gear motors onto chassis (<code>motor clamp.stl</code>)</td>
-              <td>4</td>
-              <td class="price">&#8377;40 &ndash; &#8377;100 (4&times; 3D printed)</td>
-            </tr>
-            <tr>
-              <td>12</td>
-              <td>M2 &times; 10mm Socket Head Cap Bolts</td>
-              <td>Stainless steel 304 Allen socket head cap screws for motor clamps</td>
-              <td>8&ndash;12</td>
-              <td class="price">&#8377;30 &ndash; &#8377;60 (pack)</td>
-            </tr>
-            <tr>
               <td>13</td>
-              <td>Stainless steel hex nuts &times;3</td>
-              <td>EasyMech M2 stainless steel hexagonal lock nuts</td>
+              <td>M3 &times; 10mm Mounting Screws &amp; Nuts</td>
+              <td>M3 fasteners for securing Arduino UNO, L298N, BO motor clamps, and 3D sensor mount to MDF chassis</td>
               <td>As required</td>
-              <td class="price">&#8377;30 &ndash; &#8377;60 (pack)</td>
-            </tr>
-            <tr>
-              <td>14</td>
-              <td>M3 &times; 10mm Hex CSK Screws &times;3</td>
-              <td>Grade 10.9 high-tensile black oxide Allen countersunk screws (Dia. 3mm, Length 10mm)</td>
-              <td>3</td>
-              <td class="price">&#8377;15 &ndash; &#8377;30</td>
+              <td class="price">&#8377;30 &ndash; &#8377;60</td>
             </tr>
             <tr class="total-row">
               <td colspan="4"><strong>Approximate Project Total</strong></td>
-              <td class="price"><strong>&#8377;2,495 &ndash; &#8377;4,450</strong></td>
+              <td class="price"><strong>&#8377;2,220 &ndash; &#8377;3,960</strong></td>
             </tr>
           </tbody>
         </table>
@@ -2341,43 +2334,85 @@
         </div>
 
 
-        <!-- CARD 3: Orange 7.4V 850mAh 2S LiPo Battery -->
+        <!-- CARD 3: DMEGC INR18650-29E Li-Ion Battery x2 -->
         <div class="comp-card" id="card-c3">
           <div class="comp-card-media" onclick="toggleComp('c3')">
             <img class="comp-img-large"
-              src="battery.jpg"
-              alt="Orange 7.4V 850mAh 2S LiPo Battery" loading="lazy">
-            <span class="comp-badge">Power &middot; 7.4V LiPo 2S</span>
+              src="DMEGC Lithium Battery.png"
+              alt="DMEGC INR18650-29E 3.7V 2900mAh Li-Ion Battery Cells" loading="lazy">
+            <span class="comp-badge">Power &middot; 2&times; 18650 Li-Ion</span>
           </div>
           <div class="comp-card-body">
             <div class="comp-header-row" onclick="toggleComp('c3')">
               <div>
-                <h3 class="comp-name">Orange 7.4V 850mAh 2S LiPo Battery</h3>
-                <div class="comp-subtitle">High-Discharge Lithium Polymer Battery Pack</div>
+                <h3 class="comp-name">DMEGC INR18650-29E Li-Ion &times;2</h3>
+                <div class="comp-subtitle">3.7V 2900mAh Rechargeable Cells (7.4V Series)</div>
               </div>
               <button class="toggle-btn" id="btn-c3" onclick="event.stopPropagation();toggleComp('c3')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Lightweight, high-current rechargeable 2S LiPo battery supplying consistent 7.4V nominal power to the 4WD drive motors and the onboard electronics.</p>
+            <p class="comp-desc">Two high-capacity DMEGC INR18650-29E lithium-ion cells wired in series inside our switched holder to deliver 7.4V nominal (8.4V charged) for long obstacle-avoidance runs.</p>
             <div class="comp-tags">
-              <span class="spec-tag">7.4V (2S Nominal)</span>
-              <span class="spec-tag">850 mAh Capacity</span>
-              <span class="spec-tag">30C / 60C Burst</span>
-              <span class="spec-tag">Rechargeable LiPo</span>
-              <span class="spec-tag">JST-XH Balance Lead</span>
+              <span class="spec-tag">3.7V / Cell (7.4V 2S)</span>
+              <span class="spec-tag">2900 mAh Capacity</span>
+              <span class="spec-tag">18650 Form Factor</span>
+              <span class="spec-tag">Rechargeable Li-Ion</span>
+              <span class="spec-tag">High Cycle Life</span>
             </div>
             <div class="comp-details" id="c3">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>A 2-cell (2S) Lithium Polymer battery pack delivering 7.4V nominal (8.4V fully charged) with an 850mAh capacity and high discharge rate (30C continuous, 60C burst).</p>
+                <p>Industrial-grade DMEGC 18650 lithium-ion cylindrical cells rated at 3.7V nominal and 2900mAh capacity each. Two cells in series supply ~7.4V (8.4V at full charge).</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>Far superior to heavy 9V alkaline blocks. Delivers high instantaneous current without voltage sag when all four N20 gear motors reverse or accelerate rapidly during sharp obstacle avoidance maneuvers.</p>
+                <p>Massive 2900mAh runtime compared to small 850mAh packs, zero voltage sag when driving all four BO gear motors, and easy drop-in swapping via the covered 18650 holder.</p>
               </div>
             </div>
 
-            <a class="buy-btn" href="https://robu.in/product/orange-850mah-2s-30c-60c-lithium-polymer-battery-pack-lipo/" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn" href="https://robu.in/product/dmegc-inr18650-29e-3-7v-2900mah-li-ion-battery/" target="_blank" rel="noopener noreferrer">
+              <span class="buy-btn-icon">&#128722;</span> Buy on Robu.in
+            </a>
+          </div>
+        </div>
+
+
+        <!-- CARD 3B: 18650 x 2 Battery Holder with Cover & ON/OFF Switch -->
+        <div class="comp-card" id="card-c3b">
+          <div class="comp-card-media" onclick="toggleComp('c3b')">
+            <img class="comp-img-large"
+              src="Battery Holder with Switch.png"
+              alt="18650 x 2 Battery Holder with Protective Cover and ON/OFF Switch" loading="lazy">
+            <span class="comp-badge">Power &middot; Switched Case</span>
+          </div>
+          <div class="comp-card-body">
+            <div class="comp-header-row" onclick="toggleComp('c3b')">
+              <div>
+                <h3 class="comp-name">18650 &times; 2 Holder with Switch</h3>
+                <div class="comp-subtitle">Enclosed Dual-Cell Box with Cover &amp; ON/OFF Slide Switch</div>
+              </div>
+              <button class="toggle-btn" id="btn-c3b" onclick="event.stopPropagation();toggleComp('c3b')"
+                aria-label="Toggle details">Details &#9662;</button>
+            </div>
+            <p class="comp-desc">Enclosed matte-black ABS case holding two 18650 cells in series with heavy-duty red/black power leads, a protective sliding lid, and an integrated ON/OFF switch.</p>
+            <div class="comp-tags">
+              <span class="spec-tag">Fits 2&times; 18650 Cells</span>
+              <span class="spec-tag">7.4V Series Output</span>
+              <span class="spec-tag">Built-In ON/OFF Switch</span>
+              <span class="spec-tag">Enclosed Protective Lid</span>
+            </div>
+            <div class="comp-details" id="c3b">
+              <div class="comp-detail-box">
+                <h4>What is it?</h4>
+                <p>A rugged 2-slot 18650 battery box with nickel-plated spring contacts wired in series, pre-soldered Red (+) / Black (&minus;) wire leads, a snap-in cover, and a side ON/OFF power switch.</p>
+              </div>
+              <div class="comp-detail-box">
+                <h4>Why do we use it?</h4>
+                <p>Lets you power down the entire robot safely with one flick of a switch without unplugging wires from the L298N screw terminals, while protecting both 18650 cells neatly at the rear of the MDF deck.</p>
+              </div>
+            </div>
+
+            <a class="buy-btn" href="https://robu.in/product/18650-x-2-battery-holder-with-cover-and-on-off-switch/" target="_blank" rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Robu.in
             </a>
           </div>
@@ -2402,7 +2437,7 @@
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
             <p class="comp-desc">Amplifies low-current logic signals from the Arduino to control speed and direction of
-              the four N20 DC motors via two H-bridge channels.</p>
+              the four BO DC gear motors via two H-bridge channels.</p>
             <div class="comp-tags">
               <span class="spec-tag">2A Peak per Channel</span>
               <span class="spec-tag">5V&ndash;35V Motor Power</span>
@@ -2430,47 +2465,87 @@
         </div>
 
 
-        <!-- CARD 5: N20 DC Gear Motors x4 -->
+        <!-- CARD 5: BO DC Gear Motors x4 -->
         <div class="comp-card" id="card-c5">
           <div class="comp-card-media" onclick="toggleComp('c5')">
             <img class="comp-img-large"
-              src="M20_Motor.jpg"
-              alt="N20 DC Micro Metal Gear Motors" loading="lazy">
-            <span class="comp-badge">Actuators &middot; 4WD Propulsion</span>
+              src="BO_Motors.png"
+              alt="1:48 Single-Axis Strong Magnet EMC BO DC Gear Motors" loading="lazy">
+            <span class="comp-badge">Actuators &middot; 4WD BO Motors</span>
           </div>
           <div class="comp-card-body">
             <div class="comp-header-row" onclick="toggleComp('c5')">
               <div>
-                <h3 class="comp-name">N20 DC Gear Motors &times;4</h3>
-                <div class="comp-subtitle">300 RPM Micro Metal Gear Motors</div>
+                <h3 class="comp-name">BO DC Gear Motors &times;4</h3>
+                <div class="comp-subtitle">1:48 Single-Axis Strong Magnet &amp; EMC BO Motors</div>
               </div>
               <button class="toggle-btn" id="btn-c5" onclick="event.stopPropagation();toggleComp('c5')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Four micro metal gear motors provide robust all-wheel drive (4WD) traction and responsive differential steering for agile obstacle racing.</p>
+            <p class="comp-desc">Four strong-magnet 1:48 BO DC gear motors with black EMC interference-suppression capacitors mounted underneath the laser-cut MDF deck using steel L-clamps.</p>
             <div class="comp-tags">
-              <span class="spec-tag">N20 Micro Motor</span>
-              <span class="spec-tag">300 RPM Gearbox</span>
-              <span class="spec-tag">All-Metal Gears</span>
-              <span class="spec-tag">4WD Configuration</span>
-              <span class="spec-tag">Compact &amp; Quiet</span>
+              <span class="spec-tag">1:48 Gear Ratio</span>
+              <span class="spec-tag">Single-Axis Shaft</span>
+              <span class="spec-tag">Strong Magnet + EMC</span>
+              <span class="spec-tag">Under-MDF Mount</span>
+              <span class="spec-tag">3V&ndash;12V Operating</span>
             </div>
             <div class="comp-details" id="c5">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>High-precision micro DC motors integrated with an all-metal reduction gearbox that trades high motor
-                  speed for high wheel torque in an ultra-compact form factor.</p>
+                <p>Single-axis 1:48 reduction BO geared DC motors featuring a strong-magnet 130-size motor with built-in black EMC cap to suppress electrical noise that could reset the Arduino.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>Four 300 RPM motors provide exceptional traction and quick differential steering response, giving
-                  the robot agile maneuvering in tight indoor spaces.</p>
+                <p>Delivers smooth, high-torque 4WD propulsion while mounted cleanly underneath the MDF base via L-clamps so the top deck stays completely open for Arduino, L298N, and 18650 batteries.</p>
               </div>
             </div>
 
-            <a class="buy-btn" href="https://robu.in/product/n20-6v-300-rpm-micro-metal-gear-motor/" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn" href="https://robu.in/product/1a48-bo-motor-single-axis-black-strong-magnet-emc/" target="_blank" rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Robu.in
             </a>
+          </div>
+        </div>
+
+
+        <!-- CARD 5B: BO Motor Metal L-Bracket Clamps x4 -->
+        <div class="comp-card" id="card-c6b">
+          <div class="comp-card-media" onclick="toggleComp('c6b')">
+            <img class="comp-img-large"
+              src="bo_clamp.svg"
+              alt="BO Motor Metal L-Bracket Clamps (Under-MDF Mount)" loading="lazy">
+            <span class="comp-badge">Hardware &middot; Motor Clamps &times;4</span>
+          </div>
+          <div class="comp-card-body">
+            <div class="comp-header-row" onclick="toggleComp('c6b')">
+              <div>
+                <h3 class="comp-name">BO Motor L-Bracket Clamps &times;4</h3>
+                <div class="comp-subtitle">Under-MDF Galvanized Steel Motor Mounts</div>
+              </div>
+              <button class="toggle-btn" id="btn-c6b" onclick="event.stopPropagation();toggleComp('c6b')"
+                aria-label="Toggle details">Details &#9662;</button>
+            </div>
+            <p class="comp-desc">Heavy-duty galvanized steel L-bracket clamps bolt each BO motor squarely underneath the MDF chassis plate using M3 screws, locking the axles level.</p>
+            <div class="comp-tags">
+              <span class="spec-tag">Galvanized Steel</span>
+              <span class="spec-tag">M3 Bolt Pattern</span>
+              <span class="spec-tag">Under-Chassis Mount</span>
+              <span class="spec-tag">Set of 4 Clamps</span>
+            </div>
+            <div class="comp-details" id="c6b">
+              <div class="comp-detail-box">
+                <h4>What is it?</h4>
+                <p>Precision bent L-shaped metal brackets with dual top MDF slots and side gearbox mounting holes plus a center axle cutout designed specifically for standard BO gearboxes.</p>
+              </div>
+              <div class="comp-detail-box">
+                <h4>Why do we use it?</h4>
+                <p>Unlike hot glue that softens or shifts, steel L-clamps keep all four yellow BO motors rock-solid under the MDF chassis even after bumps against obstacles.</p>
+              </div>
+            </div>
+
+            <button type="button" class="buy-btn buy-btn-pending" onclick="noticePendingBuyLink('BO Motor Mounting Clamps')">
+              <span class="buy-btn-icon">&#128279;</span> Buy Link Coming Soon
+            </button>
           </div>
         </div>
 
@@ -2521,44 +2596,44 @@
         </div>
 
 
-        <!-- CARD 7: Cricket Bat Grip (Rubber Wheel Tire Sleeve) -->
+        <!-- CARD 7: Yellow BO Wheels x4 -->
         <div class="comp-card" id="card-c7">
           <div class="comp-card-media" onclick="toggleComp('c7')">
             <img class="comp-img-large"
-              src="bat_grip.jpg"
-              alt="Cricket Bat Grip Wheel Tire Sleeve" loading="lazy">
-            <span class="comp-badge">Traction &middot; Wheel Grip</span>
+              src="BO_Wheel.jpg"
+              alt="Yellow 65mm BO Robot Wheels with Black Rubber Tires" loading="lazy">
+            <span class="comp-badge">Wheels &middot; 65mm Yellow BO &times;4</span>
           </div>
           <div class="comp-card-body">
             <div class="comp-header-row" onclick="toggleComp('c7')">
               <div>
-                <h3 class="comp-name">Cricket Bat Grip</h3>
-                <div class="comp-subtitle">High-Friction Octopus Texture Tire Wrap</div>
+                <h3 class="comp-name">Yellow BO Wheels &times;4</h3>
+                <div class="comp-subtitle">65 mm 5-Spoke Yellow Rim with Treaded Rubber Tire</div>
               </div>
               <button class="toggle-btn" id="btn-c7" onclick="event.stopPropagation();toggleComp('c7')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Textured rubber octopus grip sleeve cut into rings and stretched over the 4 wheels for maximum surface traction and zero wheel slip.</p>
+            <p class="comp-desc">Four classic yellow 65 mm BO robot wheels with deep-tread black rubber tires that press-fit straight onto BO motor shafts for instant, slip-free grip &mdash; no bat grip wrap needed!</p>
             <div class="comp-tags">
-              <span class="spec-tag">Octopus Grip Texture</span>
-              <span class="spec-tag">High Friction</span>
-              <span class="spec-tag">Anti-Skid</span>
-              <span class="spec-tag">Elastic Fit for 34mm Wheels</span>
-              <span class="spec-tag">Durable Rubber</span>
+              <span class="spec-tag">65 mm Diameter</span>
+              <span class="spec-tag">BO Motor Hub Fit</span>
+              <span class="spec-tag">Treaded Rubber Tire</span>
+              <span class="spec-tag">High Ground Clearance</span>
+              <span class="spec-tag">Set of 4 (4WD)</span>
             </div>
             <div class="comp-details" id="c7">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>A high-grade flexible rubber cricket bat grip featuring a raised octopus-suction dot texture. Easily cut with scissors into custom-width circular bands that slide snugly over the 34mm small wheels.</p>
+                <p>Standard 65 mm robotics drive wheels with bright yellow 5-spoke plastic rims and molded high-friction black rubber tires designed specifically for BO gear motor shafts.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>Significantly improves wheel friction on smooth tiles, wood, and concrete floors. Eliminates wheel spin during rapid motor starts and prevents drifting during sharp differential turns, giving the robot razor-sharp handling.</p>
+                <p>Built-in rubber treads give strong floor traction on tiles, wood, and classroom floors right out of the box, while providing generous ground clearance for the MDF chassis.</p>
               </div>
             </div>
 
-            <a class="buy-btn" href="https://www.amazon.in/DSC-Octopus-Cricket-Grip-Color/dp/B0BG8SYZB7/ref=sr_1_2_sspa?crid=1ZDS9AO4BKF08&amp;dib=eyJ2IjoiMSJ9.ZEjkTyPdEPl0RTgiDX-Vc_ApDEjVzA_GFK-jOz5sKo36DBu07mY2sfvht--u61u5MQ1Prn8RE_paWZFFaI1jjYwD_J_oEm5ZCSZZrwUhDen7th0N9tT1KZUxn9SezTpHxTShbod7s2n8H9BDzN4Sa0Ty8D-_6UiLApLMFuHkMWIvdi1TeQjznUMD6Qs8K3yhcCwkB2AlJPvMt3HenLOnQNsI2SMvJr9V9Po3Ogtze_rbQZZ7NgmXnq59ByepovTgnbleHz4bOwl6MJ6rmHf_IiO_C7Sr5f2lZX7bhWH_Xaw.fFPR8dglkdqnTp_krfA-YfL-5tGdYN1w3ADU8Hx6f-Q&amp;dib_tag=se&amp;keywords=Cricket+Bat+Octopus+Grips&amp;qid=1793627135&amp;s=kitchen&amp;sprefix=%2Ckitchen%2C275&amp;sr=1-2-spons&amp;aref=5F6uBbpcWL&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;psc=1" target="_blank" rel="noopener noreferrer">
-              <span class="buy-btn-icon">&#128722;</span> Buy on Amazon
+            <a class="buy-btn" href="https://robu.in/product/robot-smart-car-wheel-tyre-bo-motor/" target="_blank" rel="noopener noreferrer">
+              <span class="buy-btn-icon">&#128722;</span> Buy on Robu.in
             </a>
           </div>
         </div>
@@ -2581,8 +2656,8 @@
               <button class="toggle-btn" id="btn-c8" onclick="event.stopPropagation();toggleComp('c8')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">High-strength double-sided adhesive mounting tape to securely bond sensors, motor driver,
-              and battery pack firmly to the chassis frame without vibration loosening.</p>
+            <p class="comp-desc">High-strength double-sided adhesive mounting tape to securely bond the battery pack and
+              modules firmly to the MDF chassis frame without vibration loosening.</p>
             <div class="comp-tags">
               <span class="spec-tag">Heavy-Duty Adhesion</span>
               <span class="spec-tag">Vibration-Damping</span>
@@ -2592,13 +2667,12 @@
             <div class="comp-details" id="c8">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>A thick, heavy-duty double-sided acrylic/foam mounting tape designed for high-strength bonding on 3D-printed plastic, metal,
+                <p>A thick, heavy-duty double-sided acrylic/foam mounting tape designed for high-strength bonding on MDF wood, 3D-printed plastic,
                   and electronic circuit board surfaces.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>Allows rapid, clean, and vibration-absorbing mounting for the 7.4V LiPo battery pack, ultrasonic sensor mounts, and
-                  electronics directly to the 3D-printed chassis without requiring extra screws or drilling.</p>
+                <p>Allows rapid, clean, and vibration-absorbing mounting for the 18650 &times; 2 battery holder and electronics directly onto the MDF chassis.</p>
               </div>
             </div>
 
@@ -2608,18 +2682,19 @@
           </div>
         </div>
 
-        <!-- CARD 9: 4WD Robot Chassis Platform (3D Printed AutonomousRacerBot.stl) -->
+
+        <!-- CARD 9: 3D-Printed Front Ultrasonic Sensor Mount (front part.STL) -->
         <div class="comp-card" id="card-c9">
           <div class="comp-card-media comp-card-media-3d" id="media-c9">
             <model-viewer
-              id="chassisModelViewer"
-              src="3D_Models/AutonomousRacerBot.glb"
-              alt="Interactive 3D Model of Autonomous Racer Bot Chassis (AutonomousRacerBot.stl)"
+              id="frontMountModelViewer"
+              src="3D_Models/front_part.glb"
+              alt="Interactive 3D Model of Front Ultrasonic Sensor Mount (front part.STL)"
               camera-controls
               touch-action="pan-y"
               auto-rotate
               auto-rotate-delay="1200"
-              rotation-per-second="20deg"
+              rotation-per-second="22deg"
               shadow-intensity="1.2"
               shadow-softness="0.6"
               exposure="1.15"
@@ -2629,14 +2704,13 @@
               ar-status="not-presenting">
               <div slot="poster" class="model-loading-placeholder">
                 <div class="model-spinner"></div>
-                <span>Loading 3D Model (AutonomousRacerBot.stl)...</span>
+                <span>Loading 3D Model (front part.STL)...</span>
               </div>
             </model-viewer>
 
-            <span class="comp-badge">Chassis &middot; AutonomousRacerBot.stl</span>
+            <span class="comp-badge">3D Print &middot; front part.STL</span>
 
-            <!-- Fullscreen / Expand Button in Top-Right Corner -->
-            <button type="button" class="viewer-fullscreen-btn" id="chassisFullscreenBtn" onclick="toggle3DFullscreen(event, 'media-c9')" aria-label="Toggle Fullscreen" title="Inspect 3D model in fullscreen">
+            <button type="button" class="viewer-fullscreen-btn" id="frontMountFullscreenBtn" onclick="toggle3DFullscreen(event, 'media-c9')" aria-label="Toggle Fullscreen" title="Inspect 3D model in fullscreen">
               <svg class="icon-expand" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
               </svg>
@@ -2645,8 +2719,7 @@
               </svg>
             </button>
 
-            <!-- Obvious Exit Fullscreen Button visible in Fullscreen mode -->
-            <button type="button" class="viewer-exit-btn" id="chassisExitBtn" onclick="exit3DFullscreen(event, 'media-c9')" aria-label="Exit fullscreen" title="Exit fullscreen mode">
+            <button type="button" class="viewer-exit-btn" id="frontMountExitBtn" onclick="exit3DFullscreen(event, 'media-c9')" aria-label="Exit fullscreen" title="Exit fullscreen mode">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -2654,349 +2727,118 @@
               <span>Exit Fullscreen</span>
             </button>
 
-            <!-- Interaction hint for users -->
-            <div class="viewer-3d-hint" id="chassis3dHint">
+            <div class="viewer-3d-hint" id="frontMount3dHint">
               <span>&#x27F2; Rotate &bull; Pinch / Scroll to zoom</span>
             </div>
           </div>
           <div class="comp-card-body">
             <div class="comp-header-row" onclick="toggleComp('c9')">
               <div>
-                <h3 class="comp-name">4WD Robot Chassis Platform</h3>
-                <div class="comp-subtitle">3D-Printed Custom Base (AutonomousRacerBot.stl)</div>
+                <h3 class="comp-name">3D-Printed Front Ultrasonic Mount</h3>
+                <div class="comp-subtitle">3-Way Angled HC-SR04 Holder (front part.STL)</div>
               </div>
               <button class="toggle-btn" id="btn-c9" onclick="event.stopPropagation();toggleComp('c9')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">The structural skeleton that securely holds motors, electronics, battery, and sensors into a single mobile robot.</p>
+            <p class="comp-desc">Custom 3D-printable front ultrasonic sensor bumper (125 mm &times; 50 mm &times; 44 mm) that mounts onto the MDF base and holds all three HC-SR04 sensors at exact Left, Center, and Right angles.</p>
             <div class="comp-tags">
-              <span class="spec-tag">AutonomousRacerBot.stl</span>
-              <span class="spec-tag">4WD Platform</span>
-              <span class="spec-tag">Pre-Modeled Slots</span>
-              <span class="spec-tag">Rigid PLA / PETG</span>
-              <span class="spec-tag">Front Sensor Mounts</span>
+              <span class="spec-tag">front part.STL</span>
+              <span class="spec-tag">125 &times; 50 &times; 44 mm</span>
+              <span class="spec-tag">3&times; HC-SR04 Slots</span>
+              <span class="spec-tag">PLA / PETG</span>
             </div>
             <div class="comp-details" id="c9">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>A custom 3D-printable or laser-cut chassis baseplate with dedicated mounting points for 4x N20 gear
-                  motors, an L298N driver, an Arduino UNO, a 7.4V LiPo battery bay, and angled brackets for the three
-                  ultrasonic sensors.</p>
+                <p>A precision 3D-printable front bumper bracket with six circular cutouts engineered to hold three HC-SR04 ultrasonic sensors cleanly at the front of the MDF chassis.</p>
               </div>
               <div class="comp-detail-box">
-                <h4>Why do we use it?</h4>
-                <p>Keeps the robot compact, rigid, and organized. Ensures ultrasonic sensors are held at precise angles
-                  (Left 45&deg;, Center 0&deg;, Right 45&deg;) for optimal beam coverage without sensor vibration.</p>
+                <h4>3D Printing Recommendations</h4>
+                <p>Print in PLA or PETG at <strong>0.20 mm layer height</strong> and <strong>25&ndash;40% infill</strong>. Bolts directly onto the front edge of the laser-cut MDF base.</p>
               </div>
             </div>
 
-            <a class="buy-btn comp-download-btn" href="AutonomousRacerBot.stl" download="AutonomousRacerBot.stl" title="Download AutonomousRacerBot.stl 3D Print File">
-              <span class="buy-btn-icon">&#128190;</span> Download Chassis CAD (.STL)
+            <a class="buy-btn comp-download-btn" href="3D_Models/front part.STL" download="front part.STL" title="Download front part.STL 3D Print File">
+              <span class="buy-btn-icon">&#128190;</span> Download Front Part (.STL)
             </a>
           </div>
         </div>
 
 
-        <!-- CARD 10: Wheel 3D model x4 (Original Robojunkies.step) -->
+        <!-- CARD 10: Laser-Cut MDF Chassis Base (Flat pattern - mdf base.DXF) -->
         <div class="comp-card" id="card-c10">
-          <div class="comp-card-media comp-card-media-3d" id="media-c10">
-            <model-viewer
-              id="wheelModelViewer"
-              src="3D_Models/Original_Robojunkies_wheel.glb"
-              alt="Interactive 3D Model of 3D-Printed Drive Wheel (Original Robojunkies.step)"
-              camera-controls
-              touch-action="pan-y"
-              auto-rotate
-              auto-rotate-delay="1200"
-              rotation-per-second="25deg"
-              shadow-intensity="1.2"
-              shadow-softness="0.5"
-              exposure="1.15"
-              interaction-prompt="auto"
-              loading="eager"
-              reveal="auto"
-              ar-status="not-presenting">
-              <div slot="poster" class="model-loading-placeholder">
-                <div class="model-spinner"></div>
-                <span>Loading 3D Model (Original Robojunkies.step)...</span>
-              </div>
-            </model-viewer>
-
-            <span class="comp-badge">3D Print &middot; Original Robojunkies.step</span>
-
-            <!-- Fullscreen / Expand Button in Top-Right Corner -->
-            <button type="button" class="viewer-fullscreen-btn" id="wheelFullscreenBtn" onclick="toggle3DFullscreen(event, 'media-c10')" aria-label="Toggle Fullscreen" title="Inspect 3D wheel model in fullscreen">
-              <svg class="icon-expand" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-              </svg>
-              <svg class="icon-compress" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-                <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14L3 21"/>
-              </svg>
-            </button>
-
-            <!-- Obvious Exit Fullscreen Button visible in Fullscreen mode -->
-            <button type="button" class="viewer-exit-btn" id="wheelExitBtn" onclick="exit3DFullscreen(event, 'media-c10')" aria-label="Exit fullscreen" title="Exit fullscreen mode">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-              <span>Exit Fullscreen</span>
-            </button>
-
-            <!-- Interaction hint for users -->
-            <div class="viewer-3d-hint" id="wheel3dHint">
-              <span>&#x27F2; Rotate &bull; Pinch / Scroll to zoom</span>
-            </div>
+          <div class="comp-card-media" onclick="toggleComp('c10')">
+            <img class="comp-img-large"
+              src="mdf_base_preview.svg?v=2"
+              alt="2D Laser-Cut Blueprint of MDF Chassis Base (Flat pattern - mdf base.DXF)" loading="lazy">
+            <span class="comp-badge">2D Laser Cut &middot; MDF Base (.DXF)</span>
           </div>
           <div class="comp-card-body">
             <div class="comp-header-row" onclick="toggleComp('c10')">
               <div>
-                <h3 class="comp-name">Wheel 3D model &times;4</h3>
-                <div class="comp-subtitle">3D-Printed Custom Drive Wheels (Original Robojunkies.step)</div>
+                <h3 class="comp-name">MDF 4WD Chassis Base</h3>
+                <div class="comp-subtitle">2D Laser-Cut CAD Pattern (Flat pattern - mdf base.DXF)</div>
               </div>
               <button class="toggle-btn" id="btn-c10" onclick="event.stopPropagation();toggleComp('c10')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Four custom 3D-printed drive wheels engineered with a precision D-shaft hub fitting N20 gear motors. 3D print directly from CAD; wrap with rubber bat grip for high surface traction.</p>
+            <p class="comp-desc">Ready-to-cut 1:1 2D DXF blueprint (125 mm &times; 180 mm) for laser-cutting the rigid MDF robot baseplate with all mounting holes and cutouts for BO motors, electronics, and the front 3D sensor mount.</p>
             <div class="comp-tags">
-              <span class="spec-tag">Original Robojunkies.step</span>
-              <span class="spec-tag">3D Printable PLA / PETG</span>
-              <span class="spec-tag">N20 D-Shaft Hub</span>
-              <span class="spec-tag">29mm Rim / 34mm with Grip</span>
-              <span class="spec-tag">4WD Set of 4</span>
+              <span class="spec-tag">Flat pattern - mdf base.DXF</span>
+              <span class="spec-tag">125 &times; 180 mm</span>
+              <span class="spec-tag">1:1 Laser-Cut CAD</span>
+              <span class="spec-tag">3&ndash;5 mm MDF Sheet</span>
             </div>
             <div class="comp-details" id="c10">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>Custom 3D-printable drive wheels featuring a lightweight 3-spoke rim, outer tire bead retention flange, and a precision-molded D-shaped center hub fitting standard N20 micro gear motor shafts.</p>
+                <p>A standard 2D CAD DXF vector file containing the exact outer profile, BO motor mounting slots, and M3 screw hole pattern for cutting the chassis on any laser cutter or CNC router.</p>
               </div>
               <div class="comp-detail-box">
-                <h4>Why do we use it?</h4>
-                <p>Enables 100% in-house manufacturing on any desktop 3D printer without buying commercial wheels. Paired with high-friction rubber bat grip tire sleeves, it provides rapid acceleration and skid-free differential cornering.</p>
-              </div>
-              <div class="comp-detail-box">
-                <h4>3D Printing Recommendations</h4>
-                <p>Print 4 pieces in PLA, PETG, or ABS with <strong>0.15mm layer height</strong> and <strong>60&ndash;100% infill</strong> to ensure a durable, snug D-shaft hub connection that won't strip under motor torque.</p>
+                <h4>Laser Cutting Tip</h4>
+                <p>Import directly into RDWorks, LightBurn, or AutoCAD at <strong>1:1 millimeter scale</strong> and cut from a 3 mm to 5 mm MDF sheet.</p>
               </div>
             </div>
 
-            <a class="buy-btn comp-download-btn" href="Original Robojunkies.step" download="Original Robojunkies.step" title="Download Original Robojunkies.step 3D CAD File">
-              <span class="buy-btn-icon">&#128190;</span> Download Wheel CAD (.STEP)
+            <a class="buy-btn comp-download-btn" href="3D_Models/Flat pattern - mdf base.DXF" download="Flat pattern - mdf base.DXF" title="Download Flat pattern - mdf base.DXF Laser-Cut CAD File">
+              <span class="buy-btn-icon">&#128190;</span> Download MDF Base (.DXF)
             </a>
           </div>
         </div>
 
 
-        <!-- CARD 11: 3D-Printed N20 Motor Mounting Clamps (motor clamp.stl) -->
-        <div class="comp-card" id="card-c11">
-          <div class="comp-card-media comp-card-media-3d" id="media-c11">
-            <model-viewer
-              id="clampModelViewer"
-              src="3D_Models/motor_clamp.glb"
-              alt="Interactive 3D Model of 3D-Printed Motor Mounting Clamp (motor clamp.stl)"
-              camera-controls
-              touch-action="pan-y"
-              auto-rotate
-              auto-rotate-delay="1200"
-              rotation-per-second="25deg"
-              shadow-intensity="1.2"
-              shadow-softness="0.5"
-              exposure="1.15"
-              interaction-prompt="auto"
-              loading="eager"
-              reveal="auto"
-              ar-status="not-presenting">
-              <div slot="poster" class="model-loading-placeholder">
-                <div class="model-spinner"></div>
-                <span>Loading 3D Model (motor clamp.stl)...</span>
-              </div>
-            </model-viewer>
-
-            <span class="comp-badge">3D Print &middot; motor clamp.stl</span>
-
-            <!-- Fullscreen / Expand Button in Top-Right Corner -->
-            <button type="button" class="viewer-fullscreen-btn" id="clampFullscreenBtn" onclick="toggle3DFullscreen(event, 'media-c11')" aria-label="Toggle Fullscreen" title="Inspect 3D model in fullscreen">
-              <svg class="icon-expand" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-              </svg>
-              <svg class="icon-compress" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-                <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14L3 21"/>
-              </svg>
-            </button>
-
-            <!-- Obvious Exit Fullscreen Button visible in Fullscreen mode -->
-            <button type="button" class="viewer-exit-btn" id="clampExitBtn" onclick="exit3DFullscreen(event, 'media-c11')" aria-label="Exit fullscreen" title="Exit fullscreen mode">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-              <span>Exit Fullscreen</span>
-            </button>
-
-            <!-- Interaction hint for users -->
-            <div class="viewer-3d-hint" id="clamp3dHint">
-              <span>&#x27F2; Rotate &bull; Pinch / Scroll to zoom</span>
-            </div>
-          </div>
-          <div class="comp-card-body">
-            <div class="comp-header-row" onclick="toggleComp('c11')">
-              <div>
-                <h3 class="comp-name">3D-Printed N20 Motor Mounting Clamps &times;4</h3>
-                <div class="comp-subtitle">Custom Motor Brackets (motor clamp.stl)</div>
-              </div>
-              <button class="toggle-btn" id="btn-c11" onclick="event.stopPropagation();toggleComp('c11')"
-                aria-label="Toggle details">Details &#9662;</button>
-            </div>
-            <p class="comp-desc">Four custom 3D-printed mounting brackets engineered to firmly clamp each N20 micro gear motor down onto the robot chassis, preventing motor vibration, slipping, and gear misalignment.</p>
-            <div class="comp-tags">
-              <span class="spec-tag">motor clamp.stl</span>
-              <span class="spec-tag">32mm &times; 13.5mm &times; 12mm</span>
-              <span class="spec-tag">M2/M2.5 Screw Fit</span>
-              <span class="spec-tag">PLA / PETG / ABS</span>
-              <span class="spec-tag">Anti-Vibration Clamp</span>
-            </div>
-            <div class="comp-details" id="c11">
-              <div class="comp-detail-box">
-                <h4>What is it?</h4>
-                <p>A precision-contoured 3D-printable bracket that wraps around the cylindrical and rectangular profile of an N20 micro metal gear motor. Features dual side mounting ears with through-holes for M2/M2.5 screws.</p>
-              </div>
-              <div class="comp-detail-box">
-                <h4>Why do we use it?</h4>
-                <p>High-speed skid-steering produces torque vibrations that can loosen adhesive or friction fits. These custom clamps mechanically lock each of the four gear motors directly into the chassis baseplate, ensuring 100% rigid power delivery to the wheels.</p>
-              </div>
-              <div class="comp-detail-box">
-                <h4>3D Printing Recommendations</h4>
-                <p>Print 4 pieces in PLA, PETG, or ABS with <strong>0.15mm &ndash; 0.20mm layer height</strong> and <strong>100% infill</strong> for maximum mechanical rigidity around the screw mounting ears.</p>
-              </div>
-            </div>
-
-            <a class="buy-btn comp-download-btn" href="motor clamp.stl" download="motor clamp.stl" title="Download motor clamp.stl 3D Print File">
-              <span class="buy-btn-icon">&#128190;</span> Download Motor Clamp CAD (.STL)
-            </a>
-          </div>
-        </div>
-
-
-        <!-- CARD 12: M2 x 10mm Socket Head Cap Bolts -->
-        <div class="comp-card" id="card-c12">
-          <div class="comp-card-media" onclick="toggleComp('c12')">
-            <img class="comp-img-large"
-              src="m2_socket_head_bolts.jpg"
-              alt="M2 x 10mm Socket Head Cap Stainless Steel 304 Bolt" loading="lazy">
-            <span class="comp-badge">Fasteners &middot; M2 &times; 10mm</span>
-          </div>
-          <div class="comp-card-body">
-            <div class="comp-header-row" onclick="toggleComp('c12')">
-              <div>
-                <h3 class="comp-name">M2 &times; 10mm Socket Head Cap Bolts</h3>
-                <div class="comp-subtitle">Stainless Steel 304 Allen Cap Machine Screws</div>
-              </div>
-              <button class="toggle-btn" id="btn-c12" onclick="event.stopPropagation();toggleComp('c12')"
-                aria-label="Toggle details">Details &#9662;</button>
-            </div>
-            <p class="comp-desc">High-tensile Grade 304 stainless steel socket head cap bolts used to firmly secure the 3D-printed motor clamps and hardware directly into the robot chassis.</p>
-            <div class="comp-tags">
-              <span class="spec-tag">M2 Metric Thread</span>
-              <span class="spec-tag">10mm Length</span>
-              <span class="spec-tag">Stainless Steel 304</span>
-              <span class="spec-tag">Allen Socket Drive</span>
-              <span class="spec-tag">Corrosion Resistant</span>
-            </div>
-            <div class="comp-details" id="c12">
-              <div class="comp-detail-box">
-                <h4>What is it?</h4>
-                <p>M2 diameter, 10mm long socket head cap bolts precision-machined from rustproof AISI 304 stainless steel. Features a cylindrical Allen key drive head for non-slip high-torque tightening in tight spaces.</p>
-              </div>
-              <div class="comp-detail-box">
-                <h4>Why do we use it?</h4>
-                <p>Passes directly through the mounting holes of the 3D-printed motor clamps (<code>motor clamp.stl</code>) and chassis slots. The socket head allows tight fastening with a hex key without stripping screw heads.</p>
-              </div>
-            </div>
-
-            <a class="buy-btn" href="https://robokits.co.in/robot-parts/nut-bolts-standoffs/allen-cap-socket-head-bolts/m2-x-10mm-socket-head-cap-stainless-steel-304-bolt-moq-12-pcs?srsltid=AYCX9vIl3XfMImSpwQeJgNYU7eYxyWvO1huRkra0ZrYR0H0_df9LIzPK" target="_blank" rel="noopener noreferrer">
-              <span class="buy-btn-icon">&#128722;</span> Buy on Robokits
-            </a>
-          </div>
-        </div>
-
-
-        <!-- CARD 13: Stainless Steel Hex Nuts x3 (M2 SS) -->
-        <div class="comp-card" id="card-c13">
-          <div class="comp-card-media" onclick="toggleComp('c13')">
-            <img class="comp-img-large"
-              src="m2_hex_nuts.jpg"
-              alt="EasyMech M2 Stainless Steel Hex Nuts" loading="lazy">
-            <span class="comp-badge">Fasteners &middot; M2 Hex Nuts</span>
-          </div>
-          <div class="comp-card-body">
-            <div class="comp-header-row" onclick="toggleComp('c13')">
-              <div>
-                <h3 class="comp-name">Stainless steel hex nuts &times;3</h3>
-                <div class="comp-subtitle">EasyMech M2 Stainless Steel Hexagonal Nuts</div>
-              </div>
-              <button class="toggle-btn" id="btn-c13" onclick="event.stopPropagation();toggleComp('c13')"
-                aria-label="Toggle details">Details &#9662;</button>
-            </div>
-            <p class="comp-desc">High-precision EasyMech M2 stainless steel hex nuts for locking motor clamp bolts, circuit mounts, and chassis structural joints securely against vibration.</p>
-            <div class="comp-tags">
-              <span class="spec-tag">EasyMech M2 SS</span>
-              <span class="spec-tag">Metric Hexagonal Nut</span>
-              <span class="spec-tag">Stainless Steel</span>
-              <span class="spec-tag">Anti-Vibration Lock</span>
-              <span class="spec-tag">Corrosion Resistant</span>
-            </div>
-            <div class="comp-details" id="c13">
-              <div class="comp-detail-box">
-                <h4>What is it?</h4>
-                <p>Precision-threaded M2 hexagonal nuts made from industrial-grade stainless steel. Engineered to mate smoothly with M2 socket head cap screws and machine bolts.</p>
-              </div>
-              <div class="comp-detail-box">
-                <h4>Why do we use it?</h4>
-                <p>Fastened underneath the robot chassis to lock the M2&times;10mm motor clamp bolts in place. Ensures that high-speed cornering and motor torque do not loosen the motor mounting brackets.</p>
-              </div>
-            </div>
-
-            <a class="buy-btn" href="https://robu.in/product/easymech-m2-ss-hex-nut-50-pcs/" target="_blank" rel="noopener noreferrer">
-              <span class="buy-btn-icon">&#128722;</span> Buy on Robu.in
-            </a>
-          </div>
-        </div>
-
-
-        <!-- CARD 14: M3 x 10mm Hex CSK Screws x3 -->
+        <!-- CARD 11: M3 x 10mm Mounting Screws -->
         <div class="comp-card" id="card-c14">
           <div class="comp-card-media" onclick="toggleComp('c14')">
             <img class="comp-img-large"
               src="m3_csk_screws.jpg"
-              alt="M3 x 10mm Hex (Allen) CSK High Tensile 10.9 Black Oxide Screw x3" loading="lazy">
-            <span class="comp-badge">Fasteners &middot; M3 &times; 10mm CSK</span>
+              alt="M3 x 10mm Mounting Screws" loading="lazy">
+            <span class="comp-badge">Fasteners &middot; M3 Hardware</span>
           </div>
           <div class="comp-card-body">
             <div class="comp-header-row" onclick="toggleComp('c14')">
               <div>
-                <h3 class="comp-name">M3 &times; 10mm Hex CSK Screws &times;3</h3>
-                <div class="comp-subtitle">High Tensile Grade 10.9 Black Oxide Countersunk Screws</div>
+                <h3 class="comp-name">M3 &times; 10mm Mounting Screws</h3>
+                <div class="comp-subtitle">High-Tensile M3 Fasteners for MDF &amp; Boards</div>
               </div>
               <button class="toggle-btn" id="btn-c14" onclick="event.stopPropagation();toggleComp('c14')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Three Grade 10.9 high-tensile black oxide countersunk (CSK) Allen screws (Dia. 3mm, Length 10mm) designed for flush, high-strength structural chassis and electronics fastening.</p>
+            <p class="comp-desc">M3 machine screws used to fasten the Arduino UNO, L298N driver, BO motor mounts, and the 3D-printed ultrasonic holder securely onto the MDF chassis.</p>
             <div class="comp-tags">
               <span class="spec-tag">M3 Metric (3mm Dia.)</span>
               <span class="spec-tag">10mm Length</span>
-              <span class="spec-tag">CSK Countersunk Flat Head</span>
-              <span class="spec-tag">Grade 10.9 High Tensile</span>
-              <span class="spec-tag">Black Oxide Coating</span>
-              <span class="spec-tag">Set of 3</span>
+              <span class="spec-tag">Flush CSK Head</span>
+              <span class="spec-tag">Grade 10.9 Steel</span>
             </div>
             <div class="comp-details" id="c14">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>Heavy-duty Grade 10.9 alloy steel countersunk machine screws featuring a conical 90-degree flat head with an internal Allen hex socket drive and black oxide anti-corrosion finish.</p>
+                <p>Durable Grade 10.9 M3 countersunk screws that sit flush with the MDF baseplate and secure electronic boards and the 3D-printed sensor holder firmly.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>The countersunk head sits completely flush with the 3D-printed chassis baseplate, preventing protruding screw heads from catching on obstacles or floor carpet while securely mounting structural chassis elements and electronics standoffs.</p>
+                <p>Prevents any board or sensor mount from shifting during high-speed turns while keeping the underside of the MDF chassis clean and snag-free.</p>
               </div>
             </div>
 
@@ -3004,16 +2846,6 @@
               <span class="buy-btn-icon">&#128722;</span> Buy on OnlyScrews.in
             </a>
           </div>
-        </div>
-
-
-        <!-- Section-Wide 3D Package Download Banner -->
-        <div style="grid-column: 1 / -1; text-align: center; margin-top: 18px; padding: 22px 18px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px;">
-          <h3 style="margin: 0 0 6px 0; font-size: 1.15rem; color: var(--heading);">Need All 3D Printable Models at Once?</h3>
-          <p style="margin: 0 0 14px 0; font-size: 0.92rem; color: var(--text-muted);">Download the consolidated CAD package containing Chassis (.STL &amp; .GLB), Wheels (.STEP &amp; .STL), and Motor Clamps (.STL) in a single ZIP file.</p>
-          <a class="buy-btn comp-download-btn" style="display: inline-flex; width: auto; padding: 12px 28px; background: linear-gradient(135deg, #059669, #10b981);" href="3D_Models/3D_Models.zip" download="3D_Models.zip" title="Download Complete 3D CAD Bundle">
-            <span class="buy-btn-icon">&#128230;</span> Download Complete 3D Models Package (.ZIP)
-          </a>
         </div>
 
       </div>
@@ -3035,7 +2867,7 @@
           <div class="flow-arrow">&#8595;</div>
           <div class="flow-box">L298N Motor Driver</div>
           <div class="flow-arrow">&#8595;</div>
-          <div class="flow-box">4&times; N20 Motors (4WD)</div>
+          <div class="flow-box">4&times; BO Motors (4WD)</div>
           <div class="flow-arrow">&#8595;</div>
           <div class="flow-box">Robot Movement</div>
         </div>
@@ -3228,13 +3060,13 @@
               <td><strong>OUT1 &amp; OUT2</strong></td>
               <td>Left Motor Pair Outputs</td>
               <td>Motors Terminal</td>
-              <td>Connects to 2&times; Left N20 motors wired in parallel</td>
+              <td>Connects to 2&times; Left BO motors wired in parallel</td>
             </tr>
             <tr>
               <td><strong>OUT3 &amp; OUT4</strong></td>
               <td>Right Motor Pair Outputs</td>
               <td>Motors Terminal</td>
-              <td>Connects to 2&times; Right N20 motors wired in parallel</td>
+              <td>Connects to 2&times; Right BO motors wired in parallel</td>
             </tr>
           </tbody>
         </table>
@@ -3254,15 +3086,15 @@
           <tbody>
             <tr>
               <td><strong>L298N 12V / VMS (+)</strong></td>
-              <td>7.4V Battery Red Wire (+)</td>
-              <td><span class="pin-badge">+7.4V</span></td>
-              <td>Powers the 4 N20 gear motors. <strong>Verify polarity!</strong></td>
+              <td>18650 Holder Red Wire (+)</td>
+              <td><span class="pin-badge">+7.4V (2&times; 18650)</span></td>
+              <td>Powers the 4 BO gear motors via the holder's ON/OFF switch. <strong>Verify polarity!</strong></td>
             </tr>
             <tr>
               <td><strong>L298N GND (&minus;)</strong></td>
-              <td>7.4V Battery Black Wire (&minus;)</td>
+              <td>18650 Holder Black Wire (&minus;)</td>
               <td><span class="pin-badge">0V (GND)</span></td>
-              <td>Ground reference from battery</td>
+              <td>Ground reference from switched 18650 battery holder</td>
             </tr>
             <tr>
               <td><strong>L298N GND (&minus;)</strong></td>
@@ -3319,7 +3151,7 @@
         <div class="circuit-viewport" id="circuitViewport" onclick="handleViewportClick(event)">
           <img src="circuit_image.png"
                id="circuitImg"
-               alt="Autonomous Racer Robot 4WD Full Circuit Diagram — Arduino UNO, L298N Motor Driver, Ultrasonic Sensors, N20 Motors, 7.4V LiPo Battery"
+               alt="Autonomous Racer Robot 4WD Full Circuit Diagram — Arduino UNO, L298N Motor Driver, Ultrasonic Sensors, BO Motors, 2x 18650 Li-Ion Batteries &amp; Switched Holder"
                draggable="false"
                loading="lazy" />
 
@@ -3509,34 +3341,34 @@ float getDistance(int trigPin, int echoPin) {
     <!-- SECTION 7: ASSEMBLY -->
     <section id="assembly">
       <h2>Assembly &amp; Setup</h2>
-      <p>Follow these steps to build the 4WD Autonomous Racer Robot.</p>
+      <p>Follow these steps to build the 4WD Autonomous Racer Robot (Version 3 &mdash; MDF &amp; BO Motor Edition).</p>
       <ol class="steps">
         <li>
           <div class="step-num"></div>
           <div class="step-content">
-            <h3>Prepare the 4WD Chassis</h3>
-            <p>Lay out the 4WD chassis base and identify the mounting points for the four N20 motors, L298N driver, Arduino UNO, 7.4V LiPo battery (mounted with vibration-damping double-sided tape), and front sensor bumper.</p>
+            <h3>Prepare the Laser-Cut MDF Chassis</h3>
+            <p>Lay out the laser-cut 125 &times; 180 mm MDF baseplate and identify the mounting layout from front to rear: 3D-printed front ultrasonic holder at the nose, Arduino UNO front-center, L298N driver mid-rear, 18650 &times; 2 switched battery holder across the rear edge, and four under-chassis BO motor slots.</p>
           </div>
         </li>
         <li>
           <div class="step-num"></div>
           <div class="step-content">
-            <h3>Attach 4&times; N20 Motors &amp; Wheels (with 3D Clamps &amp; Bat Grip)</h3>
-            <p>Secure the four 300 RPM N20 micro gear motors into the chassis slots (2 on the left, 2 on the right) using the 3D-printed motor clamps (<code>motor clamp.stl</code>) fastened tightly with M2&times;10mm socket head cap bolts and locked with M2 stainless steel hex nuts. Cut four rings from the rubber cricket bat grip and stretch them securely over the 34mm small wheels for enhanced octopus-pattern traction, then press each wheel firmly onto the motor output shaft.</p>
+            <h3>Attach 4&times; BO Motors, Steel L-Clamps &amp; Yellow BO Wheels Underneath</h3>
+            <p>Fasten the four yellow BO DC gear motors underneath the four corners of the MDF chassis using the galvanized steel L-bracket clamps and M3 bolts (gearboxes facing outward, silver motor cans pointed inward along the chassis). Then press-fit each 65 mm yellow BO wheel onto its white motor shaft.</p>
           </div>
         </li>
         <li>
           <div class="step-num"></div>
           <div class="step-content">
-            <h3>Mount Arduino UNO and L298N Motor Driver</h3>
-            <p>Fasten the Arduino UNO and the L298N motor driver module securely onto the chassis platform using the three M3&times;10mm countersunk hex screws (<code>m3_csk_screws.jpg</code>) and standoffs, ensuring flush seating with the chassis baseplate.</p>
+            <h3>Mount Arduino UNO (Front-Center) &amp; L298N Driver (Mid-Rear)</h3>
+            <p>Secure the Arduino UNO right behind the front ultrasonic mount with its USB-B/DC ports facing right and digital headers facing backward toward the L298N. Place the L298N mid-rear with its black heatsink toward the battery holder and its screw terminals/IN pins facing forward toward the Arduino.</p>
           </div>
         </li>
         <li>
           <div class="step-num"></div>
           <div class="step-content">
-            <h3>Mount the Three Ultrasonic Sensors</h3>
-            <p>Insert the three HC-SR04 ultrasonic sensors into the front angled bumper housing (Left, Center, Right), ensuring they face horizontally outward.</p>
+            <h3>Install the 3D-Printed Ultrasonic Mount &amp; 3&times; HC-SR04 Sensors</h3>
+            <p>Attach the custom 3D-printed 3-way angled ultrasonic holder to the front edge of the MDF chassis and insert the three HC-SR04 ultrasonic sensors (Left, Center, Right), ensuring they face horizontally outward.</p>
           </div>
         </li>
         <li>
@@ -3549,15 +3381,15 @@ float getDistance(int trigPin, int echoPin) {
         <li>
           <div class="step-num"></div>
           <div class="step-content">
-            <h3>Connect Motor Wires to L298N</h3>
-            <p>Wire the two left N20 motors in parallel to OUT1 &amp; OUT2 terminals. Wire the two right N20 motors in parallel to OUT3 &amp; OUT4. Connect L298N logic inputs IN1&rarr;D9, IN2&rarr;D8, IN3&rarr;D11, and IN4&rarr;D12 on the Arduino.</p>
+            <h3>Connect BO Motor Wires to L298N</h3>
+            <p>Wire the two left BO motors in parallel to OUT1 &amp; OUT2 terminals. Wire the two right BO motors in parallel to OUT3 &amp; OUT4. Connect L298N logic inputs IN1&rarr;D9, IN2&rarr;D8, IN3&rarr;D11, and IN4&rarr;D12 on the Arduino.</p>
           </div>
         </li>
         <li>
           <div class="step-num"></div>
           <div class="step-content">
-            <h3>Mount Battery &amp; Connect 7.4V LiPo Power Supply</h3>
-            <p>Secure the 7.4V LiPo battery pack firmly to the central chassis floor using heavy-duty double-sided mounting tape for vibration damping. Connect the battery (+) to L298N 12V, battery (&minus;) to L298N GND, and connect L298N GND to Arduino GND for common ground. <strong>Carefully double-check polarity!</strong></p>
+            <h3>Mount Switched 18650 Battery Holder &amp; Connect 7.4V Power</h3>
+            <p>Keep the holder&rsquo;s ON/OFF slide switch in the <strong>OFF</strong> position while wiring. Mount the 18650 &times; 2 battery holder across the rear edge of the MDF deck using heavy-duty double-sided tape, connect Red (+) to L298N 12V, Black (&minus;) to L298N GND, link L298N GND to Arduino GND, and snap in 2&times; DMEGC 18650 cells. <strong>Verify polarity before closing the cover!</strong></p>
           </div>
         </li>
         <li>
@@ -3571,7 +3403,7 @@ float getDistance(int trigPin, int echoPin) {
           <div class="step-num"></div>
           <div class="step-content">
             <h3>Test the Robot</h3>
-            <p>Place the robot on a clear floor, switch on the 7.4V battery, and observe it cruising forward smoothly at PWM 255 and steering away from obstacles when detected!</p>
+            <p>Place the robot on a clear floor, slide the 18650 battery holder switch to <strong>ON</strong>, and observe it cruising forward smoothly at PWM 255 and steering away from obstacles when detected!</p>
           </div>
         </li>
       </ol>
@@ -3597,31 +3429,27 @@ float getDistance(int trigPin, int echoPin) {
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">7.4V Battery polarity verified (+ Red, &minus; Black)</span>
+              onclick="toggleCheck(this.previousElementSibling)">2&times; 18650 battery holder polarity verified (+ Red, &minus; Black) with switch OFF while wiring</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">Both left N20 motors rotate forward when commanded</span>
+              onclick="toggleCheck(this.previousElementSibling)">Both left BO motors rotate forward when commanded</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">Both right N20 motors rotate forward when commanded</span>
+              onclick="toggleCheck(this.previousElementSibling)">Both right BO motors rotate forward when commanded</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">All 4 N20 gear motors securely fastened to chassis with 3D-printed clamps (motor clamp.stl)</span>
+              onclick="toggleCheck(this.previousElementSibling)">All 4 BO gear motors securely fastened underneath the MDF chassis via steel L-clamps</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">All M2&times;10mm socket head cap bolts and stainless steel hex nuts tightened securely</span>
+              onclick="toggleCheck(this.previousElementSibling)">All 4 yellow BO wheels firmly fitted on shafts and spinning freely without rubbing</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">All M3&times;10mm CSK countersunk hex screws seated flush and tightened securely</span>
-          </li>
-          <li>
-            <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">All 4 small wheels fitted with rubber bat grip tire sleeves, spinning freely without rubbing</span>
+              onclick="toggleCheck(this.previousElementSibling)">3D-printed ultrasonic mount securely bolted to the MDF front with all 3 sensors level</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
@@ -4084,9 +3912,7 @@ float getDistance(int trigPin, int echoPin) {
     // Auto-dismiss interaction hint after first user interaction or timeout
     (function init3DViewer() {
       var viewers = [
-        { mvId: 'chassisModelViewer', hintId: 'chassis3dHint', fallback: '3D_Models/AutonomousRacerBot.glb' },
-        { mvId: 'wheelModelViewer', hintId: 'wheel3dHint', fallback: '3D_Models/Original_Robojunkies_wheel.glb' },
-        { mvId: 'clampModelViewer', hintId: 'clamp3dHint', fallback: '3D_Models/motor_clamp.glb' }
+        { mvId: 'frontMountModelViewer', hintId: 'frontMount3dHint', fallback: '3D_Models/front_part.glb' }
       ];
 
       viewers.forEach(function (item) {
@@ -4123,8 +3949,8 @@ float getDistance(int trigPin, int echoPin) {
   <script src="3D_Models/GLTFLoader.js"></script>
   <script src="audio/narration_manifest.js"></script>
   <script src="audio/sfx_manifest.js"></script>
-  <script src="racer_video_models.js?v=5"></script>
-  <script src="racer_video_guide.js?v=5"></script>
+  <script src="racer_video_models.js?v=7"></script>
+  <script src="racer_video_guide.js?v=7"></script>
   <script>
     function scrollToVideoAndPlay() {
       var sec = document.getElementById('video-guide');

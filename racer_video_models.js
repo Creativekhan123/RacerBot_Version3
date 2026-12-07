@@ -1,6 +1,6 @@
 /* ==========================================================================
    Autonomous Racer Robot — Three.js 3D Robot, CAD Loader & Wiring Engine
-   Scale: 1 Three.js unit = 1 cm (Robot: 13.4 cm W x 5.2 cm H x 18.0 cm L)
+   Scale: 1 Three.js unit = 1 cm (Robot: 12.5 cm MDF W x 18.0 cm L, 18.2 cm Wheel Track)
    Forward = +Z, Up = +Y, Robot Left = +X, Robot Right = -X
    ========================================================================== */
 
@@ -121,33 +121,56 @@
   function makeBatteryTexture() {
     return createCanvasTexture(512, 256, function (ctx, w, h) {
       var grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#f97316');
-      grad.addColorStop(0.55, '#ea580c');
-      grad.addColorStop(1, '#c2410c');
+      grad.addColorStop(0, '#84cc16');
+      grad.addColorStop(0.55, '#65a30d');
+      grad.addColorStop(1, '#4d7c0f');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Metallic silver racing stripe
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(0, 22, w, 46);
       ctx.fillStyle = '#0f172a';
-      ctx.font = '900 34px sans-serif';
+      ctx.fillRect(0, 32, w, 44);
+      ctx.fillStyle = '#bef264';
+      ctx.font = '900 28px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('ORANGE LiPo', w / 2, 57);
+      ctx.fillText('DMEGC INR18650-29E', w / 2, 63);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = '900 54px monospace';
-      ctx.fillText('7.4V 850mAh', w / 2, 144);
+      ctx.font = '900 48px monospace';
+      ctx.fillText('3.7V  2900mAh', w / 2, 146);
 
-      ctx.fillStyle = '#fef08a';
-      ctx.font = 'bold 24px monospace';
-      ctx.fillText('2S  30C / 60C HIGH-DISCHARGE', w / 2, 192);
+      ctx.fillStyle = '#ecfccb';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('LITHIUM-ION CELL (2S = 7.4V)', w / 2, 204);
+    });
+  }
 
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-      ctx.fillRect(24, 212, w - 48, 28);
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = 'bold 16px sans-serif';
-      ctx.fillText('⚠ VERIFY POLARITY (+ RED / - BLACK)', w / 2, 231);
+  function makeMdfWoodTexture() {
+    return createCanvasTexture(512, 512, function (ctx, w, h) {
+      var grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#cf9e68');
+      grad.addColorStop(0.5, '#c28d54');
+      grad.addColorStop(1, '#b67d43');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle MDF fine wood-fiber speckles
+      for (var i = 0; i < 420; i++) {
+        ctx.fillStyle = (i % 2 === 0) ? 'rgba(92, 58, 30, 0.14)' : 'rgba(245, 215, 175, 0.12)';
+        ctx.fillRect((i * 73) % w, (i * 137) % h, 10 + (i % 14), 2);
+      }
+
+      // Laser-charred outer perimeter bevel & subtle laser-cut wiring slots
+      ctx.strokeStyle = '#5c3a1e';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(5, 5, w - 10, h - 10);
+
+      ctx.fillStyle = '#451a03';
+      // Center wire-routing slots & BO clamp bolt hints
+      ctx.fillRect(w * 0.14, h * 0.22, 18, 8);
+      ctx.fillRect(w * 0.82, h * 0.22, 18, 8);
+      ctx.fillRect(w * 0.14, h * 0.74, 18, 8);
+      ctx.fillRect(w * 0.82, h * 0.74, 18, 8);
+      ctx.fillRect(w * 0.44, h * 0.46, 56, 12);
     });
   }
 
@@ -213,145 +236,168 @@
     });
   }
 
-  /* ---------- Fallback Procedural CAD Meshes (exact mm -> cm dimensions) ---------- */
+  /* ---------- Fallback Procedural CAD Meshes (MDF Chassis + 3D Sensor Mount + Yellow BO Motors/Wheels) ---------- */
 
   function buildProceduralChassis() {
     var grp = new THREE.Group();
-    var mat = new THREE.MeshStandardMaterial({
-      color: 0xf5c518, // Vibrant Racing Yellow chassis — pops cleanly against dark blue grid & all mounted modules
-      roughness: 0.48,
-      metalness: 0.08
+    // Laser-Cut 125mm x 180mm Rectangular MDF Wood Baseplate (Y bottom = 3.45 cm, top = 3.90 cm)
+    var mdfTex = makeMdfWoodTexture();
+    var mdfMat = new THREE.MeshStandardMaterial({
+      map: mdfTex,
+      roughness: 0.78,
+      metalness: 0.04
+    });
+    var mdfEdgeMat = new THREE.MeshStandardMaterial({
+      color: 0x5c3a1e, // Subtle laser-charred MDF wood cutout edge
+      roughness: 0.88,
+      metalness: 0.02
     });
 
-    // Main base deck
-    var deck = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.45, 16.4), mat);
-    deck.position.set(0, 0.22, -0.4);
+    var deck = new THREE.Mesh(
+      new THREE.BoxGeometry(12.5, 0.45, 18.0),
+      [mdfEdgeMat, mdfEdgeMat, mdfMat, mdfMat, mdfEdgeMat, mdfEdgeMat]
+    );
+    deck.position.set(0, 3.675, 0);
     deck.castShadow = true;
     deck.receiveShadow = true;
     grp.add(deck);
 
-    // Rear widening deck for Arduino UNO
-    var rearDeck = new THREE.Mesh(new THREE.BoxGeometry(10.8, 0.5, 4.4), mat);
-    rearDeck.position.set(0, 0.25, -6.8);
-    rearDeck.castShadow = true;
-    grp.add(rearDeck);
+    return grp;
+  }
 
-    // Arduino elevated standoff cradle
-    var cradle = new THREE.Mesh(new THREE.BoxGeometry(7.2, 1.5, 5.6), mat);
-    cradle.position.set(0, 1.0, -5.6);
-    cradle.castShadow = true;
-    grp.add(cradle);
-
-    // Central battery bay walls
-    var wallL = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.7, 5.2), mat);
-    wallL.position.set(3.9, 1.0, -0.3);
-    var wallR = wallL.clone();
-    wallR.position.x = -3.9;
-    grp.add(wallL, wallR);
-
-    // Front 3-facet Angled Bumper (matches AutonomousRacerBot.glb contour!)
-    var centerBumper = new THREE.Mesh(new THREE.BoxGeometry(4.9, 5.1, 0.45), mat);
-    centerBumper.position.set(0, 2.55, 8.85);
+  function buildProceduralFrontMount() {
+    var grp = new THREE.Group();
+    // 3D-Printed Cobalt Blue 3-Way Angled Ultrasonic Sensor Mount (fallback if front_part.glb fails)
+    var mountMat = new THREE.MeshStandardMaterial({
+      color: 0x2563eb,
+      roughness: 0.42,
+      metalness: 0.06
+    });
+    var centerBumper = new THREE.Mesh(new THREE.BoxGeometry(4.9, 5.0, 0.42), mountMat);
+    centerBumper.position.set(0, 0, 2.05);
     centerBumper.castShadow = true;
     grp.add(centerBumper);
 
-    var leftBumper = new THREE.Mesh(new THREE.BoxGeometry(5.1, 5.1, 0.45), mat);
-    leftBumper.position.set(4.45, 2.55, 7.38);
-    leftBumper.rotation.y = 0.61; // +35 deg
+    var leftBumper = new THREE.Mesh(new THREE.BoxGeometry(5.2, 5.0, 0.42), mountMat);
+    leftBumper.position.set(4.25, 0, 0.05);
+    leftBumper.rotation.y = 0.72;
     leftBumper.castShadow = true;
     grp.add(leftBumper);
 
-    var rightBumper = new THREE.Mesh(new THREE.BoxGeometry(5.1, 5.1, 0.45), mat);
-    rightBumper.position.set(-4.45, 2.55, 7.38);
-    rightBumper.rotation.y = -0.61; // -35 deg
+    var rightBumper = new THREE.Mesh(new THREE.BoxGeometry(5.2, 5.0, 0.42), mountMat);
+    rightBumper.position.set(-4.25, 0, 0.05);
+    rightBumper.rotation.y = -0.72;
     rightBumper.castShadow = true;
     grp.add(rightBumper);
-
-    // Front floor fill under bumper
-    var frontFloor = new THREE.Mesh(new THREE.BoxGeometry(11.4, 0.45, 3.2), mat);
-    frontFloor.position.set(0, 0.22, 6.8);
-    grp.add(frontFloor);
 
     return grp;
   }
 
-  function buildProceduralClamp() {
+  function buildProceduralClamp(sideSign) {
     var grp = new THREE.Group();
-    var mat = new THREE.MeshStandardMaterial({
-      color: 0x2e80f5, // Electric Cobalt Blue motor clamps — clearly distinct from yellow chassis & brass motors
-      roughness: 0.45,
-      metalness: 0.08
+    // Galvanized Steel Under-MDF BO Motor L-Bracket Clamp
+    var steelMat = new THREE.MeshStandardMaterial({
+      color: 0xcbd5e1,
+      roughness: 0.34,
+      metalness: 0.85
     });
-    // Bridge arch over N20 motor + two screw ears
-    var arch = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.2, 1.35), mat);
-    arch.position.set(0, 0.6, 0);
-    arch.castShadow = true;
-    var ear1 = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.35, 1.35), mat);
-    ear1.position.set(1.15, 0.18, 0);
-    var ear2 = ear1.clone();
-    ear2.position.x = -1.15;
-    grp.add(arch, ear1, ear2);
+    // Top horizontal flange bolted flush against MDF underside (Y_local = +1.05 -> world Y = 3.40)
+    var topFlange = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.14, 2.05), steelMat);
+    topFlange.position.set(-sideSign * 0.15, 1.03, 0);
+    topFlange.castShadow = true;
+
+    // Vertical drop wall clamping outer face of yellow BO gearbox
+    var sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.92, 2.05), steelMat);
+    sideWall.position.set(sideSign * 0.90, 0.07, 0);
+    sideWall.castShadow = true;
+
+    // Bottom stiffening lip
+    var bottomLip = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.12, 2.05), steelMat);
+    bottomLip.position.set(sideSign * 0.45, -0.88, 0);
+
+    grp.add(topFlange, sideWall, bottomLip);
     return grp;
   }
 
   function buildProceduralWheelRim() {
     var grp = new THREE.Group();
-    var mat = new THREE.MeshStandardMaterial({
-      color: 0xf1f5f9,
-      roughness: 0.42,
-      metalness: 0.08
+    // Bright Yellow 65mm 5-Spoke BO Wheel Rim (rim radius 2.25 cm, width 2.40 cm)
+    var yellowRimMat = new THREE.MeshStandardMaterial({
+      color: 0xfacc15,
+      roughness: 0.36,
+      metalness: 0.06
     });
-    var outer = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 1.85, 28, 1, true), mat);
+    var outer = new THREE.Mesh(new THREE.CylinderGeometry(2.25, 2.25, 2.40, 28, 1, true), yellowRimMat);
     outer.rotation.x = Math.PI / 2;
-    var disc = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.28, 28), mat);
+    var disc = new THREE.Mesh(new THREE.CylinderGeometry(2.20, 2.20, 0.30, 28), yellowRimMat);
     disc.rotation.x = Math.PI / 2;
-    var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.6, 16), mat);
+    var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 1.85, 16), yellowRimMat);
     hub.rotation.x = Math.PI / 2;
     grp.add(outer, disc, hub);
+    for (var s = 0; s < 5; s++) {
+      var spoke = new THREE.Mesh(new THREE.BoxGeometry(0.38, 1.95, 0.42), yellowRimMat);
+      var ang = (s / 5) * Math.PI * 2;
+      spoke.position.set(Math.sin(ang) * 1.12, Math.cos(ang) * 1.12, 0);
+      spoke.rotation.z = -ang;
+      grp.add(spoke);
+    }
     return grp;
   }
 
   /* ---------- Hardware Component Builders ---------- */
 
-  function buildN20Motor(sideSign) {
-    // sideSign: +1 for Left (+X), -1 for Right (-X)
-    // Built with shaft pointing along +X * sideSign
+  function buildN20Motor(sideSign, dirZ) {
+    // Yellow 1:48 Single-Axis BO DC Gear Motor (Black EMC Sleeve, shaft outward ±X, motor can inward dirZ)
     var grp = new THREE.Group();
-    var brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a029, roughness: 0.32, metalness: 0.85 });
+    var yellowGearMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.38, metalness: 0.06 });
     var steelMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.28, metalness: 0.88 });
-    var capMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65, metalness: 0.15 });
+    var blackEmcMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.55, metalness: 0.15 });
+    var whiteCapMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45, metalness: 0.05 });
     var copperMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35, metalness: 0.9 });
 
-    // Metal gearbox
-    var gearbox = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.0, 1.2), brassMat);
-    gearbox.position.set(sideSign * 0.55, 0, 0);
+    var dz = dirZ || -1;
+
+    // Yellow Plastic 1:48 Gearbox Housing around axle at (0,0,0)
+    var gearbox = new THREE.Mesh(new THREE.BoxGeometry(1.75, 1.75, 2.35), yellowGearMat);
+    gearbox.position.set(0, 0, dz * 0.25);
     gearbox.castShadow = true;
     grp.add(gearbox);
 
-    // Cylindrical DC motor housing
-    var body = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.54, 1.55, 18), steelMat);
-    body.rotation.z = Math.PI / 2;
-    body.position.set(-sideSign * 0.72, 0, 0);
+    // Nose transition neck from gearbox to motor can along Z
+    var neck = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.38, 1.15), yellowGearMat);
+    neck.position.set(0, 0, dz * 1.65);
+    neck.castShadow = true;
+    grp.add(neck);
+
+    // Cylindrical Silver 130 DC Motor Can pointing along Z
+    var body = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.66, 1.65, 18), steelMat);
+    body.rotation.x = Math.PI / 2;
+    body.position.set(0, 0, dz * 2.90);
     body.castShadow = true;
     grp.add(body);
 
-    // Rear black plastic cap
-    var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.25, 18), capMat);
-    cap.rotation.z = Math.PI / 2;
-    cap.position.set(-sideSign * 1.58, 0, 0);
+    // Black Strong-Magnet / EMC Noise-Suppression End Sleeve
+    var emcSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.71, 0.71, 0.90, 18), blackEmcMat);
+    emcSleeve.rotation.x = Math.PI / 2;
+    emcSleeve.position.set(0, 0, dz * 3.15);
+    grp.add(emcSleeve);
+
+    // End-cap & Copper Solder Tabs
+    var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.64, 0.24, 18), blackEmcMat);
+    cap.rotation.x = Math.PI / 2;
+    cap.position.set(0, 0, dz * 3.82);
     grp.add(cap);
 
-    // Copper solder terminals
-    var t1 = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.12, 0.12), copperMat);
-    t1.position.set(-sideSign * 1.78, 0.18, 0.22);
+    var t1 = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.30), copperMat);
+    t1.position.set(0.24, 0.35, dz * 4.02);
     var t2 = t1.clone();
-    t2.position.z = -0.22;
+    t2.position.x = -0.24;
     grp.add(t1, t2);
 
-    // Steel D-shaft
-    var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.1, 12), steelMat);
+    // White Nylon Single-Axis Output Shaft pointing outward toward wheel (±X)
+    var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 1.95, 12), whiteCapMat);
     shaft.rotation.z = Math.PI / 2;
-    shaft.position.set(sideSign * 1.5, 0, 0);
+    shaft.position.set(sideSign * 1.65, 0, 0);
     grp.add(shaft);
 
     return grp;
@@ -440,6 +486,7 @@
     resetBtn.position.set(2.8, 0.28, 2.15);
     fallback.add(resetBtn);
 
+    fallback.rotation.y = Math.PI; // Align procedural Arduino fallback with USB-B on -X (Robot Right) & Digital pins -Z (rear)
     visualHolder.add(fallback);
 
     // Live Status LEDs (mounted on grp so they stay glowing on top of the real GLB PCB!)
@@ -447,34 +494,34 @@
       color: 0x22c55e, emissive: 0x22c55e, emissiveIntensity: 0.1, roughness: 0.2
     });
     var onLed = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.12, 0.16), onLedMat);
-    onLed.position.set(-2.15, 0.26, 0.75);
+    onLed.position.set(2.15, 0.26, -0.75);
     grp.add(onLed);
 
     var txLedMat = new THREE.MeshStandardMaterial({
       color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.0, roughness: 0.2
     });
     var txLed = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.12, 0.16), txLedMat);
-    txLed.position.set(1.35, 0.26, 0.55);
+    txLed.position.set(-1.35, 0.26, -0.55);
     grp.add(txLed);
 
-    // Exact Pin Map in Arduino local coordinates (matches real Elegoo/UNO R3 GLB @ rotY=+90deg, 2.54mm pitch!)
-    // Digital header along Z = +2.38 (front edge facing L298N/sensors), D12..D2 going from +X toward -X
-    // Power header along Z = -2.38 (rear edge), 5V/GND/GND/VIN going from +X toward -X
+    // Exact Pin Map in Arduino local coordinates (matches real UNO R3 GLB @ rotY=-90deg)
+    // Digital header along Z = -2.38 (rear edge facing L298N), D12..D2 going from -X toward +X
+    // Power header along Z = +2.38 (front edge facing ultrasonic sensors), 5V/GND/GND/VIN going from -X toward +X
     var localPins = {
-      D12: new THREE.Vector3( 0.47, 1.08,  2.38),
-      D11: new THREE.Vector3( 0.22, 1.08,  2.38),
-      D9:  new THREE.Vector3(-0.29, 1.08,  2.38),
-      D8:  new THREE.Vector3(-0.55, 1.08,  2.38),
-      D7:  new THREE.Vector3(-0.95, 1.08,  2.38),
-      D6:  new THREE.Vector3(-1.21, 1.08,  2.38),
-      D5:  new THREE.Vector3(-1.46, 1.08,  2.38),
-      D4:  new THREE.Vector3(-1.71, 1.08,  2.38),
-      D3:  new THREE.Vector3(-1.97, 1.08,  2.38),
-      D2:  new THREE.Vector3(-2.22, 1.08,  2.38),
-      '5V':  new THREE.Vector3(-0.38, 1.08, -2.38),
-      GND:   new THREE.Vector3(-0.63, 1.08, -2.38),
-      GND2:  new THREE.Vector3(-0.88, 1.08, -2.38),
-      VIN:   new THREE.Vector3(-1.14, 1.08, -2.38)
+      D12: new THREE.Vector3(-0.47, 1.08, -2.38),
+      D11: new THREE.Vector3(-0.22, 1.08, -2.38),
+      D9:  new THREE.Vector3( 0.29, 1.08, -2.38),
+      D8:  new THREE.Vector3( 0.55, 1.08, -2.38),
+      D7:  new THREE.Vector3( 0.95, 1.08, -2.38),
+      D6:  new THREE.Vector3( 1.21, 1.08, -2.38),
+      D5:  new THREE.Vector3( 1.46, 1.08, -2.38),
+      D4:  new THREE.Vector3( 1.71, 1.08, -2.38),
+      D3:  new THREE.Vector3( 1.97, 1.08, -2.38),
+      D2:  new THREE.Vector3( 2.22, 1.08, -2.38),
+      '5V':  new THREE.Vector3( 0.38, 1.08, 2.38),
+      GND:   new THREE.Vector3( 0.63, 1.08, 2.38),
+      GND2:  new THREE.Vector3( 0.88, 1.08, 2.38),
+      VIN:   new THREE.Vector3( 1.14, 1.08, 2.38)
     };
 
     return {
@@ -585,6 +632,7 @@
     enbJumper.position.set(-1.46, 0.70, -1.78);
     fallback.add(enaJumper, enbJumper);
 
+    fallback.rotation.y = Math.PI; // Align procedural L298N fallback with heatsink at -Z (rear) & pins at +Z (front)
     visualHolder.add(fallback);
 
     // Live Red Power LED (mounted on grp right above real GLB SMD LED so it lights up live!)
@@ -592,24 +640,24 @@
       color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.05, roughness: 0.2
     });
     var pwrLed = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.12, 0.24), pwrLedMat);
-    pwrLed.position.set(0.10, 0.32, -1.10);
+    pwrLed.position.set(-0.10, 0.32, 1.10);
     grp.add(pwrLed);
 
-    // Exact Pin Map matching real L298N GLB (centered, PCB bottom Y=0, rotY=180deg)
+    // Exact Pin Map matching real L298N GLB (centered, PCB bottom Y=0, rotY=0deg: Power & Logic facing +Z Arduino)
     var localPins = {
-      V12:  new THREE.Vector3( 1.23, 1.16, -1.69),
-      GND:  new THREE.Vector3( 0.73, 1.16, -1.69),
-      V5:   new THREE.Vector3( 0.23, 1.16, -1.69),
-      ENA:  new THREE.Vector3(-0.20, 1.05, -1.78),
-      IN1:  new THREE.Vector3(-0.45, 1.05, -1.78),
-      IN2:  new THREE.Vector3(-0.71, 1.05, -1.78),
-      IN3:  new THREE.Vector3(-0.96, 1.05, -1.78),
-      IN4:  new THREE.Vector3(-1.21, 1.05, -1.78),
-      ENB:  new THREE.Vector3(-1.46, 1.05, -1.78),
-      OUT1: new THREE.Vector3( 1.65, 1.16, -0.45),
-      OUT2: new THREE.Vector3( 1.65, 1.16, -0.95),
-      OUT3: new THREE.Vector3(-1.65, 1.16, -0.45),
-      OUT4: new THREE.Vector3(-1.65, 1.16, -0.95)
+      V12:  new THREE.Vector3(-1.23, 1.16, 1.69),
+      GND:  new THREE.Vector3(-0.73, 1.16, 1.69),
+      V5:   new THREE.Vector3(-0.23, 1.16, 1.69),
+      ENA:  new THREE.Vector3( 0.20, 1.05, 1.78),
+      IN1:  new THREE.Vector3( 0.45, 1.05, 1.78),
+      IN2:  new THREE.Vector3( 0.71, 1.05, 1.78),
+      IN3:  new THREE.Vector3( 0.96, 1.05, 1.78),
+      IN4:  new THREE.Vector3( 1.21, 1.05, 1.78),
+      ENB:  new THREE.Vector3( 1.46, 1.05, 1.78),
+      OUT1: new THREE.Vector3(-1.65, 1.16, 0.45),
+      OUT2: new THREE.Vector3(-1.65, 1.16, 0.95),
+      OUT3: new THREE.Vector3( 1.65, 1.16, 0.45),
+      OUT4: new THREE.Vector3( 1.65, 1.16, 0.95)
     };
 
     return {
@@ -624,40 +672,77 @@
 
   function buildBatteryAndTape() {
     var grp = new THREE.Group();
-    var tex = makeBatteryTexture();
-    var topMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35, metalness: 0.2 });
-    var sideMat = new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.4, metalness: 0.25 });
+    var absBlack = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.58, metalness: 0.08 });
+    var absLid = new THREE.MeshStandardMaterial({
+      color: 0x1e293b,
+      roughness: 0.35,
+      metalness: 0.08,
+      transparent: true,
+      opacity: 0.76
+    });
+    var chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.25, metalness: 0.9 });
+    var cellTex = makeBatteryTexture();
+    var cellMat = new THREE.MeshStandardMaterial({ map: cellTex, roughness: 0.34, metalness: 0.18 });
+    var greenEndMat = new THREE.MeshStandardMaterial({ color: 0x84cc16, roughness: 0.35, metalness: 0.1 });
 
-    var pack = new THREE.Mesh(
-      new THREE.BoxGeometry(5.5, 1.45, 2.95),
-      [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]
+    // Matte-Black 18650 x 2 Enclosed Holder Base (7.8 cm W x 1.35 cm tray H x 4.0 cm D)
+    var tray = new THREE.Mesh(new THREE.BoxGeometry(7.8, 1.35, 4.0), absBlack);
+    tray.position.y = 0.68;
+    tray.castShadow = true;
+    tray.receiveShadow = true;
+    grp.add(tray);
+
+    // Two Lime-Green DMEGC 18650 Li-Ion Cells seated side-by-side along X
+    [-0.95, 0.95].forEach(function (zOff) {
+      var cell = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.88, 0.88, 6.45, 20),
+        [cellMat, chromeMat, greenEndMat]
+      );
+      cell.rotation.z = Math.PI / 2;
+      cell.position.set(0, 1.12, zOff);
+      cell.castShadow = true;
+      grp.add(cell);
+    });
+
+    // Smoked Black Sliding Protective Cover over the 18650 cells
+    var lid = new THREE.Mesh(new THREE.BoxGeometry(7.9, 0.85, 4.1), absLid);
+    lid.position.y = 1.62;
+    lid.castShadow = true;
+    grp.add(lid);
+
+    // Side ON/OFF Slide Switch (on +Z front-right or +X side for clear visibility)
+    var swHousing = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.45, 0.32), absBlack);
+    swHousing.position.set(-2.35, 1.35, 2.04);
+    var swNub = new THREE.Mesh(
+      new THREE.BoxGeometry(0.32, 0.30, 0.28),
+      new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.4 })
     );
-    pack.position.y = 0.78;
-    pack.castShadow = true;
-    grp.add(pack);
+    swNub.position.set(-2.22, 1.35, 2.18);
+    grp.add(swHousing, swNub);
 
-    // Yellow XT60 Plug on +X side (Robot Left — matches real robot build & aligns cleanly with L298N 12V/GND!)
-    var xtMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.45 });
-    var xt60 = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.65, 0.55), xtMat);
-    xt60.position.set(3.15, 0.72, 0.45);
-    grp.add(xt60);
-
-    // White JST-XH Balance Plug
-    var jst = new THREE.Mesh(
-      new THREE.BoxGeometry(0.55, 0.38, 0.7),
-      new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 })
+    // Red (+) and Black (-) Power Exit Strain Relief on Front Face (+Z facing L298N)
+    var posBushing = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.16, 0.16, 0.35, 10),
+      new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.45 })
     );
-    jst.position.set(-3.0, 0.62, -0.5);
-    grp.add(jst);
+    posBushing.rotation.x = Math.PI / 2;
+    posBushing.position.set(-1.35, 0.95, 2.02);
+    var negBushing = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.16, 0.16, 0.35, 10),
+      absBlack
+    );
+    negBushing.rotation.x = Math.PI / 2;
+    negBushing.position.set(-0.75, 0.95, 2.02);
+    grp.add(posBushing, negBushing);
 
     var localPins = {
-      POS: new THREE.Vector3(3.2, 0.85, 0.62),
-      NEG: new THREE.Vector3(3.2, 0.85, 0.26)
+      POS: new THREE.Vector3(-1.35, 0.95, 2.15),
+      NEG: new THREE.Vector3(-0.75, 0.95, 2.15)
     };
 
-    // Double-sided heavy-duty foam tape strip (separately animated!)
+    // Double-sided heavy-duty foam tape strip under 18650 holder (separately animated!)
     var tape = new THREE.Mesh(
-      new THREE.BoxGeometry(4.8, 0.14, 2.3),
+      new THREE.BoxGeometry(6.8, 0.12, 3.2),
       new THREE.MeshStandardMaterial({
         color: 0xf1f5f9,
         emissive: 0x38bdf8,
@@ -763,28 +848,36 @@
     var root = new THREE.Group();
     scene.add(root);
 
-    // 1. Chassis Container (loads real AutonomousRacerBot.glb, falls back to procedural)
+    // 1. Laser-Cut 125 x 180 mm MDF Chassis + 3D-Printed Cobalt Blue Front Ultrasonic Holder
     var chassisHolder = new THREE.Group();
     var fallbackChassis = buildProceduralChassis();
     chassisHolder.add(fallbackChassis);
     root.add(chassisHolder);
 
-    // 2. Four N20 Motors + Clamps + M2 Bolts/Nuts + Wheels + Orange Bat-Grip Sleeves
-    // Positions matched to AutonomousRacerBot.glb wheel cutouts!
+    var frontMountHolder = new THREE.Group();
+    var procFrontMount = buildProceduralFrontMount();
+    frontMountHolder.add(procFrontMount);
+    var fmTarget = new THREE.Vector3(0, 6.40, 6.75);
+    frontMountHolder.position.copy(fmTarget);
+    frontMountHolder.userData = { target: fmTarget.clone(), fallback: procFrontMount };
+    root.add(frontMountHolder);
+
+    // 2. Four 1:48 BO Motors + Galvanized Steel L-Clamps + M3 Bolts + 65mm Yellow BO Wheels Underneath MDF
+    // Front motors point cans rear (-Z); Rear motors point cans forward (+Z), exactly matching Robot Image3 Buttom!
     var wheelConfigs = [
-      { id: 'FL', side:  1, z:  3.6, label: 'Front-Left' },
-      { id: 'RL', side:  1, z: -6.7, label: 'Rear-Left' },
-      { id: 'FR', side: -1, z:  3.6, label: 'Front-Right' },
-      { id: 'RR', side: -1, z: -6.7, label: 'Rear-Right' }
+      { id: 'FL', side:  1, z:  4.65, dirZ: -1, label: 'Front-Left' },
+      { id: 'RL', side:  1, z: -4.65, dirZ:  1, label: 'Rear-Left' },
+      { id: 'FR', side: -1, z:  4.65, dirZ: -1, label: 'Front-Right' },
+      { id: 'RR', side: -1, z: -4.65, dirZ:  1, label: 'Rear-Right' }
     ];
 
     var batGripBump = makeBatGripBumpTexture();
     var batGripMat = new THREE.MeshStandardMaterial({
-      color: 0xff5a1f,
-      roughness: 0.72,
-      metalness: 0.04,
+      color: 0x1e293b, // Classic dark charcoal/black rubber BO wheel tire tread
+      roughness: 0.78,
+      metalness: 0.05,
       bumpMap: batGripBump,
-      bumpScale: 0.14
+      bumpScale: 0.22
     });
 
     var motors = [];
@@ -794,30 +887,29 @@
     var wheelRimHolders = [];
 
     wheelConfigs.forEach(function (cfg) {
-      // N20 Motor
-      var motor = buildN20Motor(cfg.side);
-      var mTarget = new THREE.Vector3(cfg.side * 4.15, 1.05, cfg.z);
+      // 1:48 BO Motor Mounted Underneath MDF (center Y = 2.35 cm, flush under MDF Y = 3.45 cm)
+      var motor = buildN20Motor(cfg.side, cfg.dirZ);
+      var mTarget = new THREE.Vector3(cfg.side * 5.05, 2.35, cfg.z);
       motor.position.copy(mTarget);
-      motor.userData = { target: mTarget.clone(), side: cfg.side, id: cfg.id };
+      motor.userData = { target: mTarget.clone(), side: cfg.side, dirZ: cfg.dirZ, id: cfg.id };
       root.add(motor);
       motors.push(motor);
 
-      // 3D-Printed Orange Motor Clamp
+      // Galvanized Steel L-Bracket Clamp Holding BO Motor Underneath MDF
       var clampHolder = new THREE.Group();
-      var procClamp = buildProceduralClamp();
+      var procClamp = buildProceduralClamp(cfg.side);
       clampHolder.add(procClamp);
-      var cTarget = new THREE.Vector3(cfg.side * 4.35, 0.45, cfg.z);
+      var cTarget = new THREE.Vector3(cfg.side * 5.05, 2.35, cfg.z);
       clampHolder.position.copy(cTarget);
-      clampHolder.rotation.y = Math.PI / 2;
       clampHolder.userData = { target: cTarget.clone(), side: cfg.side, id: cfg.id, fallback: procClamp };
       root.add(clampHolder);
       clamps.push(clampHolder);
 
-      // 2x M2x10mm Socket Bolts + 2x M2 Hex Nuts per clamp
-      [-1.08, 1.08].forEach(function (zOff) {
+      // 2x M3 Vertical Clamp Bolts through MDF + Nuts underneath
+      [-0.65, 0.65].forEach(function (zOff) {
         var pair = buildM2BoltAndNut();
-        var bTarget = new THREE.Vector3(cfg.side * 4.35, 0.52, cfg.z + zOff);
-        var nTarget = new THREE.Vector3(cfg.side * 4.35, -0.05, cfg.z + zOff);
+        var bTarget = new THREE.Vector3(cfg.side * 4.85, 3.65, cfg.z + zOff);
+        var nTarget = new THREE.Vector3(cfg.side * 4.85, 3.30, cfg.z + zOff);
         pair.bolt.position.copy(bTarget);
         pair.nut.position.copy(nTarget);
         root.add(pair.bolt, pair.nut);
@@ -830,31 +922,31 @@
         });
       });
 
-      // Wheel Assembly (Rotates around X axle!)
+      // 65mm Yellow 5-Spoke BO Wheel + Black Rubber Tire (radius = 3.00 cm => tire bottom hits floorY = -0.65!)
       var wheelPivot = new THREE.Group();
-      var wTarget = new THREE.Vector3(cfg.side * 6.05, 1.05, cfg.z);
+      var wTarget = new THREE.Vector3(cfg.side * 7.80, 2.35, cfg.z);
       wheelPivot.position.copy(wTarget);
 
-      // Rim holder (loads Original_Robojunkies_wheel.glb or procedural white 3-spoke rim)
+      // Rim holder (Yellow 5-spoke BO wheel rim)
       var rimHolder = new THREE.Group();
       var procRim = buildProceduralWheelRim();
       rimHolder.add(procRim);
-      rimHolder.rotation.y = Math.PI / 2; // Align GLB Z-axle to robot X-axle
+      rimHolder.rotation.y = Math.PI / 2; // Align Z-axle to robot X-axle
       rimHolder.userData = { fallback: procRim };
       wheelPivot.add(rimHolder);
       wheelRimHolders.push(rimHolder);
 
-      // Vibrant Orange Octopus Cricket Bat-Grip Tire Sleeve
-      var tireShellGeo = new THREE.CylinderGeometry(1.70, 1.70, 1.86, 30, 1, true);
+      // Molded Black Rubber Treaded BO Tire Sleeve (outer radius 3.00 cm, width 2.60 cm)
+      var tireShellGeo = new THREE.CylinderGeometry(3.00, 3.00, 2.60, 32, 1, true);
       var tireShell = new THREE.Mesh(tireShellGeo, batGripMat);
       tireShell.rotation.z = Math.PI / 2;
       tireShell.castShadow = true;
-      var tireLipOut = new THREE.Mesh(new THREE.RingGeometry(1.42, 1.70, 30), batGripMat);
+      var tireLipOut = new THREE.Mesh(new THREE.RingGeometry(2.22, 3.00, 32), batGripMat);
       tireLipOut.rotation.y = Math.PI / 2;
-      tireLipOut.position.x = 0.93;
-      var tireLipIn = new THREE.Mesh(new THREE.RingGeometry(1.42, 1.70, 30), batGripMat);
+      tireLipOut.position.x = 1.30;
+      var tireLipIn = new THREE.Mesh(new THREE.RingGeometry(2.22, 3.00, 32), batGripMat);
       tireLipIn.rotation.y = -Math.PI / 2;
-      tireLipIn.position.x = -0.93;
+      tireLipIn.position.x = -1.30;
 
       var gripGroup = new THREE.Group();
       gripGroup.add(tireShell, tireLipOut, tireLipIn);
@@ -871,39 +963,39 @@
       wheels.push(wheelPivot);
     });
 
-    // 3. Double-Sided Foam Tape & Orange 7.4V LiPo Battery (Center Bay)
+    // 3. Double-Sided Tape & Enclosed 18650 x 2 Switched Battery Holder (Rear MDF Bay @ Z = -7.05)
     var batParts = buildBatteryAndTape();
-    var tapeTarget = new THREE.Vector3(0, 0.48, -0.3);
+    var tapeTarget = new THREE.Vector3(0, 3.94, -7.05);
     batParts.tapeMesh.position.copy(tapeTarget);
     batParts.tapeMesh.userData = { target: tapeTarget.clone() };
     root.add(batParts.tapeMesh);
 
-    var batTarget = new THREE.Vector3(0, 0.56, -0.3);
+    var batTarget = new THREE.Vector3(0, 4.00, -7.05);
     batParts.batteryGroup.position.copy(batTarget);
     batParts.batteryGroup.userData = { target: batTarget.clone() };
     root.add(batParts.batteryGroup);
 
-    // 4. L298N Dual H-Bridge Motor Driver (Rests flush on 4 front CAD standoffs @ Y=1.80 cm!)
+    // 4. L298N Dual H-Bridge Motor Driver (Mid-Rear on MDF @ Z = -2.60, Heatsink facing -Z rear!)
     var l298n = buildL298N();
-    var l298Target = new THREE.Vector3(-0.28, 1.80, 4.12);
+    var l298Target = new THREE.Vector3(0.0, 4.05, -2.60);
     l298n.group.position.copy(l298Target);
     l298n.group.userData = { target: l298Target.clone() };
     root.add(l298n.group);
 
-    // 5. Arduino UNO (Rests flush on 4 rear CAD standoffs @ Y=2.00 cm!) + M3x10mm Black CSK Screws
+    // 5. Arduino UNO (Front-Center on MDF @ Z = +2.35, USB facing -X Right, Digital pins facing -Z toward L298N!)
     var arduino = buildArduinoUno();
-    var ardTarget = new THREE.Vector3(0.68, 2.00, -5.835);
+    var ardTarget = new THREE.Vector3(0.0, 4.15, 2.35);
     arduino.group.position.copy(ardTarget);
     arduino.group.userData = { target: ardTarget.clone() };
     root.add(arduino.group);
 
-    // Exact CAD standoff hole centers for Arduino UNO R3 (matched to AutonomousRacerBot.glb to 0.2mm!)
+    // M3x10mm Black CSK Screws for Arduino UNO on front-center MDF deck
     var m3Screws = [];
     [
-      new THREE.Vector3(-2.49, 2.20, -7.74),
-      new THREE.Vector3(-2.49, 2.20, -5.01),
-      new THREE.Vector3( 2.59, 2.20, -3.44),
-      new THREE.Vector3( 2.71, 2.20, -8.25)
+      new THREE.Vector3( 3.17, 4.35,  4.25),
+      new THREE.Vector3( 3.17, 4.35,  1.52),
+      new THREE.Vector3(-1.91, 4.35, -0.05),
+      new THREE.Vector3(-2.03, 4.35,  4.76)
     ].forEach(function (pos) {
       var sc = buildM3CSKScrew();
       sc.position.copy(pos);
@@ -912,11 +1004,11 @@
       m3Screws.push(sc);
     });
 
-    // 6. Three HC-SR04 Ultrasonic Sensors on Front 3-Facet Angled Bumper (CAD hole center Y=38.3mm)
+    // 6. Three HC-SR04 Ultrasonic Sensors seated on the 3D-Printed Cobalt Blue Front Mount (@ Y = 6.40)
     var sensorConfigs = [
-      { key: 'left',   pos: new THREE.Vector3( 4.38, 3.83, 7.22), yaw:  0.61 },
-      { key: 'center', pos: new THREE.Vector3( 0.0,  3.83, 8.68), yaw:  0.0  },
-      { key: 'right',  pos: new THREE.Vector3(-4.38, 3.83, 7.22), yaw: -0.61 }
+      { key: 'left',   pos: new THREE.Vector3( 4.30, 6.40, 6.85), yaw:  0.72 },
+      { key: 'center', pos: new THREE.Vector3( 0.00, 6.40, 8.85), yaw:  0.00 },
+      { key: 'right',  pos: new THREE.Vector3(-4.30, 6.40, 6.85), yaw: -0.72 }
     ];
     var sensors = {};
     sensorConfigs.forEach(function (sc) {
@@ -963,9 +1055,9 @@
       pinMap.usRight[k] = pinInRobot(sensors.right.group, sensors.right.localPins[k]);
     });
     motors.forEach(function (m) {
-      var side = m.userData.side;
-      pinMap.motors[m.userData.id + '_A'] = m.userData.target.clone().add(new THREE.Vector3(-side * 1.75, 0.2, 0.22));
-      pinMap.motors[m.userData.id + '_B'] = m.userData.target.clone().add(new THREE.Vector3(-side * 1.75, 0.2, -0.22));
+      var dz = m.userData.dirZ || -1;
+      pinMap.motors[m.userData.id + '_A'] = m.userData.target.clone().add(new THREE.Vector3( 0.24, 0.35, dz * 4.02));
+      pinMap.motors[m.userData.id + '_B'] = m.userData.target.clone().add(new THREE.Vector3(-0.24, 0.35, dz * 4.02));
     });
 
     /* ---------- 24 Animated 3D Wires with Flowing Signal Orbs ---------- */
@@ -1023,144 +1115,83 @@
       return [a.clone(), mid1, mid2, b.clone()];
     }
 
-    // Group: 'us_pwr' (Shared 5V & GND rails to all 3 HC-SR04 sensors)
-    addWire('us_vcc_l', 'us_pwr', arch(pinMap.ard['5V'], pinMap.usLeft.VCC,   3.3,  2.4, 0), 0xef4444, 0.075);
-    addWire('us_vcc_c', 'us_pwr', arch(pinMap.ard['5V'], pinMap.usCenter.VCC, 3.6,  0.6, 0), 0xef4444, 0.075);
-    addWire('us_vcc_r', 'us_pwr', arch(pinMap.ard['5V'], pinMap.usRight.VCC,  3.3, -2.0, 0), 0xef4444, 0.075);
-    addWire('us_gnd_l', 'us_pwr', arch(pinMap.ard.GND,   pinMap.usLeft.GND,   3.0,  2.6, 0), 0x334155, 0.075);
-    addWire('us_gnd_c', 'us_pwr', arch(pinMap.ard.GND,   pinMap.usCenter.GND, 3.3,  0.8, 0), 0x334155, 0.075);
-    addWire('us_gnd_r', 'us_pwr', arch(pinMap.ard.GND,   pinMap.usRight.GND,  3.0, -1.8, 0), 0x334155, 0.075);
+    // Group: 'us_pwr' (Shared 5V & GND rails from Arduino front header to 3 HC-SR04 sensors)
+    addWire('us_vcc_l', 'us_pwr', arch(pinMap.ard['5V'], pinMap.usLeft.VCC,   2.2,  1.8, 0), 0xef4444, 0.075);
+    addWire('us_vcc_c', 'us_pwr', arch(pinMap.ard['5V'], pinMap.usCenter.VCC, 2.4,  0.4, 0), 0xef4444, 0.075);
+    addWire('us_vcc_r', 'us_pwr', arch(pinMap.ard['5V'], pinMap.usRight.VCC,  2.2, -1.8, 0), 0xef4444, 0.075);
+    addWire('us_gnd_l', 'us_pwr', arch(pinMap.ard.GND,   pinMap.usLeft.GND,   2.0,  2.0, 0), 0x334155, 0.075);
+    addWire('us_gnd_c', 'us_pwr', arch(pinMap.ard.GND,   pinMap.usCenter.GND, 2.2,  0.6, 0), 0x334155, 0.075);
+    addWire('us_gnd_r', 'us_pwr', arch(pinMap.ard.GND,   pinMap.usRight.GND,  2.0, -1.6, 0), 0x334155, 0.075);
 
     // Group: 'us_left' (Left TRIG D2, ECHO D3)
-    addWire('us_l_trig', 'us_left', arch(pinMap.ard.D2, pinMap.usLeft.TRIG, 3.3, 1.8, 0), 0x3b82f6, 0.09);
-    addWire('us_l_echo', 'us_left', arch(pinMap.ard.D3, pinMap.usLeft.ECHO, 3.6, 1.6, 0), 0x06b6d4, 0.09);
+    addWire('us_l_trig', 'us_left', arch(pinMap.ard.D2, pinMap.usLeft.TRIG, 2.6, 3.2, 0), 0x3b82f6, 0.09);
+    addWire('us_l_echo', 'us_left', arch(pinMap.ard.D3, pinMap.usLeft.ECHO, 2.9, 3.4, 0), 0x06b6d4, 0.09);
 
     // Group: 'us_center' (Center TRIG D4, ECHO D5)
-    addWire('us_c_trig', 'us_center', arch(pinMap.ard.D4, pinMap.usCenter.TRIG, 3.8,  0.2, 0), 0x22c55e, 0.09);
-    addWire('us_c_echo', 'us_center', arch(pinMap.ard.D5, pinMap.usCenter.ECHO, 4.1, -0.1, 0), 0xeab308, 0.09);
+    addWire('us_c_trig', 'us_center', arch(pinMap.ard.D4, pinMap.usCenter.TRIG, 3.1, 2.9, 0), 0x22c55e, 0.09);
+    addWire('us_c_echo', 'us_center', arch(pinMap.ard.D5, pinMap.usCenter.ECHO, 3.4, 2.6, 0), 0xeab308, 0.09);
 
     // Group: 'us_right' (Right TRIG D6, ECHO D7)
-    addWire('us_r_trig', 'us_right', arch(pinMap.ard.D6, pinMap.usRight.TRIG, 3.4, -1.6, 0), 0xf97316, 0.09);
-    addWire('us_r_echo', 'us_right', arch(pinMap.ard.D7, pinMap.usRight.ECHO, 3.7, -1.8, 0), 0xa855f7, 0.09);
+    addWire('us_r_trig', 'us_right', arch(pinMap.ard.D6, pinMap.usRight.TRIG, 2.8, -3.0, 0), 0xf97316, 0.09);
+    addWire('us_r_echo', 'us_right', arch(pinMap.ard.D7, pinMap.usRight.ECHO, 3.1, -3.2, 0), 0xa855f7, 0.09);
 
-    // Group: 'l298_logic' (IN1->D9, IN2->D8, IN3->D11, IN4->D12)
-    addWire('in1_d9',  'l298_logic', arch(pinMap.ard.D9,  pinMap.l298.IN1, 1.9, -0.2, 0), 0xfacc15, 0.095);
-    addWire('in2_d8',  'l298_logic', arch(pinMap.ard.D8,  pinMap.l298.IN2, 2.2, -0.4, 0), 0x38bdf8, 0.095);
-    addWire('in3_d11', 'l298_logic', arch(pinMap.ard.D11, pinMap.l298.IN3, 2.5, -0.5, 0), 0xec4899, 0.095);
-    addWire('in4_d12', 'l298_logic', arch(pinMap.ard.D12, pinMap.l298.IN4, 2.8, -0.7, 0), 0xc084fc, 0.095);
+    // Group: 'l298_logic' (Arduino rear Digital header D8–D12 -> L298N front IN1–IN4!)
+    addWire('in1_d9',  'l298_logic', arch(pinMap.ard.D9,  pinMap.l298.IN1, 1.2,  0.15, 0), 0xfacc15, 0.095);
+    addWire('in2_d8',  'l298_logic', arch(pinMap.ard.D8,  pinMap.l298.IN2, 1.4,  0.30, 0), 0x38bdf8, 0.095);
+    addWire('in3_d11', 'l298_logic', arch(pinMap.ard.D11, pinMap.l298.IN3, 1.6,  0.45, 0), 0xec4899, 0.095);
+    addWire('in4_d12', 'l298_logic', arch(pinMap.ard.D12, pinMap.l298.IN4, 1.8,  0.60, 0), 0xc084fc, 0.095);
 
-    // Group: 'motors_left' (OUT1 & OUT2 -> Front-Left & Rear-Left in parallel)
-    addWire('m_fl_a', 'motors_left', arch(pinMap.l298.OUT1, pinMap.motors.FL_A, 0.8, 0.5, 0), 0xf43f5e, 0.09);
-    addWire('m_fl_b', 'motors_left', arch(pinMap.l298.OUT2, pinMap.motors.FL_B, 0.6, 0.5, 0), 0xfb7185, 0.09);
-    addWire('m_rl_a', 'motors_left', arch(pinMap.l298.OUT1, pinMap.motors.RL_A, 1.2, 1.6, 0), 0xf43f5e, 0.09);
-    addWire('m_rl_b', 'motors_left', arch(pinMap.l298.OUT2, pinMap.motors.RL_B, 1.0, 1.4, 0), 0xfb7185, 0.09);
+    // Group: 'motors_left' (OUT1 & OUT2 on L298N -X edge -> route cleanly under MDF to FL & RL BO motors)
+    addWire('m_fl_a', 'motors_left', arch(pinMap.l298.OUT1, pinMap.motors.FL_A, 1.1, -4.2, 0), 0xf43f5e, 0.09);
+    addWire('m_fl_b', 'motors_left', arch(pinMap.l298.OUT2, pinMap.motors.FL_B, 0.9, -4.4, 0), 0xfb7185, 0.09);
+    addWire('m_rl_a', 'motors_left', arch(pinMap.l298.OUT1, pinMap.motors.RL_A, 1.1, -4.0, 0), 0xf43f5e, 0.09);
+    addWire('m_rl_b', 'motors_left', arch(pinMap.l298.OUT2, pinMap.motors.RL_B, 0.9, -4.2, 0), 0xfb7185, 0.09);
 
-    // Group: 'motors_right' (OUT3 & OUT4 -> Front-Right & Rear-Right in parallel)
-    addWire('m_fr_a', 'motors_right', arch(pinMap.l298.OUT3, pinMap.motors.FR_A, 0.8, -0.5, 0), 0x10b981, 0.09);
-    addWire('m_fr_b', 'motors_right', arch(pinMap.l298.OUT4, pinMap.motors.FR_B, 0.6, -0.5, 0), 0x2dd4bf, 0.09);
-    addWire('m_rr_a', 'motors_right', arch(pinMap.l298.OUT3, pinMap.motors.RR_A, 1.2, -1.4, 0), 0x10b981, 0.09);
-    addWire('m_rr_b', 'motors_right', arch(pinMap.l298.OUT4, pinMap.motors.RR_B, 1.0, -1.2, 0), 0x2dd4bf, 0.09);
+    // Group: 'motors_right' (OUT3 & OUT4 on L298N +X edge -> route cleanly under MDF to FR & RR BO motors)
+    addWire('m_fr_a', 'motors_right', arch(pinMap.l298.OUT3, pinMap.motors.FR_A, 1.1, 4.2, 0), 0x10b981, 0.09);
+    addWire('m_fr_b', 'motors_right', arch(pinMap.l298.OUT4, pinMap.motors.FR_B, 0.9, 4.4, 0), 0x2dd4bf, 0.09);
+    addWire('m_rr_a', 'motors_right', arch(pinMap.l298.OUT3, pinMap.motors.RR_A, 1.1, 4.0, 0), 0x10b981, 0.09);
+    addWire('m_rr_b', 'motors_right', arch(pinMap.l298.OUT4, pinMap.motors.RR_B, 0.9, 4.2, 0), 0x2dd4bf, 0.09);
 
-    // Group: 'pwr_lipo' (7.4V Battery XT60 on +X -> L298N 12V & GND)
-    addWire('bat_pos', 'pwr_lipo', arch(pinMap.bat.POS, pinMap.l298.V12, 1.1, 0.8, 0), 0xdc2626, 0.13);
-    addWire('bat_neg', 'pwr_lipo', arch(pinMap.bat.NEG, pinMap.l298.GND, 0.9, 0.5, 0), 0x1e293b, 0.13);
+    // Group: 'pwr_lipo' (Switched 18650 x 2 Holder at rear -> L298N 12V & GND)
+    addWire('bat_pos', 'pwr_lipo', arch(pinMap.bat.POS, pinMap.l298.V12, 2.2, -1.6, 0), 0xdc2626, 0.13);
+    addWire('bat_neg', 'pwr_lipo', arch(pinMap.bat.NEG, pinMap.l298.GND, 2.0, -1.2, 0), 0x1e293b, 0.13);
 
     // Group: 'pwr_gnd' (CRITICAL Common Ground: L298N GND <-> Arduino GND)
-    addWire('common_gnd', 'pwr_gnd', arch(pinMap.l298.GND, pinMap.ard.GND2, 2.3, 1.5, 0), 0x10b981, 0.125);
+    addWire('common_gnd', 'pwr_gnd', arch(pinMap.l298.GND, pinMap.ard.GND2, 2.4, 3.3, 0), 0x10b981, 0.125);
 
-    // Group: 'pwr_5v' (Regulated 5V Out: L298N 5V -> Arduino 5V/VIN)
-    addWire('reg_5v', 'pwr_5v', arch(pinMap.l298.V5, pinMap.ard.VIN, 2.6, 1.1, 0), 0xf97316, 0.115);
+    // Group: 'pwr_5v' (Regulated 5V Out: L298N 5V -> Arduino VIN)
+    addWire('reg_5v', 'pwr_5v', arch(pinMap.l298.V5, pinMap.ard.VIN, 2.7, 3.6, 0), 0xf97316, 0.115);
 
-    /* ---------- Try Loading Real 3D CAD (.glb) Models Seamlessly ---------- */
+    /* ---------- Load Real Electronics & 3D Mount CAD (.glb) Models Seamlessly ---------- */
     if (typeof THREE.GLTFLoader === 'function' && window.location.protocol !== 'file:') {
       var loader = new THREE.GLTFLoader();
 
-      // Load Real Chassis CAD — Vibrant Racing Yellow (distinct from blue grid, blue clamps, orange tires, red L298N, teal Arduino)
-      loader.load('3D_Models/AutonomousRacerBot.glb?v=4', function (gltf) {
+      // Load Real 3D-Printed Cobalt Blue Front Ultrasonic Sensor Mount (front_part.glb: 125mm W x 50mm H x 44.2mm D)
+      loader.load('3D_Models/front_part.glb?v=1', function (gltf) {
         var mesh = gltf.scene;
         mesh.scale.set(0.1, 0.1, 0.1);
-        var chassisMat = new THREE.MeshStandardMaterial({
-          color: 0xf5c518,
-          roughness: 0.48,
-          metalness: 0.08,
-          flatShading: true,
+        var blueMountMat = new THREE.MeshStandardMaterial({
+          color: 0x2563eb,
+          roughness: 0.42,
+          metalness: 0.06,
           side: THREE.DoubleSide
         });
         mesh.traverse(function (c) {
           if (c.isMesh) {
-            if (c.geometry && !c.geometry.attributes.normal) {
-              c.geometry.computeVertexNormals();
-            }
             c.castShadow = true;
             c.receiveShadow = true;
-            c.material = chassisMat;
+            c.material = blueMountMat;
           }
         });
-        chassisHolder.remove(fallbackChassis);
-        chassisHolder.add(mesh);
-        if (onCadLoaded) onCadLoaded('chassis');
-      }, undefined, function () { /* Keep procedural chassis cleanly */ });
+        frontMountHolder.remove(procFrontMount);
+        frontMountHolder.add(mesh);
+        if (onCadLoaded) onCadLoaded('frontMount');
+      }, undefined, function () { /* Keep procedural front mount cleanly */ });
 
-      // Load Real 3D-Printed Wheel CAD — Crisp Pearl White Spokes inside Orange Bat-Grip Tires
-      loader.load('3D_Models/Original_Robojunkies_wheel.glb?v=4', function (gltf) {
-        var template = gltf.scene;
-        template.scale.set(0.1, 0.1, 0.1);
-        var wheelMat = new THREE.MeshStandardMaterial({
-          color: 0xf4f7fb,
-          roughness: 0.40,
-          metalness: 0.06,
-          side: THREE.DoubleSide
-        });
-        template.traverse(function (c) {
-          if (c.isMesh) {
-            if (c.geometry && !c.geometry.attributes.normal) {
-              c.geometry.computeVertexNormals();
-            }
-            c.castShadow = true;
-            c.receiveShadow = true;
-            c.material = wheelMat;
-          }
-        });
-        wheelRimHolders.forEach(function (holder) {
-          if (holder.userData.fallback) holder.remove(holder.userData.fallback);
-          holder.add(template.clone(true));
-        });
-        if (onCadLoaded) onCadLoaded('wheels');
-      }, undefined, function () { /* Keep procedural wheels cleanly */ });
-
-      // Load Real 3D-Printed Motor Clamp CAD — Electric Cobalt Blue (distinct from yellow chassis & brass N20 motors!)
-      loader.load('3D_Models/motor_clamp.glb?v=4', function (gltf) {
-        var template = gltf.scene;
-        template.scale.set(0.1, 0.1, 0.1);
-        var clampMat = new THREE.MeshStandardMaterial({
-          color: 0x2e80f5,
-          roughness: 0.45,
-          metalness: 0.08,
-          flatShading: true,
-          side: THREE.DoubleSide
-        });
-        template.traverse(function (c) {
-          if (c.isMesh) {
-            if (c.geometry && !c.geometry.attributes.normal) {
-              c.geometry.computeVertexNormals();
-            }
-            c.castShadow = true;
-            c.receiveShadow = true;
-            c.material = clampMat;
-          }
-        });
-        clamps.forEach(function (holder) {
-          if (holder.userData.fallback) holder.remove(holder.userData.fallback);
-          holder.add(template.clone(true));
-        });
-        if (onCadLoaded) onCadLoaded('clamps');
-      }, undefined, function () { /* Keep procedural clamps cleanly */ });
-
-      // Load Real Arduino UNO R3 Photorealistic 3D Model (exact 6.86cm x 5.33cm PCB, aligned to all 4 CAD standoffs!)
+      // Load Real Arduino UNO R3 Photorealistic 3D Model (USB-B at -X Right, Digital pins at -Z facing L298N!)
       loader.load('3D_Models/arduino_uno.glb?v=1', function (gltf) {
         var mesh = gltf.scene;
-        // Exact PCB calibration: raw PCB W=1.1423 (5.33cm), L=1.4724 (6.86cm) => scale = 4.6626
-        // Center pure PCB at (0, 0) and place PCB bottom flush at Y = 0
         var sc = 4.6626;
         mesh.scale.set(sc, sc, sc);
         mesh.position.set(-0.02305 * sc, -0.0363 * sc, 0.15685 * sc);
@@ -1176,17 +1207,15 @@
         });
         var wrapper = new THREE.Group();
         wrapper.add(mesh);
-        wrapper.rotation.y = Math.PI / 2; // USB-B at (+X, +Z), Digital header at +Z, Power/Analog at -Z
+        wrapper.rotation.y = -Math.PI / 2; // USB-B & DC jack on -X (Right), Digital header on -Z (rear toward L298N)
         arduino.visualHolder.remove(arduino.fallback);
         arduino.visualHolder.add(wrapper);
         if (onCadLoaded) onCadLoaded('arduino');
       }, undefined, function () { /* Keep procedural Arduino cleanly */ });
 
-      // Load Real L298N Dual H-Bridge 3D Model (exact 4.30cm x 4.37cm PCB, flush on 4 front CAD standoffs!)
+      // Load Real L298N Dual H-Bridge 3D Model (Heatsink facing -Z rear battery box, Power & Logic pins facing +Z Arduino!)
       loader.load('3D_Models/l298n.glb?v=1', function (gltf) {
         var mesh = gltf.scene;
-        // Raw model is in real-world meters (0.0430m x 0.0437m) => scale 100 -> cm
-        // Center PCB at (0, 0) and place PCB bottom flush at Y = 0
         mesh.scale.set(100, 100, 100);
         mesh.position.set(0.076, 0.418, 0.673);
         mesh.traverse(function (c) {
@@ -1195,7 +1224,6 @@
             c.receiveShadow = true;
             if (c.material) {
               c.material.side = THREE.DoubleSide;
-              // Bind real yellow jumper cap material (Amarelo.001) to live Chapter 5 highlight pulse!
               if (c.material.name === 'Amarelo.001') {
                 c.material.emissive = new THREE.Color(0xf59e0b);
                 c.material.emissiveIntensity = 0.15;
@@ -1207,7 +1235,7 @@
         });
         var wrapper = new THREE.Group();
         wrapper.add(mesh);
-        wrapper.rotation.y = Math.PI; // Heatsink faces +Z (front bumper), Power & Logic pins face -Z (rear)
+        wrapper.rotation.y = 0; // Heatsink faces -Z (rear), Power & Logic pins face +Z (Arduino)
         l298n.visualHolder.remove(l298n.fallback);
         l298n.visualHolder.add(wrapper);
         if (onCadLoaded) onCadLoaded('l298n');
@@ -1264,6 +1292,7 @@
     return {
       root: root,
       chassis: chassisHolder,
+      frontMount: frontMountHolder,
       motors: motors,
       clamps: clamps,
       m2Fasteners: m2Fasteners,
@@ -1289,7 +1318,7 @@
     floorTex.wrapT = THREE.RepeatWrapping;
     floorTex.repeat.set(22, 22);
 
-    // Ground plane aligns with bottom of 3.4cm bat-grip wheels (wheel center Y=1.05, radius=1.70 => Y=-0.65)
+    // Ground plane aligns with bottom of 65mm BO wheels (wheel center Y=2.35, radius=3.00 => Y=-0.65)
     var floorY = -0.65;
     var floor = new THREE.Mesh(
       new THREE.PlaneGeometry(240, 240),

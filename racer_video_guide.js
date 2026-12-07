@@ -11,11 +11,11 @@
   /* ---------- 8 Chapters Definition ---------- */
   var CHAPTERS = [
     { id: 0, start: 0,   end: 25,  short: 'Meet the Bot',    title: 'Meet the 4WD Fork Robot' },
-    { id: 1, start: 25,  end: 65,  short: '14 Components',   title: 'Required Components Roll-Call' },
+    { id: 1, start: 25,  end: 65,  short: '13 Components',   title: 'Required Components Roll-Call' },
     { id: 2, start: 65,  end: 115, short: '3D Assembly',     title: 'Step-by-Step Mechanical Assembly' },
     { id: 3, start: 115, end: 145, short: 'Sensor Wiring',   title: 'Ultrasonic Sensor Wiring (D2–D7)' },
     { id: 4, start: 145, end: 175, short: 'Motor Wiring',    title: 'L298N Driver & 4WD Parallel Motors' },
-    { id: 5, start: 175, end: 198, short: 'Power & Safety',  title: '7.4V LiPo Power & Golden Safety Rules' },
+    { id: 5, start: 175, end: 198, short: 'Power & Safety',  title: '18650 Li-Ion + Switch & Safety Rules' },
     { id: 6, start: 198, end: 230, short: 'Arduino Code',    title: 'Arduino Code Walkthrough' },
     { id: 7, start: 230, end: 260, short: 'Live Race Demo',  title: 'Live Autonomous Obstacle Run' }
   ];
@@ -37,18 +37,18 @@
     },
     {
       s: 18, e: 25, ch: 0, sfx: 'spark',
-      caption: 'In under 5 minutes, you will learn <strong>all 14 parts</strong>, <strong>3D assembly</strong>, <strong>every wire</strong>, and the <strong>Arduino code</strong>.',
+      caption: 'In under 5 minutes, you will learn <strong>all 13 parts</strong>, <strong>3D assembly</strong>, <strong>every wire</strong>, and the <strong>Arduino code</strong>.',
       voice: 'In just over four minutes, we will cover every component, full mechanical assembly, exact wiring connections, and the Arduino code.',
       panel: { type: 'intro', stage: 2 }
     },
 
-    // CH 2: All 14 Required Components (25 - 65)
+    // CH 2: All 13 Required Components (25 - 65)
     {
       s: 25, e: 33, ch: 1, sfx: 'chime',
       caption: '<strong>Part 1 — The Brain:</strong> Arduino UNO (ATmega328P, 5V, 16 MHz) reads all 3 sensors and commands the motors every 50 ms.',
-      voice: 'Let us inspect all fourteen parts. First, the brain: an Arduino Uno running at sixteen megahertz with fourteen digital pins.',
+      voice: 'Let us inspect all thirteen parts. First, the brain: an Arduino Uno running at sixteen megahertz with fourteen digital pins.',
       panel: {
-        type: 'component', count: '1 / 14', name: 'Arduino UNO', qty: 'Qty: 1',
+        type: 'component', count: '1 / 13', name: 'Arduino UNO', qty: 'Qty: 1',
         img: 'arduino_Uno.png',
         desc: 'ATmega328P 5V microcontroller. Reads Left, Center & Right distances and drives PWM speed signals to the L298N.',
         chips: [['Clock', '16 MHz'], ['Digital I/O', '14 (6 PWM)'], ['Power', '5V Logic'], ['Role', 'Central Brain']]
@@ -59,7 +59,7 @@
       caption: '<strong>Part 2 — 3-Way Radar Eyes:</strong> Three HC-SR04 ultrasonic sensors measure distances from 2 cm to 400 cm with 3 mm precision.',
       voice: 'Next are three HC SR zero four ultrasonic sensors arranged left, center, and right for wide one-hundred-eighty-degree forward vision.',
       panel: {
-        type: 'component', count: '2 / 14', name: 'HC-SR04 Ultrasonic Sensors', qty: 'Qty: 3',
+        type: 'component', count: '2 / 13', name: 'HC-SR04 Ultrasonic Sensors', qty: 'Qty: 3',
         img: 'ultrasonic_sensor.png',
         desc: 'Emits 40 kHz acoustic bursts from TRIG and measures echo return time on ECHO — zero moving parts!',
         chips: [['Range', '2–400 cm'], ['Precision', '3 mm'], ['Frequency', '40 kHz'], ['Pins Used', 'D2 to D7']]
@@ -67,61 +67,61 @@
     },
     {
       s: 41, e: 49, ch: 1, sfx: 'snap',
-      caption: '<strong>Parts 3–5 — Power & Propulsion:</strong> L298N Dual H-Bridge driver, 4× N20 300 RPM micro metal gear motors, and a 7.4V 850mAh 2S LiPo battery.',
-      voice: 'For muscle and power: an L298N dual H-bridge driver, four 300 RPM N20 metal gear motors, and a high-discharge 7.4 volt 2S LiPo battery.',
+      caption: '<strong>Parts 3–6 — Power &amp; Propulsion:</strong> L298N Dual H-Bridge, 4× Strong-Magnet BO motors, and 2× DMEGC 18650 Li-Ion cells in a switched holder.',
+      voice: 'For muscle and power: an L298N dual H-bridge driver, four strong-magnet BO DC gear motors, and two 18650 lithium-ion cells inside an enclosed switched holder.',
       panel: {
-        type: 'component', count: '3–5 / 14', name: 'L298N + 4× N20 Motors + 7.4V LiPo', qty: 'Driver, 4 Motors, 1 Battery',
-        img: 'L298_Motor_Driver.jpg',
-        desc: 'Arduino pins cannot power motors directly. The L298N switches high 7.4V LiPo current safely across all 4 all-metal N20 gear motors.',
-        chips: [['L298N', '2A / Channel'], ['N20 Motors', '4× 300 RPM'], ['LiPo Pack', '7.4V 850mAh'], ['Drive', '4WD Diff-Steer']]
+        type: 'component', count: '3–6 / 13', name: 'L298N + 4× BO Motors + 2× 18650 Li-Ion', qty: 'Driver, 4 Motors, 2 Cells + Box',
+        img: 'BO_Motors.png',
+        desc: 'Arduino pins cannot drive motors directly. The L298N switches 7.4V power from two 2900mAh 18650 cells across all 4 strong-magnet EMC BO motors.',
+        chips: [['L298N', '2A / Channel'], ['BO Motors', '4× 1:48 EMC'], ['18650 ×2', '7.4V 2900mAh'], ['Holder', 'Cover + Switch']]
       }
     },
     {
       s: 49, e: 57, ch: 1, sfx: 'snap',
-      caption: '<strong>Parts 6–8 — 3D-Printed CAD Parts:</strong> Custom 4WD Chassis, 4× custom D-shaft drive wheels, and 4× orange N20 motor clamps.',
-      voice: 'Next are our custom 3D printed parts: the angled-bumper chassis, four precision D-shaft wheels, and four rigid motor mounting clamps.',
+      caption: '<strong>Parts 7–9 — MDF Chassis, Steel Clamps &amp; 3D Mount:</strong> Laser-cut 125×180mm MDF deck, 4× metal L-clamps underneath, and 3D-printed front ultrasonic holder.',
+      voice: 'Next are our structural parts: a rigid laser-cut MDF chassis baseplate, four galvanized steel L-bracket clamps underneath, and a 3D printed cobalt-blue sensor holder.',
       panel: {
-        type: 'component', count: '6–8 / 14', name: '3D-Printed Chassis, Wheels & Clamps', qty: '1 Chassis, 4 Wheels, 4 Clamps',
-        img: 'wheel_3d_render.png',
-        desc: 'Print in PLA or PETG from the downloadable STL & STEP CAD files right below on this webpage!',
-        chips: [['Chassis', 'AutonomousRacerBot.stl'], ['Wheels ×4', 'Robojunkies.step'], ['Clamps ×4', 'motor clamp.stl'], ['Infill', '60–100% Rigid']]
+        type: 'component', count: '7–9 / 13', name: 'MDF Base, Steel L-Clamps & 3D Mount', qty: '1 MDF Base, 4 Clamps, 1 Mount',
+        img: 'mdf_base_preview.svg?v=2',
+        desc: 'Galvanized steel L-clamps bolt all 4 BO motors underneath the MDF plate, while the 3D-printed front bumper aligns all 3 ultrasonic sensors.',
+        chips: [['Chassis', '125×180mm MDF'], ['Clamps ×4', 'Under-MDF Steel'], ['3D Mount', '3-Way HC-SR04'], ['Mounting', 'M3 Bolts']]
       }
     },
     {
       s: 57, e: 65, ch: 1, sfx: 'spark',
-      caption: '<strong>Parts 9–14 — Grip, Fasteners & Wiring:</strong> Octopus cricket bat grip tires, M2 bolts & hex nuts, M3 CSK screws, double-sided tape, and DuPont jumpers!',
-      voice: 'Finally, octopus cricket bat grip for high-traction tires, M2 bolts and nuts, flush M3 screws, heavy double-sided tape, and multi-color jumper wires.',
+      caption: '<strong>Parts 10–13 — Wheels, Fasteners &amp; Wiring:</strong> High-grip 65mm yellow BO wheels, M3 mounting screws, heavy-duty double-sided tape, and DuPont jumpers!',
+      voice: 'Finally, high-grip sixty-five millimeter yellow BO wheels, M3 mounting screws, double-sided tape for the switched battery box, and multi-color jumper wires!',
       panel: {
-        type: 'component', count: '9–14 / 14', name: 'Grip, Fasteners, Tape & Jumpers', qty: 'Complete Hardware Kit',
-        img: 'bat_grip.jpg',
-        desc: 'Rubber octopus bat grip stops wheel slip on smooth floors; M2/M3 stainless & Grade 10.9 screws lock everything against vibration.',
-        chips: [['Tire Wrap', 'Cricket Bat Grip'], ['Clamp Bolts', 'M2×10mm + Nuts'], ['Board Screws', 'M3×10mm CSK ×3'], ['Wiring', '~20 DuPont + Tape']]
+        type: 'component', count: '10–13 / 13', name: 'Yellow BO Wheels, Screws & Jumpers', qty: 'Complete Hardware Kit',
+        img: 'BO_Wheel.jpg',
+        desc: '65mm BO wheels with black rubber treaded tires press straight onto BO shafts; M3 screws and double-sided tape secure all electronics cleanly.',
+        chips: [['Tires', '65mm Rubber Tread'], ['Fasteners', 'M3×10mm Screws'], ['Adhesive', 'Double-Sided Tape'], ['Wiring', 'DuPont Jumpers']]
       }
     },
 
     // CH 3: Step-by-Step 3D Mechanical Assembly (65 - 115)
     {
       s: 65, e: 78, ch: 2, sfx: 'snap',
-      caption: '<strong>Assembly Step 1:</strong> Slide all <strong>4× N20 motors</strong> into the chassis slots, cap with <strong>3D motor clamps</strong>, and lock with <strong>M2×10mm bolts &amp; hex nuts</strong>.',
-      voice: 'Time to build! Step one: place two N20 motors on each side of the chassis, snap on the four orange clamps, and lock them down with M2 bolts and hex nuts.',
+      caption: '<strong>Assembly Step 1:</strong> Bolt all <strong>4× BO motors underneath the MDF chassis</strong> using <strong>galvanized steel L-bracket clamps</strong> and M3 screws.',
+      voice: 'Time to build! Step one: fasten all four BO gear motors underneath the corners of the MDF deck using the galvanized steel L-bracket clamps and M3 screws.',
       panel: { type: 'assembly', step: 0 }
     },
     {
       s: 78, e: 90, ch: 2, sfx: 'snap',
-      caption: '<strong>Assembly Step 2:</strong> Cut 4 rings from the <strong>orange octopus cricket bat grip</strong>, stretch over the 3D wheels, and press onto each N20 D-shaft.',
-      voice: 'Step two: cut four rubber rings from the cricket bat grip, stretch them tightly over the white 3D printed rims for unbeatable floor traction, and press onto the shafts.',
+      caption: '<strong>Assembly Step 2:</strong> Press-fit all <strong>4× Yellow 65mm BO Wheels</strong> (with black rubber treaded tires) firmly onto each BO motor shaft!',
+      voice: 'Step two: press-fit all four sixty-five millimeter yellow BO wheels straight onto the motor output shafts.',
       panel: { type: 'assembly', step: 1 }
     },
     {
       s: 90, e: 103, ch: 2, sfx: 'snap',
-      caption: '<strong>Assembly Step 3:</strong> Stick <strong>double-sided tape</strong> in the center bay for the <strong>7.4V LiPo</strong>; mount the <strong>L298N</strong> up front and <strong>Arduino UNO</strong> at rear with <strong>M3 CSK screws</strong>.',
-      voice: 'Step three: apply vibration-damping double-sided tape in the center bay for the 7.4 volt battery. Mount the L298N behind the bumper and fasten the Arduino Uno at the rear using M3 countersunk screws.',
+      caption: '<strong>Assembly Step 3:</strong> Tape the <strong>18650×2 switched box</strong> at the rear, mount the <strong>L298N</strong> mid-rear, and bolt the <strong>Arduino UNO</strong> front-center!',
+      voice: 'Step three: mount the switched 18650 battery holder across the rear with double-sided tape, place the L298N mid-rear, and screw down the Arduino Uno front-center.',
       panel: { type: 'assembly', step: 2 }
     },
     {
       s: 103, e: 115, ch: 2, sfx: 'chime',
-      caption: '<strong>Assembly Step 4:</strong> Insert the <strong>3× HC-SR04 sensors</strong> into the front angled bumper — Left (+35°), Center (0°), Right (-35°). Chassis complete!',
-      voice: 'Step four: slide the three ultrasonic sensors into the angled front bumper facing left, center, and right. Your mechanical chassis is now rock solid!',
+      caption: '<strong>Assembly Step 4:</strong> Bolt the <strong>cobalt-blue 3D front mount</strong> onto the MDF nose and snap all <strong>3× HC-SR04 sensors</strong> into place!',
+      voice: 'Step four: attach the cobalt-blue 3D printed sensor mount at the front edge and slide in the left, center, and right ultrasonic sensors!',
       panel: { type: 'assembly', step: 3 }
     },
 
@@ -166,7 +166,7 @@
     },
     {
       s: 162, e: 175, ch: 4, sfx: 'spark',
-      caption: '<strong>4WD Parallel Motors:</strong> Wire BOTH Left N20 motors in parallel to <strong>OUT1 &amp; OUT2</strong>, and BOTH Right N20 motors in parallel to <strong>OUT3 &amp; OUT4</strong>!',
+      caption: '<strong>4WD Parallel Motors:</strong> Wire BOTH Left BO motors in parallel to <strong>OUT1 &amp; OUT2</strong>, and BOTH Right BO motors in parallel to <strong>OUT3 &amp; OUT4</strong>!',
       voice: 'For true four-wheel drive, wire both left motors in parallel to OUT1 and OUT2, and both right motors in parallel to OUT3 and OUT4. Both wheels on each side now spin in sync!',
       panel: { type: 'wiring_motor', activeIdx: 2 }
     },
@@ -174,8 +174,8 @@
     // CH 6: Power Supply & Safety Rules (175 - 198)
     {
       s: 175, e: 183, ch: 5, sfx: 'powerup',
-      caption: '<strong>7.4V LiPo Input:</strong> Connect Red <strong>(+) → L298N 12V/VMS</strong> and Black <strong>(-) → L298N GND</strong>. Always verify polarity first!',
-      voice: 'Power time! Connect the 7.4 volt LiPo red positive lead to the L298N 12 volt terminal and black negative to ground. Always double-check polarity first!',
+      caption: '<strong>18650 × 2 Switched Holder:</strong> With the holder switch <strong>OFF</strong>, wire Red <strong>(+) → L298N 12V/VMS</strong> and Black <strong>(-) → L298N GND</strong>!',
+      voice: 'Power time! Make sure the 18650 battery holder switch is OFF while wiring, then connect red positive to L298N twelve volts and black negative to ground.',
       panel: { type: 'wiring_power', activeIdx: 0 }
     },
     {
@@ -1108,10 +1108,10 @@
           '</div>';
       } else if (panel.type === 'assembly') {
         var asmSteps = [
-          'Mount 4× N20 Motors + Clamps + M2 Bolts/Nuts',
-          'Wrap Orange Bat Grip on 4× Wheels & Press Fit',
-          'Tape + 7.4V LiPo + L298N + Arduino (M3 CSK)',
-          'Snap 3× HC-SR04 Sensors into Angled Bumper'
+          'Bolt 4× BO Motors + Steel Clamps Under MDF',
+          'Press-Fit 4× Yellow 65mm BO Wheels on Shafts',
+          'Tape 18650 Box (Rear) + L298N + Arduino UNO',
+          'Bolt Blue 3D Mount + 3× HC-SR04 Sensors'
         ];
         var html = asmSteps.map(function (txt, idx) {
           var cls = idx < panel.step ? 'done' : (idx === panel.step ? 'active' : '');
@@ -1166,14 +1166,14 @@
           '</div>';
       } else if (panel.type === 'wiring_power') {
         var pRows = [
-          { lbl: 'LiPo Red (+7.4V)',  pin: 'L298N 12V (+)', col: '#ef4444', grp: 0 },
-          { lbl: 'LiPo Black (0V)',   pin: 'L298N GND (-)', col: '#64748b', grp: 0 },
+          { lbl: '18650 Red (+7.4V)', pin: 'L298N 12V (+)', col: '#ef4444', grp: 0 },
+          { lbl: '18650 Black (0V)',  pin: 'L298N GND (-)', col: '#64748b', grp: 0 },
           { lbl: 'COMMON GROUND',     pin: 'L298N ↔ UNO GND', col: '#10b981', grp: 1 },
           { lbl: 'Regulated 5V Out',  pin: 'L298N 5V → UNO', col: '#f97316', grp: 2 }
         ];
         sidePanel.innerHTML =
           '<div class="rvg-card">' +
-            '<div class="rvg-card-kicker"><span>&#128267; 7.4V 2S LiPo POWER</span><span>SAFETY FIRST</span></div>' +
+            '<div class="rvg-card-kicker"><span>&#128267; 2&times; 18650 + SWITCH</span><span>SAFETY FIRST</span></div>' +
             '<div class="rvg-card-heading">Power &amp; Ground Bus</div>' +
             '<div class="rvg-wire-list">' +
               pRows.map(function (r) {
@@ -1181,7 +1181,7 @@
                 return '<div class="rvg-wire-row ' + cls + '"><span class="rvg-wire-left"><span class="rvg-wire-swatch" style="background:' + r.col + ';color:' + r.col + '"></span>' + r.lbl + '</span><span class="rvg-wire-pin">' + r.pin + '</span></div>';
               }).join('') +
             '</div>' +
-            '<div class="rvg-safety-alert">&#9888;&#65039; <strong>WARNING:</strong> Never reverse +/- polarity or feed 7.4V directly into Arduino 5V/IO pins!</div>' +
+            '<div class="rvg-safety-alert">&#9888;&#65039; <strong>WARNING:</strong> Keep the 18650 holder switch OFF while wiring, verify polarity, and never feed 7.4V into 5V/IO pins!</div>' +
           '</div>';
       } else if (panel.type === 'code') {
         var sec = CODE_SECTIONS[panel.section] || CODE_SECTIONS[0];
@@ -1230,6 +1230,10 @@
       robot.root.rotation.set(0, 0, 0);
       robot.chassis.visible = true;
       robot.chassis.position.set(0, 0, 0);
+      if (robot.frontMount) {
+        robot.frontMount.visible = true;
+        robot.frontMount.position.copy(robot.frontMount.userData.target);
+      }
       robot.motors.forEach(function (m) { m.visible = true; m.position.copy(m.userData.target); });
       robot.clamps.forEach(function (c) { c.visible = true; c.position.copy(c.userData.target); });
       robot.m2Fasteners.forEach(function (f) {
@@ -1276,16 +1280,16 @@
         if (t < 9) {
           // Cinematic 360 hero orbit
           var ang = 0.55 + (t / 9) * 1.45;
-          state.camPosGoal.set(Math.sin(ang) * 23, 10.5 + Math.sin(t * 0.6) * 1.4, Math.cos(ang) * 23);
-          state.camLookGoal.set(0, 2.4, 0.8);
+          state.camPosGoal.set(Math.sin(ang) * 24, 13.5 + Math.sin(t * 0.6) * 1.4, Math.cos(ang) * 24);
+          state.camLookGoal.set(0, 4.4, 0.5);
           wheelSpinL = 5.5; wheelSpinR = 5.5;
           robot.setSonarVisual('left', true, 16, t, 0x38bdf8);
           robot.setSonarVisual('center', true, 18, t, 0x38bdf8);
           robot.setSonarVisual('right', true, 16, t, 0x38bdf8);
           callouts = [
-            { pos: new THREE.Vector3(0, 4.8, 9.2), text: '3× HC-SR04 Radar', color: '#38bdf8' },
-            { pos: new THREE.Vector3(0.68, 3.8, -5.8), text: 'Arduino UNO Brain', color: '#10b981' },
-            { pos: new THREE.Vector3(6.2, 2.2, 3.6), text: '4WD Bat-Grip Wheels', color: '#f97316' }
+            { pos: new THREE.Vector3(0, 8.2, 8.9), text: '3× HC-SR04 + 3D Front Mount', color: '#38bdf8' },
+            { pos: new THREE.Vector3(0, 6.2, 2.35), text: 'Arduino UNO (Front-Center)', color: '#10b981' },
+            { pos: new THREE.Vector3(7.8, 3.6, 4.65), text: '4WD Yellow BO Wheels', color: '#facc15' }
           ];
         } else if (t < 18) {
           // Holographic Obstacle Rises Ahead & Robot Pivots Cleanly!
@@ -1302,16 +1306,16 @@
           robot.setSonarVisual('right', true, 16, t, 0x38bdf8);
           wheelSpinL = alert ? 0.5 : 6.0;
           wheelSpinR = 7.5;
-          state.camPosGoal.set(-16, 13.5, 22);
-          state.camLookGoal.set(1.5, 2.4, 9.0);
+          state.camPosGoal.set(-16, 15.5, 22);
+          state.camLookGoal.set(1.5, 4.4, 9.0);
           callouts = [
-            { pos: new THREE.Vector3(0, 5.2, 8.8), text: alert ? 'OBSTACLE < 15 cm!' : '40 kHz SONAR', color: alert ? '#ef4444' : '#38bdf8' }
+            { pos: new THREE.Vector3(0, 8.4, 8.9), text: alert ? 'OBSTACLE < 15 cm!' : '40 kHz SONAR', color: alert ? '#ef4444' : '#38bdf8' }
           ];
         } else {
           // Sense -> Think -> Act clean hero angle
           var s3 = (t - 18) / 7;
-          state.camPosGoal.set(lerp(-14, 16, smoothstep(s3)), 14, 17);
-          state.camLookGoal.set(0, 2.4, 0.5);
+          state.camPosGoal.set(lerp(-14, 16, smoothstep(s3)), 16, 18);
+          state.camLookGoal.set(0, 4.4, 0.5);
           robot.setSonarVisual('left', true, 14, t, 0x38bdf8);
           robot.setSonarVisual('center', true, 16, t, 0x10b981);
           robot.setSonarVisual('right', true, 14, t, 0x38bdf8);
@@ -1328,32 +1332,39 @@
         powerOn = false;
         robot.setWireProgress('all', c2 > 31 ? 1 : 0, pulsePhase, c2 > 31);
 
-        // Explode every layer smoothly outward so all 14 parts are clearly visible!
-        robot.arduino.group.position.y += 6.2 * exp;
-        robot.m3Screws.forEach(function (s) { s.position.y += 8.2 * exp; });
-        robot.l298n.group.position.y += 4.6 * exp;
-        robot.battery.position.y += 3.2 * exp;
-        robot.tape.position.y += 1.7 * exp;
+        // Explode every layer smoothly outward so all 13 parts are clearly visible!
+        robot.arduino.group.position.y += 5.0 * exp;
+        robot.m3Screws.forEach(function (s) { s.position.y += 7.0 * exp; });
+        robot.l298n.group.position.y += 5.2 * exp;
+        robot.battery.position.y += 5.4 * exp;
+        robot.tape.position.y += 2.6 * exp;
+        if (robot.frontMount) {
+          robot.frontMount.position.z += 2.4 * exp;
+          robot.frontMount.position.y += 1.6 * exp;
+        }
 
-        robot.sensors.left.group.position.addScaledVector(robot.sensors.left.group.userData.outward, 3.8 * exp);
-        robot.sensors.center.group.position.addScaledVector(robot.sensors.center.group.userData.outward, 3.8 * exp);
-        robot.sensors.right.group.position.addScaledVector(robot.sensors.right.group.userData.outward, 3.8 * exp);
+        robot.sensors.left.group.position.addScaledVector(robot.sensors.left.group.userData.outward, 4.4 * exp);
+        robot.sensors.left.group.position.y += 1.6 * exp;
+        robot.sensors.center.group.position.addScaledVector(robot.sensors.center.group.userData.outward, 4.4 * exp);
+        robot.sensors.center.group.position.y += 1.6 * exp;
+        robot.sensors.right.group.position.addScaledVector(robot.sensors.right.group.userData.outward, 4.4 * exp);
+        robot.sensors.right.group.position.y += 1.6 * exp;
 
-        robot.motors.forEach(function (m) { m.position.x += m.userData.side * 2.2 * exp; });
-        robot.clamps.forEach(function (c) { c.position.y += 3.2 * exp; c.position.x += c.userData.side * 2.2 * exp; });
+        robot.motors.forEach(function (m) { m.position.x += m.userData.side * 2.2 * exp; m.position.y -= 0.7 * exp; });
+        robot.clamps.forEach(function (c) { c.position.y -= 1.5 * exp; c.position.x += c.userData.side * 3.8 * exp; });
         robot.m2Fasteners.forEach(function (f) {
-          f.bolt.position.y += 5.0 * exp; f.bolt.position.x += f.side * 2.2 * exp;
-          f.nut.position.y -= 1.2 * exp; f.nut.position.x += f.side * 2.2 * exp;
+          f.bolt.position.y += 3.2 * exp; f.bolt.position.x += f.side * 2.2 * exp;
+          f.nut.position.y -= 1.0 * exp; f.nut.position.x += f.side * 2.2 * exp;
         });
         robot.wheels.forEach(function (w) {
-          w.position.x += w.userData.side * 4.8 * exp;
-          w.userData.gripGroup.position.x = w.userData.side * 1.9 * exp;
+          w.position.x += w.userData.side * 5.0 * exp;
+          w.userData.gripGroup.position.x = 0;
         });
 
         // Slow turntable spin around exploded robot
         var orbitAng = 0.65 + (c2 / 40) * Math.PI * 1.6;
-        state.camPosGoal.set(Math.sin(orbitAng) * 28, 13.5, Math.cos(orbitAng) * 28);
-        state.camLookGoal.set(2.2, 3.8, 0);
+        state.camPosGoal.set(Math.sin(orbitAng) * 29, 16.0, Math.cos(orbitAng) * 29);
+        state.camLookGoal.set(1.8, 5.2, 0);
 
         if (c2 < 8) {
           callouts = [{ pos: robot.arduino.group.position.clone().add(new THREE.Vector3(0, 1.5, 0)), text: '1. Arduino UNO (Brain)', color: '#10b981' }];
@@ -1365,20 +1376,20 @@
         } else if (c2 < 24) {
           callouts = [
             { pos: robot.l298n.group.position.clone().add(new THREE.Vector3(0, 2.4, 0)), text: 'L298N Motor Driver', color: '#ef4444' },
-            { pos: robot.battery.position.clone().add(new THREE.Vector3(0, 2.0, 0)), text: '7.4V 850mAh LiPo', color: '#f97316' },
-            { pos: robot.motors[0].position.clone().add(new THREE.Vector3(0, 1.4, 0)), text: '4× N20 300 RPM', color: '#eab308' }
+            { pos: robot.battery.position.clone().add(new THREE.Vector3(0, 2.2, 0)), text: '2× DMEGC 18650 + Switch', color: '#84cc16' },
+            { pos: robot.motors[0].position.clone().add(new THREE.Vector3(0, 1.4, 0)), text: '4× EMC BO Motors', color: '#eab308' }
           ];
         } else if (c2 < 32) {
           callouts = [
-            { pos: new THREE.Vector3(0, 1.0, 0), text: '3D-Printed Chassis (.STL)', color: '#60a5fa' },
-            { pos: robot.clamps[0].position.clone().add(new THREE.Vector3(0, 1.4, 0)), text: '4× Motor Clamps', color: '#f59e0b' },
-            { pos: robot.wheels[0].position.clone().add(new THREE.Vector3(0, 2.1, 0)), text: '4× 3D Wheels (.STEP)', color: '#f8fafc' }
+            { pos: new THREE.Vector3(0, 4.4, 0), text: 'Laser-Cut MDF Chassis', color: '#d97706' },
+            { pos: robot.clamps[0].position.clone().add(new THREE.Vector3(0, 1.4, 0)), text: '4× Steel L-Clamps', color: '#94a3b8' },
+            { pos: robot.frontMount ? robot.frontMount.position.clone().add(new THREE.Vector3(0, 2.6, 0)) : new THREE.Vector3(0, 8.2, 8.5), text: '3D-Printed Front Mount', color: '#3b82f6' }
           ];
         } else {
           callouts = [
-            { pos: robot.wheels[0].position.clone().add(new THREE.Vector3(2.2, 2.0, 0)), text: 'Octopus Bat Grip', color: '#ff5a1f' },
-            { pos: robot.m2Fasteners[0].bolt.position.clone().add(new THREE.Vector3(0, 1.2, 0)), text: 'M2 Bolts & Hex Nuts', color: '#e2e8f0' },
-            { pos: robot.m3Screws[0].position.clone().add(new THREE.Vector3(0, 1.1, 0)), text: 'M3 CSK Screws ×3', color: '#94a3b8' }
+            { pos: robot.wheels[0].position.clone().add(new THREE.Vector3(0, 3.2, 0)), text: '4× Yellow 65mm BO Wheels', color: '#facc15' },
+            { pos: robot.m2Fasteners[0].bolt.position.clone().add(new THREE.Vector3(0, 1.2, 0)), text: 'M3 Mounting Bolts', color: '#e2e8f0' },
+            { pos: robot.m3Screws[0].position.clone().add(new THREE.Vector3(0, 1.1, 0)), text: 'M3 Board Screws', color: '#94a3b8' }
           ];
         }
       }
@@ -1392,43 +1403,40 @@
         robot.setWireProgress('all', 0, 0, false);
 
         // Hide everything not yet installed, then animate each group snapping into place!
-        // Phase A (0..13s): 4x N20 Motors -> 4x Orange Clamps -> M2 Bolts & Hex Nuts
+        // Phase A (0..13s): 4x Under-MDF BO Motors -> 4x Galvanized Steel L-Clamps -> M3 Bolts & Hex Nuts
         var pMot   = easeOutCubic(c3 / 4.2);
         var pClamp = easeOutCubic((c3 - 4.0) / 4.0);
         var pBolt  = easeOutCubic((c3 - 7.8) / 4.2);
 
         robot.motors.forEach(function (m) {
           m.visible = c3 > 0.2;
-          m.position.x = m.userData.target.x + m.userData.side * 7.5 * (1 - pMot);
+          m.position.x = m.userData.target.x + m.userData.side * 6.5 * (1 - pMot);
         });
         robot.clamps.forEach(function (c) {
           c.visible = c3 > 3.8;
-          c.position.y = c.userData.target.y + 8.5 * (1 - pClamp);
+          c.position.x = c.userData.target.x + c.userData.side * 4.5 * (1 - pClamp);
+          c.position.y = c.userData.target.y - 0.8 * (1 - pClamp);
         });
         robot.m2Fasteners.forEach(function (f) {
           f.bolt.visible = c3 > 7.6;
           f.nut.visible = c3 > 7.6;
-          f.bolt.position.y = f.boltTarget.y + 6.0 * (1 - pBolt);
+          f.bolt.position.y = f.boltTarget.y + 4.8 * (1 - pBolt);
           f.bolt.rotation.y = (1 - pBolt) * Math.PI * 6;
-          f.nut.position.y = f.nutTarget.y - 2.5 * (1 - pBolt);
+          f.nut.position.y = f.nutTarget.y - 1.6 * (1 - pBolt);
         });
 
-        // Phase B (13..25s): White 3D Wheels + Orange Bat Grip Tire Wrap + Press onto Shafts
-        var pRim  = easeOutCubic((c3 - 13.0) / 3.5);
-        var pGrip = easeOutCubic((c3 - 16.5) / 3.8);
-        var pFit  = easeOutCubic((c3 - 20.2) / 3.5);
+        // Phase B (13..25s): 4x Yellow 65mm BO Wheels + Black Rubber Tires press-fit smoothly onto shafts
+        var pWheelFit = easeOutCubic((c3 - 13.0) / 8.5);
         robot.wheels.forEach(function (w) {
           w.visible = c3 > 12.8;
-          var extraOut = 6.5 * (1 - pRim) + 2.8 * (1 - pFit);
-          w.position.x = w.userData.target.x + w.userData.side * extraOut;
-          w.userData.gripGroup.visible = c3 > 16.2;
-          w.userData.gripGroup.position.x = w.userData.side * 5.2 * (1 - pGrip);
-          var stretch = 1 + 0.12 * (1 - pGrip);
-          w.userData.gripGroup.scale.set(1, stretch, stretch);
+          w.position.x = w.userData.target.x + w.userData.side * 7.2 * (1 - pWheelFit);
+          w.userData.gripGroup.visible = true;
+          w.userData.gripGroup.position.set(0, 0, 0);
+          w.userData.gripGroup.scale.set(1, 1, 1);
         });
-        if (c3 > 23.0 && c3 < 25.2) { wheelSpinL = 7; wheelSpinR = 7; }
+        if (c3 > 22.5 && c3 < 25.2) { wheelSpinL = 7; wheelSpinR = 7; }
 
-        // Phase C (25..38s): Double-Sided Tape -> 7.4V LiPo -> L298N -> Arduino UNO + M3 CSK Screws
+        // Phase C (25..38s): Double-Sided Tape -> 18650x2 Switched Box (Rear) -> L298N (Mid-Rear) -> Arduino UNO (Front-Center) + M3 CSK Screws
         var pTape = easeOutCubic((c3 - 25.0) / 2.5);
         var pBat  = easeOutCubic((c3 - 27.5) / 3.0);
         var pL298 = easeOutCubic((c3 - 30.5) / 3.0);
@@ -1439,28 +1447,34 @@
         robot.tape.position.y = robot.tape.userData.target.y + 7.0 * (1 - pTape);
 
         robot.battery.visible = c3 > 27.3;
-        robot.battery.position.y = robot.battery.userData.target.y + 9.0 * (1 - pBat);
+        robot.battery.position.y = robot.battery.userData.target.y + 8.5 * (1 - pBat);
 
         robot.l298n.group.visible = c3 > 30.3;
-        robot.l298n.group.position.y = robot.l298n.group.userData.target.y + 9.0 * (1 - pL298);
+        robot.l298n.group.position.y = robot.l298n.group.userData.target.y + 8.5 * (1 - pL298);
 
         robot.arduino.group.visible = c3 > 33.0;
-        robot.arduino.group.position.y = robot.arduino.group.userData.target.y + 9.0 * (1 - pArd);
+        robot.arduino.group.position.y = robot.arduino.group.userData.target.y + 8.5 * (1 - pArd);
 
         robot.m3Screws.forEach(function (s) {
           s.visible = c3 > 35.2;
-          s.position.y = s.userData.target.y + 5.5 * (1 - pM3);
+          s.position.y = s.userData.target.y + 5.0 * (1 - pM3);
           s.rotation.y = (1 - pM3) * Math.PI * 6;
         });
 
-        // Phase D (38..50s): 3x HC-SR04 Ultrasonic Sensors snap into Front Bumper
-        var pUsL = easeOutCubic((c3 - 38.2) / 3.2);
-        var pUsC = easeOutCubic((c3 - 41.2) / 3.2);
-        var pUsR = easeOutCubic((c3 - 44.2) / 3.2);
+        // Phase D (38..50s): 3D-Printed Cobalt Blue Front Mount + 3x HC-SR04 Ultrasonic Sensors
+        if (robot.frontMount) {
+          var pMount = easeOutCubic((c3 - 38.0) / 2.4);
+          robot.frontMount.visible = c3 > 37.8;
+          robot.frontMount.position.z = robot.frontMount.userData.target.z + 6.5 * (1 - pMount);
+          robot.frontMount.position.y = robot.frontMount.userData.target.y + 2.5 * (1 - pMount);
+        }
+        var pUsL = easeOutCubic((c3 - 39.8) / 3.0);
+        var pUsC = easeOutCubic((c3 - 42.4) / 3.0);
+        var pUsR = easeOutCubic((c3 - 45.0) / 3.0);
         [
-          ['left', pUsL, 38.0],
-          ['center', pUsC, 41.0],
-          ['right', pUsR, 44.0]
+          ['left', pUsL, 39.6],
+          ['center', pUsC, 42.2],
+          ['right', pUsR, 44.8]
         ].forEach(function (entry) {
           var s = robot.sensors[entry[0]];
           s.group.visible = c3 > entry[2];
@@ -1469,37 +1483,37 @@
 
         // Dynamic Camera Tracking Each Assembly Zone!
         if (c3 < 13) {
-          state.camPosGoal.set(16.5, 9.5, 8.0);
-          state.camLookGoal.set(3.8, 1.4, 1.5);
+          state.camPosGoal.set(17.5, 4.4, 9.5);
+          state.camLookGoal.set(3.5, 2.8, 1.5);
           callouts = [
-            { pos: new THREE.Vector3(4.3, 2.3, 3.6), text: 'N20 + Blue Clamp + M2 Bolts', color: '#3b82f6' }
+            { pos: new THREE.Vector3(5.0, 2.9, 4.65), text: 'BO Motor + Steel L-Clamp Under MDF', color: '#facc15' }
           ];
         } else if (c3 < 25) {
-          state.camPosGoal.set(17.5, 6.5, 4.5);
-          state.camLookGoal.set(5.5, 1.3, -1.0);
+          state.camPosGoal.set(19.0, 7.8, 7.5);
+          state.camLookGoal.set(6.2, 2.6, 0.5);
           callouts = [
-            { pos: new THREE.Vector3(6.8, 3.0, 3.6), text: 'Octopus Bat-Grip Tire Sleeve', color: '#ff5a1f' }
+            { pos: new THREE.Vector3(7.8, 4.6, 4.65), text: 'Yellow 65mm BO Wheel + Tire', color: '#facc15' }
           ];
         } else if (c3 < 38) {
-          state.camPosGoal.set(-14.5, 15.5, -12.0);
-          state.camLookGoal.set(0.5, 2.2, -1.2);
+          state.camPosGoal.set(-14.5, 18.0, -13.5);
+          state.camLookGoal.set(0.2, 4.4, -1.5);
           callouts = c3 < 30.5
-            ? [{ pos: new THREE.Vector3(0, 3.0, -0.3), text: 'Tape + 7.4V LiPo Bay', color: '#f97316' }]
+            ? [{ pos: new THREE.Vector3(0, 6.4, -7.05), text: 'Tape + 18650×2 Switched Box', color: '#84cc16' }]
             : (c3 < 33.2
-              ? [{ pos: new THREE.Vector3(-0.28, 4.8, 4.12), text: 'L298N Dual H-Bridge', color: '#ef4444' }]
-              : [{ pos: new THREE.Vector3(0.68, 3.8, -5.8), text: 'Arduino UNO + M3 CSK Screws', color: '#10b981' }]);
+              ? [{ pos: new THREE.Vector3(0, 6.8, -2.60), text: 'L298N Dual H-Bridge (Mid-Rear)', color: '#ef4444' }]
+              : [{ pos: new THREE.Vector3(0, 6.6, 2.35), text: 'Arduino UNO + M3 CSK Screws', color: '#10b981' }]);
         } else {
-          state.camPosGoal.set(10.5, 10.0, 22.0);
-          state.camLookGoal.set(0.5, 3.2, 7.5);
-          if (c3 > 47) {
+          state.camPosGoal.set(11.0, 12.0, 23.0);
+          state.camLookGoal.set(0.5, 5.8, 7.5);
+          if (c3 > 47.5) {
             robot.setSonarVisual('left', true, 12, t, 0x38bdf8);
             robot.setSonarVisual('center', true, 14, t, 0x38bdf8);
             robot.setSonarVisual('right', true, 12, t, 0x38bdf8);
           }
           callouts = [
-            { pos: new THREE.Vector3(4.4, 5.2, 7.3), text: 'Left (+35°)', color: '#38bdf8' },
-            { pos: new THREE.Vector3(0, 5.2, 8.8), text: 'Center (0°)', color: '#10b981' },
-            { pos: new THREE.Vector3(-4.4, 5.2, 7.3), text: 'Right (-35°)', color: '#f97316' }
+            { pos: new THREE.Vector3(4.3, 7.8, 6.85), text: 'Left HC-SR04', color: '#38bdf8' },
+            { pos: new THREE.Vector3(0, 8.0, 8.85), text: 'Center HC-SR04', color: '#10b981' },
+            { pos: new THREE.Vector3(-4.3, 7.8, 6.85), text: 'Right HC-SR04', color: '#f97316' }
           ];
         }
       }
@@ -1527,8 +1541,8 @@
         if (c4 >= 25) robot.setSonarVisual('right', true, 13, t, 0xf97316);
 
         // Overhead angled wiring blueprint camera
-        state.camPosGoal.set(9.5, 22.5, 11.5);
-        state.camLookGoal.set(1.5, 2.2, 1.0);
+        state.camPosGoal.set(10.5, 24.5, 13.0);
+        state.camLookGoal.set(1.2, 4.5, 2.5);
 
         if (c4 < 8) {
           callouts = [
@@ -1537,17 +1551,17 @@
         } else if (c4 < 15) {
           callouts = [
             { pos: robot.pinMap.ard.D2.clone().add(new THREE.Vector3(0, 1.0, 0)), text: 'D2 TRIG / D3 ECHO', color: '#3b82f6' },
-            { pos: new THREE.Vector3(4.4, 5.2, 7.3), text: 'LEFT HC-SR04', color: '#06b6d4' }
+            { pos: new THREE.Vector3(4.3, 7.8, 6.85), text: 'LEFT HC-SR04', color: '#06b6d4' }
           ];
         } else if (c4 < 22) {
           callouts = [
             { pos: robot.pinMap.ard.D4.clone().add(new THREE.Vector3(0, 1.0, 0)), text: 'D4 TRIG / D5 ECHO', color: '#22c55e' },
-            { pos: new THREE.Vector3(0, 5.2, 8.8), text: 'CENTER HC-SR04', color: '#eab308' }
+            { pos: new THREE.Vector3(0, 8.0, 8.85), text: 'CENTER HC-SR04', color: '#eab308' }
           ];
         } else {
           callouts = [
             { pos: robot.pinMap.ard.D6.clone().add(new THREE.Vector3(0, 1.0, 0)), text: 'D6 TRIG / D7 ECHO', color: '#f97316' },
-            { pos: new THREE.Vector3(-4.4, 5.2, 7.3), text: 'RIGHT HC-SR04', color: '#a855f7' }
+            { pos: new THREE.Vector3(-4.3, 7.8, 6.85), text: 'RIGHT HC-SR04', color: '#a855f7' }
           ];
         }
       }
@@ -1571,8 +1585,8 @@
         robot.setWireProgress('motors_right', pMR,    pulsePhase, c5 >= 22.0);
 
         if (c5 < 11) {
-          state.camPosGoal.set(11.0, 16.5, -1.5);
-          state.camLookGoal.set(1.2, 2.2, 0.2);
+          state.camPosGoal.set(11.5, 17.5, -1.5);
+          state.camLookGoal.set(0.2, 4.6, 0.0);
           callouts = [
             { pos: robot.pinMap.ard.D9.clone().add(new THREE.Vector3(0, 0.9, 0)), text: 'D8–D12 Logic Pins', color: '#facc15' },
             { pos: robot.pinMap.l298.IN2.clone().add(new THREE.Vector3(0, 1.1, 0)), text: 'L298N IN1–IN4', color: '#ec4899' }
@@ -1580,21 +1594,21 @@
         } else if (c5 < 17) {
           // Zoom right onto the yellow ENA & ENB 5V Jumper Caps!
           robot.l298n.jumperMat.emissiveIntensity = 0.65 + 0.35 * Math.sin(t * 10);
-          state.camPosGoal.set(7.5, 11.5, -2.5);
-          state.camLookGoal.set(1.2, 1.4, 2.4);
+          state.camPosGoal.set(7.5, 13.0, 2.0);
+          state.camLookGoal.set(0.8, 4.8, -0.8);
           callouts = [
             { pos: robot.pinMap.l298.ENA.clone().add(new THREE.Vector3(0, 1.0, 0)), text: 'KEEP ENA 5V JUMPER!', color: '#facc15' },
             { pos: robot.pinMap.l298.ENB.clone().add(new THREE.Vector3(0, 1.0, 0)), text: 'KEEP ENB 5V JUMPER!', color: '#facc15' }
           ];
         } else {
           // Overhead split view of Parallel 4WD Motor Pairs + spin check!
-          state.camPosGoal.set(0.5, 22.0, 8.5);
-          state.camLookGoal.set(1.2, 1.2, -0.5);
+          state.camPosGoal.set(0.5, 24.0, 9.0);
+          state.camLookGoal.set(0.2, 3.8, -0.5);
           if (c5 > 19.5 && c5 < 24.0) wheelSpinL = 8.0;
           if (c5 > 24.5) { wheelSpinL = 6.0; wheelSpinR = 8.0; }
           callouts = [
-            { pos: robot.pinMap.l298.OUT1.clone().add(new THREE.Vector3(0.5, 1.0, 0)), text: 'OUT1/2 → 2× Left Parallel', color: '#f43f5e' },
-            { pos: robot.pinMap.l298.OUT3.clone().add(new THREE.Vector3(-0.5, 1.0, 0)), text: 'OUT3/4 → 2× Right Parallel', color: '#10b981' }
+            { pos: robot.pinMap.l298.OUT1.clone().add(new THREE.Vector3(-0.5, 1.0, 0)), text: 'OUT1/2 → 2× Left Parallel', color: '#f43f5e' },
+            { pos: robot.pinMap.l298.OUT3.clone().add(new THREE.Vector3(0.5, 1.0, 0)), text: 'OUT3/4 → 2× Right Parallel', color: '#10b981' }
           ];
         }
       }
@@ -1620,12 +1634,12 @@
         robot.arduino.onLedMat.emissiveIntensity = c6 > 19.0 ? 2.2 : 0.05;
         powerOn = false; // Handled manually above!
 
-        state.camPosGoal.set(-14.5, 15.0, 1.5);
-        state.camLookGoal.set(-0.6, 1.8, -0.4);
+        state.camPosGoal.set(-14.5, 16.5, -1.5);
+        state.camLookGoal.set(-0.4, 4.5, -2.5);
 
         if (c6 < 8) {
           callouts = [
-            { pos: robot.pinMap.bat.POS.clone().add(new THREE.Vector3(0, 1.2, 0)), text: '7.4V LiPo (+ Red / - Black)', color: '#ef4444' },
+            { pos: robot.pinMap.bat.POS.clone().add(new THREE.Vector3(0, 1.4, 0)), text: '18650 × 2 Switch (+ Red / - Black)', color: '#ef4444' },
             { pos: robot.pinMap.l298.V12.clone().add(new THREE.Vector3(0, 1.1, 0)), text: 'L298N 12V & GND', color: '#f97316' }
           ];
         } else if (c6 < 16) {
@@ -1648,8 +1662,8 @@
         var c7 = t - 198;
         robot.setWireProgress('all', 1, pulsePhase, true);
         // Frame robot neatly on the left half so the right code panel never overlaps it!
-        state.camPosGoal.set(16.0, 12.5, 16.5);
-        state.camLookGoal.set(3.2, 2.2, 0.8);
+        state.camPosGoal.set(16.5, 15.0, 17.5);
+        state.camLookGoal.set(3.2, 4.2, 0.8);
 
         if (c7 < 8) {
           // Pins & thresholds
@@ -1657,7 +1671,7 @@
           robot.setSonarVisual('center', true, 15, t, 0x10b981);
           robot.setSonarVisual('right', true, 17, t, 0x38bdf8);
           callouts = [
-            { pos: new THREE.Vector3(0, 4.9, 9.0), text: 'Front < 15 cm | Sides < 17 cm', color: '#38bdf8' }
+            { pos: new THREE.Vector3(0, 7.8, 9.0), text: 'Front < 15 cm | Sides < 17 cm', color: '#38bdf8' }
           ];
         } else if (c7 < 16) {
           // getDistance() sonar bursts
@@ -1665,20 +1679,20 @@
           robot.setSonarVisual('center', true, 20, t * 1.4, 0x38bdf8);
           robot.setSonarVisual('right', true, 18, t * 1.4, 0x38bdf8);
           callouts = [
-            { pos: new THREE.Vector3(0, 5.2, 11.5), text: 'pulseIn() × 0.0343 / 2', color: '#38bdf8' }
+            { pos: new THREE.Vector3(0, 8.0, 11.5), text: 'pulseIn() × 0.0343 / 2', color: '#38bdf8' }
           ];
         } else if (c7 < 24) {
           // motorControl(L, R) live wheel rotation demos!
           var phase = Math.floor((c7 - 16) / 2.66);
           if (phase === 0) {
             wheelSpinL = 8.5; wheelSpinR = 8.5;
-            callouts = [{ pos: new THREE.Vector3(0, 4.5, 0), text: 'motorControl(255, 255) FORWARD', color: '#10b981' }];
+            callouts = [{ pos: new THREE.Vector3(0, 7.2, 0), text: 'motorControl(255, 255) FORWARD', color: '#10b981' }];
           } else if (phase === 1) {
             wheelSpinL = 7.5; wheelSpinR = 0;
-            callouts = [{ pos: new THREE.Vector3(5.5, 4.0, 1.0), text: 'motorControl(200, 0) TURN RIGHT', color: '#f59e0b' }];
+            callouts = [{ pos: new THREE.Vector3(7.0, 5.2, 1.0), text: 'motorControl(200, 0) TURN RIGHT', color: '#f59e0b' }];
           } else {
             wheelSpinL = 0; wheelSpinR = 8.5;
-            callouts = [{ pos: new THREE.Vector3(-5.5, 4.0, 1.0), text: 'motorControl(0, 255) TURN LEFT', color: '#38bdf8' }];
+            callouts = [{ pos: new THREE.Vector3(-7.0, 5.2, 1.0), text: 'motorControl(0, 255) TURN LEFT', color: '#38bdf8' }];
           }
         } else {
           // Decision Tree cycling Left / Right / Front alerts
@@ -1723,19 +1737,19 @@
         var fwdZ = Math.cos(tele.yaw);
         state.camPosGoal.set(
           tele.x - fwdX * 22 + 9,
-          17.5,
+          19.0,
           tele.z - fwdZ * 22 - 4
         );
-        state.camLookGoal.set(tele.x + fwdX * 6 + 3.5, 2.5, tele.z + fwdZ * 6);
+        state.camLookGoal.set(tele.x + fwdX * 6 + 3.5, 4.2, tele.z + fwdZ * 6);
 
         if (tele.dC < 15) {
-          callouts = [{ pos: new THREE.Vector3(0, 5.5, 9.2), text: 'FRONT ' + tele.dC.toFixed(0) + 'cm → COMPARE L/R!', color: '#ef4444' }];
+          callouts = [{ pos: new THREE.Vector3(0, 8.4, 9.2), text: 'FRONT ' + tele.dC.toFixed(0) + 'cm → COMPARE L/R!', color: '#ef4444' }];
         } else if (tele.dL < 17) {
-          callouts = [{ pos: new THREE.Vector3(4.5, 5.5, 7.5), text: 'LEFT ' + tele.dL.toFixed(0) + 'cm → TURN RIGHT', color: '#f59e0b' }];
+          callouts = [{ pos: new THREE.Vector3(4.3, 8.2, 6.85), text: 'LEFT ' + tele.dL.toFixed(0) + 'cm → TURN RIGHT', color: '#f59e0b' }];
         } else if (tele.dR < 17) {
-          callouts = [{ pos: new THREE.Vector3(-4.5, 5.5, 7.5), text: 'RIGHT ' + tele.dR.toFixed(0) + 'cm → TURN LEFT', color: '#f59e0b' }];
+          callouts = [{ pos: new THREE.Vector3(-4.3, 8.2, 6.85), text: 'RIGHT ' + tele.dR.toFixed(0) + 'cm → TURN LEFT', color: '#f59e0b' }];
         } else if (c8 > 25.5) {
-          callouts = [{ pos: new THREE.Vector3(0, 6.2, 0), text: '🏁 100% AUTONOMOUS VICTORY!', color: '#10b981' }];
+          callouts = [{ pos: new THREE.Vector3(0, 8.8, 0), text: '🏁 100% AUTONOMOUS VICTORY!', color: '#10b981' }];
         }
       }
 
