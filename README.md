@@ -1,24 +1,24 @@
-# 🤖 Autonomous Racer Robot (Fork Robot — 4WD Edition) — Guidance & Documentation
+# 🤖 Autonomous Racer Robot — Version 3 (MDF & BO Motor Edition)
 
 [![Arduino](https://img.shields.io/badge/Platform-Arduino%20UNO-00979D?style=for-the-badge&logo=arduino&logoColor=white)](https://www.arduino.cc/)
 [![Language](https://img.shields.io/badge/Language-C%2B%2B-blue?style=for-the-badge&logo=c%2B%2B)](https://isocpp.org/)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-success?style=for-the-badge&logo=github)](https://creativekhan123.github.io/Racerbot-Guidance/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-success?style=for-the-badge&logo=github)](https://creativekhan123.github.io/RacerBot_Version3/)
 [![Documentation](https://img.shields.io/badge/Documentation-Interactive%20HTML-blueviolet?style=for-the-badge)](./Autonomous_Racer_Robot.html)
 [![Sensors](https://img.shields.io/badge/Sensors-HC--SR04%20x3-green?style=for-the-badge)]()
-[![Motors](https://img.shields.io/badge/Motors-N20%20300%20RPM%20x4-orange?style=for-the-badge)]()
+[![Motors](https://img.shields.io/badge/Motors-1%3A48%20BO%20EMC%20x4-orange?style=for-the-badge)]()
 [![Driver](https://img.shields.io/badge/Driver-L298N%20Dual%20H--Bridge-red?style=for-the-badge)]()
-[![Power](https://img.shields.io/badge/Power-7.4V%20850mAh%20LiPo-yellow?style=for-the-badge)]()
-[![Status](https://img.shields.io/badge/Status-Complete%20%26%20Tested-brightgreen?style=for-the-badge)]()
+[![Power](https://img.shields.io/badge/Power-2x%2018650%20Li--Ion%20%2B%20Switch-yellow?style=for-the-badge)]()
+[![Chassis](https://img.shields.io/badge/Chassis-Laser--Cut%20MDF%20%2B%203D%20Mount-informational?style=for-the-badge)]()
 
-> **Teacher-friendly assembly, wiring, logic, and code guidance for building a 4WD autonomous obstacle-avoiding racer robot.**
+> **Teacher-friendly assembly, interactive 3D video guide (with Indian English classroom narration), wiring blueprint, CAD files, and Arduino code for building the Version 3 4WD Autonomous Racer Robot ("Fork Robot").**
 
 ---
 
 ## 📸 Project Showcase
 
 <div align="center">
-  <img src="Automonus_racer_Bot_v2.jpg" alt="Autonomous Racer Robot 4WD" width="600" style="border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);" />
-  <p><em>The assembled 4WD Autonomous Racer Robot ("Fork Robot") equipped with 3 forward-facing ultrasonic sensors in an angled bumper, L298N dual H-bridge motor driver, and 4 high-traction orange treaded wheels driven by N20 micro gear motors.</em></p>
+  <img src="Autonomous%20Racer%20Robot%20Poster.png" alt="Autonomous Racer Robot Version 3 — MDF Chassis, BO Motors, Yellow BO Wheels & 18650 Power" width="640" style="border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);" />
+  <p><em>Version 3 Autonomous Racer Robot ("Fork Robot"): 125 × 180 mm laser-cut MDF chassis, 4× strong-magnet EMC BO motors bolted underneath with steel L-clamps, 4× 65 mm yellow BO wheels, cobalt-blue 3D-printed 3-way front ultrasonic sensor mount, Arduino UNO (front-center), L298N driver (mid-rear), and 2× DMEGC 18650 Li-Ion batteries in an enclosed switched holder (rear).</em></p>
 </div>
 
 ---
@@ -26,15 +26,11 @@
 ## 📑 Table of Contents
 
 - [Project Overview](#-project-overview)
-- [Interactive Documentation Webpage](#-interactive-documentation-webpage)
-- [Hardware Components](#-hardware-components)
+- [Interactive Documentation & 3D Video Guide](#-interactive-documentation--3d-video-guide)
+- [Downloadable CAD Files](#-downloadable-cad-files)
+- [Hardware Components & Workshop Kit (17 Items)](#-hardware-components--workshop-kit-17-items)
 - [Component Gallery](#-component-gallery)
 - [Circuit & Wiring Guide](#-circuit--wiring-guide)
-  - [Ultrasonic Sensors](#1-ultrasonic-sensor-connections)
-  - [Motor Driver & Motors](#2-l298n-motor-driver-connections)
-  - [Power Supply](#3-power-supply-connections)
-- [How It Works (Autonomous Logic)](#-how-it-works-autonomous-logic)
-- [Arduino Source Code](#-arduino-source-code)
 - [Assembly & Setup (9 Steps)](#-assembly--setup-steps)
 - [Pre-Flight Testing Checklist](#-pre-flight-testing-checklist)
 - [Safety & Battery Guidelines](#-safety--battery-guidelines)
@@ -44,52 +40,58 @@
 
 ## 🎯 Project Overview
 
-The **Autonomous Racer Robot** (nicknamed **"Fork Robot"** due to its three forward-pointing sensor prongs) is an intelligent, self-navigating 4WD mobile robot built using an **Arduino UNO** microcontroller board.
+The **Autonomous Racer Robot (Version 3 — MDF & BO Motor Edition)** is an intelligent, self-navigating 4WD STEM robotics kit built on an **Arduino UNO** using zero external libraries.
 
 ### Key Capabilities:
-- **3-Way Real-Time Radar Perception**: Continuously scans distance on the **Left**, **Center**, and **Right** using three HC-SR04 ultrasonic sensors mounted at optimal forward detection angles.
-- **Dynamic 4WD Obstacle Avoidance**: Automatically steers away from walls, obstacles, and dead ends without human intervention using high-traction 4-wheel differential steering.
-- **4× N20 300 RPM Micro Gear Motors**: Heavy-duty metal reduction gearboxes provide all-wheel drive pulling power, stable low-noise running, and responsive cornering.
-- **L298N Dual H-Bridge Motor Driver**: Proven high-current dual motor driver switching 7.4V LiPo battery power smoothly across the left and right motor pairs.
-- **Beginner & Classroom Friendly**: Uses standard Arduino built-in functions with zero external dependencies, making it an ideal STEM robotics curriculum project.
+- **3-Way Real-Time Ultrasonic Perception**: Continuously scans **Left**, **Center**, and **Right** distances (`2–400 cm`) via three HC-SR04 sensors mounted inside a custom **cobalt-blue 3D-printed front bracket** (`front part.STL`).
+- **Rigid Laser-Cut MDF 4WD Deck**: A `125 × 180 mm` laser-cut MDF baseplate (`Flat pattern - mdf base.DXF`) keeps all top electronics neatly organized while four **1:48 strong-magnet EMC BO motors** mount cleanly underneath with galvanized steel L-bracket clamps.
+- **High-Capacity 2× 18650 Li-Ion Switched Power**: Two **DMEGC INR18650-29E (3.7V, 2900mAh)** cells in series (`7.4V` nominal) inside an enclosed holder with a sliding protective lid and built-in **ON/OFF slide switch**.
+- **Interactive 3D Classroom Video Guide**: Built right into [`Autonomous_Racer_Robot.html`](./Autonomous_Racer_Robot.html) with 8 chapters, calm **Indian English teacher narration** (`en-IN-PrabhatNeural`) with 2–4 second pauses between topics, orbitable 3D assembly, animated pin-by-pin wiring, live Arduino code sync, and an autonomous obstacle-course demo.
 
 ---
 
-## 🌐 Interactive Documentation Webpage
+## 🌐 Interactive Documentation & 3D Video Guide
 
-This repository includes a **complete, standalone interactive documentation webpage**:
+Open **[`Autonomous_Racer_Robot.html`](./Autonomous_Racer_Robot.html)** (or [`index.html`](./index.html)) via a local web server or GitHub Pages:
 
-📄 **[`Autonomous_Racer_Robot.html`](./Autonomous_Racer_Robot.html)**
-
-### Webpage Highlights:
-- **100% Self-Contained**: Works offline by double-clicking the file in any browser (Chrome, Edge, Safari, Firefox).
-- **Dark Mode & Light Mode**: Built-in toggle button in the navbar and a floating action button (FAB).
-- **Mobile & Android Responsive**: Specially optimized layout that renders cleanly on smartphones and tablets.
-- **Interactive Component Gallery Grid**: Click any component card to reveal detailed specifications and teacher notes.
-- **One-Click Code Copy & Download**: Download `Autonomous_Racer_Robot.ino` with a single click or copy directly into the Arduino IDE.
-- **Interactive Testing Checklist**: Check off testing steps before deployment with automatic state persistence.
-- **Print Friendly**: Specially formatted CSS for printing physical classroom handouts.
+- **Interactive 3D Build, Wiring & Code Guide**: Pause and drag the 3D scene anytime to inspect under-MDF BO motor clamps, wire routing, and sensor alignment.
+- **Dark Mode & Light Mode** with mobile-friendly responsive layout and print-friendly handouts.
+- **Interactive 3D STL/GLB & 2D DXF Preview Cards** with one-click CAD downloads.
+- **One-Click Code Copy & `.ino` Download** (`autoracerl298n.ino`) plus persistent Pre-Flight Checklist.
 
 ---
 
-## 🛒 Hardware Components
+## 📐 Downloadable CAD Files
 
-| Component | Specification | Qty | Function in Robot | Purchase / Source Link |
-| :--- | :--- | :---: | :--- | :--- |
-| **Arduino UNO** | ATmega328P, 5V, 16 MHz | 1 | Central controller executing sensor logic and motor commands | [Amazon India](https://www.amazon.in/Arduino-Uno-Rev3-SMD-A000073/dp/B00CL79U6S) |
-| **Ultrasonic Sensors** | HC-SR04 (40 kHz acoustic radar) | 3 | 3-way distance measurement (Left, Center, Right) | [Amazon India](https://www.amazon.in/REES52-Ultrasonic-Distance-Sensor-Arduino/dp/B01FDI6AHS) |
-| **Battery Pack** | Orange 7.4V 850mAh 2S LiPo Battery | 1 | High-discharge power source for motors and Arduino | [Robu.in](https://robu.in/product/orange-850mah-2s-30c-60c-lithium-polymer-battery-pack-lipo/) |
-| **L298N Motor Driver Module** | Dual H-Bridge driver board (2A/ch) | 1 | High-current driver switching power to 4 DC motors | [Robu.in](https://robu.in/product/l298n-2a-based-motor-driver-module-good-quality/?gad_source=1&gad_campaignid=20387462343&gbraid=0AAAAADvLFWdPHBJ4WOo7tem7nL7nw4T4g&gclid=CjwKCAiAhqHXBhAXEiwATbksU4IZXTA4FEj_z3hYBTVaAXA_3XAA7-emdi2HB8lAHeeJk7ujOfHiMhoCWfEQAvD_BwE) |
-| **N20 DC Gear Motors &times;4** | Micro metal gearbox, 300 RPM | 4 | All-metal geared motors providing 4WD drive torque | [Robu.in](https://robu.in/product/n20-6v-300-rpm-micro-metal-gear-motor/) |
-| **Jumper Wires** | DuPont Male-to-Female & M-M | ~20 | Signal and power interconnects between boards and sensors | [Amazon India](https://www.amazon.in/Fly-Robo-Breadboard-Wires-10cm-Male-Female-Female-Female/dp/B0CYLN6Z17) |
-| **Cricket Bat Grip** | Octopus textured rubber sleeve for wheels | 1 | High-traction tire sleeves cut & stretched over 4 wheels | [Amazon India](https://www.amazon.in/DSC-Octopus-Cricket-Grip-Color/dp/B0BG8SYZB7) |
-| **Double-Sided Tape** | Heavy-duty acrylic/foam mounting tape | 1 Roll | Secure battery pack, sensor mounts & electronics with vibration damping | [Amazon India](https://www.amazon.in/NUOVI-Double-Sided-Heavy-Duty-Furniture-Decoration/dp/B0F2N1VTHD/ref=sr_1_6_mod_primary_new?crid=299XB7XPXRR83&dib=eyJ2IjoiMSJ9.-10EyllwjhTQ0ZDl5_F04hdTce9prldFKl8b8990W63zuNwQFRMRxUR9Doldva9dw3awXpVyGdK1U6SIj4frGyUQpohTOTqz01C8sGk3Ey2-AujvWG1DGW8a-ZzEOEZx_MC-DdsGV2ju7-bJAFcIPT-Oda34c6TveRRSo7_mlOxYVNHTQyzux7iXbmfI1wI1YbFAxw4q8vyTFvUAHNRaUBDmAGc4bb2UOhSLNM_T4vj0jJpUnrRMOd8zuF4FqkTFUp1IX64PopVjMVJ04sm3JUTh41A1Yko2w5IjRfmpZnY.hD4sn07MQDxlraNNErsuSVizTGAelmyClUTp7IlavTY&dib_tag=se&keywords=double+sided+tape&qid=1789456007&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&sprefix=double+sided+tape%2Caps%2C253&sr=8-6) |
-| **Robot Chassis** | 4WD platform with angled bumper | 1 | Structural skeleton holding all 4 motors, driver, and sensors | [Download AutonomousRacerBot.stl](./AutonomousRacerBot.stl) |
-| **Wheel 3D model &times;4** | Custom 3D-printed drive wheels with N20 D-shaft hub (`Original Robojunkies.step`) | 4 | 3D-printed drive wheels fitted with octopus bat grip tire sleeves | [Download STEP](./Original%20Robojunkies.step) &bull; [Download STL](./Original_Robojunkies_wheel.stl) |
-| **3D-Printed Motor Clamps** | Custom brackets for N20 motors (`motor clamp.stl`) | 4 | Clamp 4&times; micro gear motors firmly onto chassis | [Download STL](./motor%20clamp.stl) &bull; [3D Bundle](./3D_Models/3D_Models.zip) |
-| **M2 &times; 10mm Socket Head Cap Bolts** | Stainless steel 304 Allen cap bolts | 8–12 | Secure 3D-printed motor clamps (`motor clamp.stl`) to chassis | [Robokits](https://robokits.co.in/robot-parts/nut-bolts-standoffs/allen-cap-socket-head-bolts/m2-x-10mm-socket-head-cap-stainless-steel-304-bolt-moq-12-pcs?srsltid=AYCX9vIl3XfMImSpwQeJgNYU7eYxyWvO1huRkra0ZrYR0H0_df9LIzPK) |
-| **Stainless steel hex nuts &times;3** | EasyMech M2 stainless steel hex nuts | As req. | Fasten & lock M2 bolts underneath the chassis | [Robu.in](https://robu.in/product/easymech-m2-ss-hex-nut-50-pcs/) |
-| **M3 &times; 10mm Hex CSK Screws &times;3** | Grade 10.9 High Tensile Black Oxide (Dia 3mm, Length 10mm) | 3 | Flush-head structural chassis & board mounting | [OnlyScrews.in](https://onlyscrews.in/products/m3-x-10mm-hex-allen-csk-high-tensile10-9-black-oxide-screw-dia-3mm-length-10mm?currency=INR&country=IN&variant=51455871484217&stkn=6e84ebfba1b8&utm_source=google&utm_medium=cpc&utm_campaign=Inderans_Campaign&utm_content=Other_than_fasteners_wala_copy&gad_source=1&gad_campaignid=22229905346&gclid=EAIaIQobChMIh7HMhZfrlwMVhYhmAh0E0QY9EAQYBSABEgKS3_D_BwE) |
+| File | Type | Dimensions | Download |
+| :--- | :--- | :--- | :--- |
+| **Front Ultrasonic Sensor Mount** | 3D Printable (PLA / PETG) | `125 × 50 × 44.2 mm` | [`3D_Models/front part.STL`](./3D_Models/front%20part.STL) |
+| **MDF 4WD Chassis Baseplate** | 2D Laser-Cut Pattern (3–5 mm MDF) | `125 × 180 mm` | [`3D_Models/Flat pattern - mdf base.DXF`](./3D_Models/Flat%20pattern%20-%20mdf%20base.DXF) |
+
+---
+
+## 🛒 Hardware Components & Workshop Kit (17 Items)
+
+| # | Component | Specification | Qty | Source / Buy Link |
+| :-: | :--- | :--- | :-: | :--- |
+| 1 | **Arduino UNO R3** | ATmega328P, 5V, 16 MHz, 14 Digital I/O (6 PWM) | 1 | [Amazon India](https://www.amazon.in/Arduino-Uno-Rev3-SMD-A000073/dp/B00CL79U6S) |
+| 2 | **HC-SR04 Ultrasonic Sensors** | 5V, 40 kHz, 2–400 cm range (Left, Center, Right) | 3 | [Amazon India](https://www.amazon.in/REES52-Ultrasonic-Distance-Sensor-Arduino/dp/B01FDI6AHS) |
+| 3 | **DMEGC INR18650-29E Li-Ion Battery** | 3.7V, 2900mAh rechargeable 18650 cells (2S = 7.4V) | 2 | [Robu.in](https://robu.in/product/dmegc-inr18650-29e-3-7v-2900mah-li-ion-battery/) |
+| 4 | **18650 × 2 Battery Holder with Cover & Switch** | Enclosed 2S series ABS box with sliding lid & ON/OFF switch | 1 | [Robu.in](https://robu.in/product/18650-x-2-battery-holder-with-cover-and-on-off-switch/) |
+| 5 | **L298N Motor Driver Module** | Dual H-Bridge driver board (2A/ch, onboard 5V regulator) | 1 | [Robu.in](https://robu.in/product/l298n-2a-based-motor-driver-module-good-quality/) |
+| 6 | **1:48 BO DC Gear Motors (Strong Magnet & EMC)** | Single-axis 1:48 BO motors with black EMC noise suppression | 4 | [Robu.in](https://robu.in/product/1a48-bo-motor-single-axis-black-strong-magnet-emc/) |
+| 7 | **BO Motor Metal L-Bracket Clamps** | Galvanized steel under-MDF L-brackets with M3 mounting holes | 4 | Hardware Store / Robotics Supplier |
+| 8 | **Yellow BO Robot Wheels** | 65 mm yellow 5-spoke rim with high-grip black rubber tire | 4 | [Robu.in](https://robu.in/product/robot-smart-car-wheel-tyre-bo-motor/) |
+| 9 | **MDF 4WD Robot Chassis Base** | Laser-cut `125 × 180 mm` wooden MDF deck (`3–5 mm` thick) | 1 | [Download DXF](./3D_Models/Flat%20pattern%20-%20mdf%20base.DXF) |
+| 10 | **3D-Printed Front Ultrasonic Mount** | 3-way angled holder for 3× HC-SR04 sensors (`125 × 50 × 44.2 mm`) | 1 | [Download STL](./3D_Models/front%20part.STL) |
+| 11 | **Multi-Color DuPont Jumper Wires** | 20 cm, 2.54 mm pitch Male-to-Male & Male-to-Female | ~30 | [Amazon India](https://www.amazon.in/Fly-Robo-Breadboard-Wires-10cm-Male-Female-Female-Female/dp/B0CYLN6Z17) |
+| 12 | **Double-Sided Mounting Tape** | Heavy-duty acrylic/foam vibration-damping adhesive tape | 1 Roll | [Amazon India](https://www.amazon.in/NUOVI-Double-Sided-Heavy-Duty-Furniture-Decoration/dp/B0F2N1VTHD) |
+| 13 | **M3 × 10mm Mounting Screws** | Grade 10.9 black-oxide hex CSK screws for boards & mount | As req. | [OnlyScrews.in](https://onlyscrews.in/products/m3-x-10mm-hex-allen-csk-high-tensile10-9-black-oxide-screw-dia-3mm-length-10mm) |
+| 14 | **M3 × 30mm Nut Bolts and Washers (10 Pcs)** | Long M3 × 30 mm bolts, nuts & washers for BO motors & clamps | 1 Pack | [Amazon India](https://www.amazon.in/Mifra-electronics-30mm-Bolts-Washers/dp/B0CMGL269G) |
+| 15 | **INVENTO 40 pcs M3 Nuts** | Zinc-plated M3 metric hex nuts (pack of 40) | 1 Pack | [Amazon India](https://www.amazon.in/Invento-Nuts-Zinc-Plated-Projects/dp/B073ZB26FN) |
+| 16 | **Solderless 400 Pin Breadboard** | Half-size 400-tie-point prototyping & 5V/GND bus board | 1 | [Robu.in](https://robu.in/product/solderless-400-pin-breadboard-normal-quality-without-packing/) |
+| 17 | **Two in One Screw Driver** | Taparia 810 reversible steel Phillips (+) & flat-head (−) driver | 1 | [Robu.in](https://robu.in/product/taparia-810-steel-two-in-one-screw-driver-green-and-silver/) |
+
 ---
 
 ## 📸 Component Gallery
@@ -97,95 +99,86 @@ This repository includes a **complete, standalone interactive documentation webp
 <table align="center">
   <tr>
     <td align="center" width="50%">
-      <img src="arduino_Uno.png" width="300" /><br/>
-      <strong>Arduino UNO</strong><br/>
-      <em>Main Microcontroller &middot; Brain</em>
+      <img src="arduino_Uno.png" width="280" /><br/>
+      <strong>Arduino UNO R3</strong><br/>
+      <em>Central Microcontroller &middot; Brain</em>
     </td>
     <td align="center" width="50%">
-      <img src="ultrasonic_sensor.png" width="300" /><br/>
+      <img src="ultrasonic_sensor.png" width="280" /><br/>
       <strong>HC-SR04 Ultrasonic Sensors &times;3</strong><br/>
-      <em>Acoustic 3-Way Distance Sensors</em>
+      <em>3-Way Distance Radar (Left / Center / Right)</em>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="battery.jpg" width="300" /><br/>
-      <strong>Orange 7.4V 850mAh 2S LiPo Battery</strong><br/>
-      <em>High-Discharge 2S Lithium Polymer Battery Pack</em>
+      <img src="DMEGC%20Lithium%20Battery.png" width="280" /><br/>
+      <strong>DMEGC INR18650-29E Li-Ion &times;2</strong><br/>
+      <em>3.7V 2900mAh Cells (7.4V Series)</em>
     </td>
     <td align="center" width="50%">
-      <img src="L298_Motor_Driver.jpg" width="300" /><br/>
+      <img src="Battery%20Holder%20with%20Switch.png" width="280" /><br/>
+      <strong>18650 &times; 2 Holder with Cover &amp; Switch</strong><br/>
+      <em>Enclosed Series Case with ON/OFF Switch</em>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="L298_Motor_Driver.jpg" width="280" /><br/>
       <strong>L298N Motor Driver Module</strong><br/>
-      <em>Dual H-Bridge High-Power Driver</em>
+      <em>Dual H-Bridge Motor Driver (2A / Channel)</em>
+    </td>
+    <td align="center" width="50%">
+      <img src="BO_Motors.png" width="280" /><br/>
+      <strong>1:48 BO DC Gear Motors &times;4</strong><br/>
+      <em>Strong Magnet + Black EMC Noise Suppression</em>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="M20_Motor.jpg" width="300" /><br/>
-      <strong>N20 DC Gear Motors &times;4</strong><br/>
-      <em>300 RPM Micro Metal Gear Motors (4WD)</em>
+      <img src="bo_clamp.svg" width="280" /><br/>
+      <strong>BO Motor Metal L-Bracket Clamps &times;4</strong><br/>
+      <em>Galvanized Steel Under-MDF Mounts</em>
     </td>
     <td align="center" width="50%">
-      <img src="jumper_wires.png" width="300" /><br/>
-      <strong>Multi-Color Jumper Wires</strong><br/>
-      <em>DuPont Signal & Power Interconnects</em>
+      <img src="BO_Wheel.jpg" width="280" /><br/>
+      <strong>Yellow 65 mm BO Wheels &times;4</strong><br/>
+      <em>5-Spoke Yellow Rim + Treaded Rubber Tire</em>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="bat_grip.jpg" width="300" /><br/>
-      <strong>Cricket Bat Grip</strong><br/>
-      <em>Octopus Textured Wheel Tire Sleeves</em>
+      <img src="mdf_base_preview.svg" width="280" /><br/>
+      <strong>Laser-Cut MDF 4WD Chassis Base</strong><br/>
+      <em>125 &times; 180 mm DXF Pattern</em>
     </td>
     <td align="center" width="50%">
-      <img src="Double_sided_tape.png" width="300" /><br/>
-      <strong>Double-Sided Tape</strong><br/>
-      <em>Heavy-Duty Component Adhesive Mounting Tape</em>
+      <img src="breadboard_400pin.svg" width="280" /><br/>
+      <strong>Solderless 400 Pin Breadboard</strong><br/>
+      <em>Shared 5V / GND &amp; Signal Bus</em>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="Automonus_racer_Bot_v2.jpg" width="300" /><br/>
-      <strong>4WD Robot Chassis Platform</strong><br/>
-      <em>3D-Printed Baseplate (AutonomousRacerBot.stl)</em>
+      <img src="m3_30mm_screws.png" width="240" /><br/>
+      <strong>M3 &times; 30mm Bolts, Nuts &amp; Washers</strong><br/>
+      <em>BO Motor Gearbox Through-Fasteners</em>
     </td>
     <td align="center" width="50%">
-      <img src="wheel_3d_render.png" width="300" /><br/>
-      <strong>Wheel 3D model &times;4</strong><br/>
-      <em>Custom 3D-Printed Drive Wheels (Original Robojunkies.step)</em>
+      <img src="m3_hex_nuts.png" width="240" /><br/>
+      <strong>INVENTO 40 pcs M3 Nuts</strong><br/>
+      <em>Zinc-Plated M3 Hex Nuts</em>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="motor_clamp.png" width="300" /><br/>
-      <strong>3D-Printed Motor Mounting Clamps &times;4</strong><br/>
-      <em>Chassis Motor Brackets (motor clamp.stl)</em>
+      <img src="m3_csk_screws.jpg" width="240" /><br/>
+      <strong>M3 &times; 10mm CSK Screws</strong><br/>
+      <em>Board &amp; Front Mount Mounting Hardware</em>
     </td>
     <td align="center" width="50%">
-      <img src="m2_socket_head_bolts.jpg" width="300" /><br/>
-      <strong>M2 &times; 10mm Socket Head Cap Bolts</strong><br/>
-      <em>Stainless Steel 304 Motor Clamp Fasteners</em>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="m2_hex_nuts.jpg" width="300" /><br/>
-      <strong>Stainless steel hex nuts &times;3</strong><br/>
-      <em>EasyMech M2 Stainless Steel Hex Nuts</em>
-    </td>
-    <td align="center" width="50%">
-      <img src="m3_csk_screws.jpg" width="300" /><br/>
-      <strong>M3 &times; 10mm Hex CSK Screws &times;3</strong><br/>
-      <em>Grade 10.9 High Tensile Black Oxide Screws</em>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2" width="100%">
-      <a href="Autonomous_Racer_Robot.html#components">
-        <img src="Autonomous Racer Robot Poster.png" width="500" style="object-fit:cover;max-height:220px;border-radius:8px;" /><br/>
-        <strong>Full Robot Assembly &amp; Documentation</strong><br/>
-        <em>Interactive Webpage &amp; 3D Model Viewers</em>
-      </a>
+      <img src="screwdriver_2in1.jpg" width="240" /><br/>
+      <strong>Two in One Screw Driver</strong><br/>
+      <em>Taparia 810 Reversible Workshop Tool</em>
     </td>
   </tr>
 </table>
@@ -195,290 +188,79 @@ This repository includes a **complete, standalone interactive documentation webp
 ## 🔌 Circuit & Wiring Guide
 
 <div align="center">
-  <img src="circuit_image.png" alt="Autonomous Racer Robot 4WD Circuit Diagram" width="850" style="border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);" />
-  <p><em>Full 4WD Circuit Diagram — Arduino UNO, L298N Dual H-Bridge Motor Driver, 3× HC-SR04 Ultrasonic Sensors, 4× N20 Motors, and 7.4V LiPo Battery.</em></p>
+  <img src="circuit_image.png" alt="Autonomous Racer Robot Full Circuit Diagram" width="760" />
 </div>
 
----
+### 1. Ultrasonic Sensor Connections (HC-SR04)
 
-### 1. Ultrasonic Sensor Connections
+| Sensor | VCC | GND | TRIG | ECHO |
+| :--- | :---: | :---: | :---: | :---: |
+| **Left Ultrasonic** | Arduino `5V` (via breadboard) | Arduino `GND` | `D2` | `D3` |
+| **Center Ultrasonic** | Arduino `5V` (via breadboard) | Arduino `GND` | `D4` | `D5` |
+| **Right Ultrasonic** | Arduino `5V` (via breadboard) | Arduino `GND` | `D6` | `D7` |
 
-All three HC-SR04 sensors share standard `5V` and `GND` power rails from the Arduino. Signal pins connect directly to digital I/O pins D2 through D7:
+### 2. L298N Motor Driver & 4WD Parallel BO Motors
 
-| Sensor Position | Sensor Pin | Arduino Pin | Pin Function |
-| :--- | :--- | :--- | :--- |
-| **Left Sensor** | `VCC` | `5V` | 5V Power |
-| **Left Sensor** | `GND` | `GND` | Ground |
-| **Left Sensor** | `TRIG` | `D2` | Trigger output pulse |
-| **Left Sensor** | `ECHO` | `D3` | Echo input signal |
-| **Center Sensor** | `VCC` | `5V` | 5V Power |
-| **Center Sensor** | `GND` | `GND` | Ground |
-| **Center Sensor** | `TRIG` | `D4` | Trigger output pulse |
-| **Center Sensor** | `ECHO` | `D5` | Echo input signal |
-| **Right Sensor** | `VCC` | `5V` | 5V Power |
-| **Right Sensor** | `GND` | `GND` | Ground |
-| **Right Sensor** | `TRIG` | `D6` | Trigger output pulse |
-| **Right Sensor** | `ECHO` | `D7` | Echo input signal |
+| L298N Pin / Terminal | Function | Connects To |
+| :--- | :--- | :--- |
+| **`IN1`** | Left Motors PWM Speed | Arduino `D9` |
+| **`IN2`** | Left Motors Direction | Arduino `D8` |
+| **`IN3`** | Right Motors PWM Speed | Arduino `D11` |
+| **`IN4`** | Right Motors Direction | Arduino `D12` |
+| **`ENA` & `ENB`** | Channel Enables | **Keep onboard 5V jumper caps fitted** |
+| **`OUT1` & `OUT2`** | Left 2WD Parallel Output | 2× Left BO Motors wired in parallel |
+| **`OUT3` & `OUT4`** | Right 2WD Parallel Output | 2× Right BO Motors wired in parallel |
 
----
+### 3. Power Supply Connections (Switched 18650 × 2)
 
-### 2. L298N Motor Driver Connections
-
-The L298N driver receives logic signals from the Arduino and powers the 4 N20 motors (two left motors in parallel, two right motors in parallel):
-
-| L298N Pin / Terminal | Connected To | Arduino Pin | Description |
-| :--- | :--- | :--- | :--- |
-| **IN1** | Left Motors PWM Speed | `D9` | Speed PWM signal for left motor pair |
-| **IN2** | Left Motors Direction | `D8` | Direction control for left motor pair |
-| **IN3** | Right Motors PWM Speed | `D11` | Speed PWM signal for right motor pair |
-| **IN4** | Right Motors Direction | `D12` | Direction control for right motor pair |
-| **ENA & ENB** | 5V Jumper Caps | Fitted | Keep jumpers fitted to enable both channels |
-| **OUT1 & OUT2** | Left N20 Motors (&times;2) | Motor Terminals | 2 Left motors connected in parallel |
-| **OUT3 & OUT4** | Right N20 Motors (&times;2) | Motor Terminals | 2 Right motors connected in parallel |
-
----
-
-### 3. Power Supply Connections
-
-| Terminal | Power Wire | Voltage | Notes |
-| :--- | :--- | :--- | :--- |
-| **L298N 12V / VMS (+)** | 7.4V Battery Red Wire (+) | `+7.4V` | Powers the 4 N20 motors. **Verify polarity!** |
-| **L298N GND (-)** | 7.4V Battery Black Wire (-) | `0V (GND)` | Ground reference from battery |
-| **L298N GND (-)** | Arduino GND Pin | `GND` | **Crucial!** Common ground reference |
-| **L298N 5V Out** | Arduino 5V / VIN Pin | `5V` | Optional regulated 5V to power Arduino |
-
-> ⚠️ **IMPORTANT POWER SAFETY**:
-> - Always verify battery polarity (`+` to `+`, `-` to `-`). Reversing polarity can permanently damage the L298N driver and Arduino.
-> - Never connect the 7.4V LiPo battery directly to Arduino 5V or I/O pins.
-> - Always connect L298N GND and Arduino GND together to establish a shared ground reference.
-
----
-
-## 🧠 How It Works (Autonomous Logic)
-
-The robot operates using a continuous sense-think-act control loop:
-
-```
-[Start Loop]
-     │
-     ▼
-[Read 3 Ultrasonic Sensors] (Left, Center, Right in cm)
-     │
-     ├───────────────────────────────────────────────────────┐
-     │                                                       │
-     ▼                                                       ▼
-[Center < 15 cm?]                                      [Center Clear (>= 15 cm)]
-     │ YES                                                   │
-     ▼                                                       ├─ Left < 17 cm?  ──► Turn RIGHT (200, 0)
-[Compare Clearance]                                         ├─ Right < 17 cm? ──► Turn LEFT  (0, 255)
-(Left > Right: Turn Left; Right > Left: Turn Right)         └─ Both Clear?    ──► Cruise FORWARD (255, 255)
-```
-
-### Decision Matrix:
-
-| Sensor Condition | Distance Thresholds | Robot Action | Left Motors | Right Motors |
-| :--- | :--- | :--- | :---: | :---: |
-| **Path Ahead Clear** | Center &ge; 15cm, Left & Right &ge; 17cm | Cruise forward at full speed | `FORWARD (PWM 255)` | `FORWARD (PWM 255)` |
-| **Obstacle on Left** | Left &lt; 17cm, Right &ge; 17cm | Pivot right | `FORWARD (PWM 200)` | `STOP (0)` |
-| **Obstacle on Right** | Right &lt; 17cm, Left &ge; 17cm | Pivot left | `STOP (0)` | `FORWARD (PWM 255)` |
-| **Front Obstacle / Corner** | Center &lt; 15cm | Steer towards more clearance | Left > Right: `STOP (0)`<br/>Right > Left: `FORWARD (255)` | Left > Right: `FORWARD (255)`<br/>Right > Left: `STOP (0)` |
-
----
-
-## 💻 Arduino Source Code
-
-The full, tested Arduino sketch is located at:
-
-📁 **[`arduino_code/arduino_code.ino`](./arduino_code/arduino_code.ino)** (also available as **[`autoracerl298n.ino`](./autoracerl298n.ino)**)
-
-```cpp
-// Motor Driver Pins (PWM pins on Uno: 3,5,6,9,10,11)
-const int IN1 = 9;   // Left motor speed
-const int IN2 = 8;   // Left motor direction
-const int IN3 = 11;  // Right motor speed
-const int IN4 = 12;  // Right motor direction (D12)
-
-// Ultrasonic Sensor Pins
-const int trig1 = 2;  const int echo1 = 3;   // Left sensor
-const int trig2 = 4;  const int echo2 = 5;   // Center sensor
-const int trig3 = 6;  const int echo3 = 7;   // Right sensor
-
-
-
-const float MAX_SENSOR_DISTANCE       = 200.0;  // cm
-const float FRONT_OBSTACLE_THRESHOLD  = 15.0;   // cm - center sensor triggers backup + turn
-const float SIDE_OBSTACLE_THRESHOLD   = 17.0;   // cm - left/right sensors trigger turn
-const unsigned long SENSOR_INTERVAL   = 50;     // ms between sensor reads
-const unsigned long BACKUP_DURATION   = 220;    // ms to reverse when front obstacle detected
-
-unsigned long lastSensorReadTime = 0;
-
-// ==========================================
-// MOTOR CONTROL
-// ==========================================
-
-void motor1(int speed) {       //Left Motor speed
-  if (speed > 0) {
-    digitalWrite(IN1, LOW);
-    analogWrite(IN2, speed);       // Forward
-  } else if (speed < 0) {
-    digitalWrite(IN1, HIGH);
-    analogWrite(IN2, speed);      // Backward 
-  } else {
-    digitalWrite(IN1, HIGH);
-    analogWrite(IN2, HIGH);           // Stop
-  }
-}
-
-void motor2(int speed) {      //Right Motor speed 
-  if (speed > 0) {
-    digitalWrite(IN3, LOW);
-    analogWrite(IN4, speed);       // Forward
-  } else if (speed < 0) {
-    digitalWrite(IN3, HIGH);
-    analogWrite(IN4, speed);      // Backward (negate to get positive PWM value)
-  } else {
-    digitalWrite(IN3, HIGH);
-    analogWrite(IN4, HIGH);           // Stop
-  }
-}
-
-void motorControl(int leftSpeed, int rightSpeed) {
-  motor1(leftSpeed);
-  motor2(rightSpeed);
-}
-
-
-
-void setup() {
-  Serial.begin(9600);
-
-  // Ultrasonic pins
-  pinMode(trig1, OUTPUT); pinMode(echo1, INPUT);
-  pinMode(trig2, OUTPUT); pinMode(echo2, INPUT);
-  pinMode(trig3, OUTPUT); pinMode(echo3, INPUT);
-
-  // Motor pins
-  pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);
-  pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);
-
-  motorControl(0, 0); // Start stopped
-  Serial.println("Robot Ready!");
-}
-
-
-void loop() {
-  unsigned long currentMillis = millis();
-
-
-  if (currentMillis - lastSensorReadTime >= SENSOR_INTERVAL) {
-    lastSensorReadTime = currentMillis;
-
-    float leftDist   = getDistance(trig1, echo1);
-    float centerDist = getDistance(trig2, echo2);
-    float rightDist  = getDistance(trig3, echo3);
-
-    Serial.print(leftDist);
-    Serial.print("       ");
-    Serial.print(centerDist);
-    Serial.print("       ");
-    Serial.println(rightDist);
-
-
-    if (centerDist < FRONT_OBSTACLE_THRESHOLD) {
-      // Back up briefly, then turn left for the same duration
-
-      if(leftDist>rightDist){
-        motorControl(0, 255);
-      }
-      else if(rightDist>leftDist){
-        motorControl(255, 0);
-      }
-    }
-    else if (leftDist < SIDE_OBSTACLE_THRESHOLD) {
-      motorControl(200, 0);  // Turn Right in place
-    }
-    else if (rightDist < SIDE_OBSTACLE_THRESHOLD) {
-      motorControl(0, 255);  // Turn Left in place
-    }
-    else {
-      motorControl(255, 255);   // Go Forward
-    }
-  }
-}
-
-float getDistance(int trigPin, int echoPin) {
-  digitalWrite(trigPin, LOW);
-  delayMicroseconds(2);
-  digitalWrite(trigPin, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trigPin, LOW);
-                                                                                                                                                                         
-  long timeout = (MAX_SENSOR_DISTANCE * 2.0 / 0.0343) + 3000;
-  long duration = pulseIn(echoPin, HIGH, timeout);
-
-  if (duration == 0) return MAX_SENSOR_DISTANCE;
-
-  float distance = duration * 0.0343 / 2.0;
-
-  if (distance > MAX_SENSOR_DISTANCE) return MAX_SENSOR_DISTANCE;
-  if (distance < 0) return 0.0;
-
-  return distance;
-
-}
-```
+| Source / Terminal | Destination | Voltage | Notes |
+| :--- | :--- | :---: | :--- |
+| **18650 Holder Red (+)** | L298N `12V / VMS (+)` | `+7.4V` (2S) | Keep holder switch **OFF** while wiring! |
+| **18650 Holder Black (−)** | L298N `GND (−)` | `0V` | Battery ground reference |
+| **L298N `GND (−)`** | Arduino `GND` | `GND` | **CRITICAL**: Required common ground |
+| **L298N `5V Out`** | Arduino `5V / VIN` | `5V` | Regulated logic supply for Arduino UNO |
 
 ---
 
 ## 🔨 Assembly & Setup Steps
 
-1. **Prepare 4WD Chassis**: Unpack the 4WD chassis base and identify mounting slots for the four N20 motors, L298N driver, Arduino, battery, and 3-sensor bumper.
-2. **Mount 4x N20 Motors & Wheels (with 3D Clamps & Bat Grip)**: Secure the four 300 RPM N20 micro gear motors into side mounting brackets (2 left, 2 right) using the 3D-printed motor clamps (`motor clamp.stl`) tightened with M2x10mm socket head cap bolts and locked with M2 stainless steel hex nuts. Cut four rings from the rubber cricket bat grip and stretch them securely over the four 3D-printed wheels (Original Robojunkies.step) for enhanced octopus-pattern traction, then press each wheel firmly onto the motor output shaft.
-3. **Mount Arduino & L298N Module**: Fasten the Arduino UNO and the L298N motor driver module onto the chassis using the three M3&times;10mm countersunk hex screws (`m3_csk_screws.jpg`) and standoffs, ensuring flush seating with the chassis base.
-4. **Mount 3 Ultrasonic Sensors**: Insert the three HC-SR04 sensors into the angled front bumper housing facing Left, Center, and Right.
-5. **Connect Sensor Wiring**: Connect VCC&rarr;5V, GND&rarr;GND, Left TRIG/ECHO&rarr;D2/D3, Center TRIG/ECHO&rarr;D4/D5, and Right TRIG/ECHO&rarr;D6/D7.
-6. **Connect Motor Terminals**: Wire the two left N20 motors in parallel to OUT1 & OUT2, and the two right N20 motors in parallel to OUT3 & OUT4. Connect IN1&rarr;D9, IN2&rarr;D8, IN3&rarr;D11, IN4&rarr;D12.
-7. **Mount Battery & Connect 7.4V Power Supply**: Secure the 7.4V LiPo battery pack firmly to the chassis using heavy-duty double-sided mounting tape for vibration damping. Connect battery (+) to the L298N 12V terminal, battery (-) to GND, and link L298N GND to Arduino GND (common ground). **Check polarity!**
-8. **Upload Arduino Program**: Connect Arduino to computer via USB, open `autoracerl298n.ino` in Arduino IDE, select **Arduino UNO**, and click **Upload**.
-9. **Field Test**: Place the 4WD robot on a clear floor, power on the 7.4V LiPo battery, and watch it cruise and steer smoothly around obstacles!
+1. **Prepare Laser-Cut MDF Chassis**: Lay out the `125 × 180 mm` MDF plate (`Flat pattern - mdf base.DXF`) and plan the front-to-rear layout: 3D sensor holder at front, Arduino UNO front-center, L298N mid-rear, and switched 18650 holder across the rear edge.
+2. **Bolt 4× BO Motors & Steel L-Clamps Underneath**: Mount the four 1:48 BO motors beneath the four MDF corners using galvanized steel L-bracket clamps, M3 × 30 mm bolts, M3 × 10 mm screws, and M3 nuts (gearboxes outward, silver cans inward). Press-fit all four 65 mm yellow BO wheels firmly onto the shafts.
+3. **Mount Arduino UNO & L298N Driver**: Fasten the Arduino UNO front-center (USB-B facing right, digital pins facing rear toward L298N) and mount the L298N mid-rear (black heatsink facing rear battery box, screw terminals/IN pins facing forward).
+4. **Install 3D-Printed Front Mount & 3× HC-SR04 Sensors**: Bolt `front part.STL` onto the front edge of the MDF base and slide all three HC-SR04 ultrasonic sensors in from behind so their twin transducers fit cleanly through the 6 circular cutouts.
+5. **Wire Ultrasonic Sensors (`D2–D7`)**: Use the 400-pin solderless breadboard and DuPont jumpers to share Arduino `5V` and `GND` across all 3 sensors, then wire Left (`D2/D3`), Center (`D4/D5`), and Right (`D6/D7`).
+6. **Wire BO Motors & L298N Logic (`D8–D12`)**: Wire left BO motors in parallel to `OUT1/OUT2`, right BO motors in parallel to `OUT3/OUT4`, keep `ENA/ENB` jumpers fitted, and connect `IN1→D9`, `IN2→D8`, `IN3→D11`, `IN4→D12`.
+7. **Mount Switched 18650 Battery Holder**: With the switch **OFF**, stick the 18650 × 2 holder across the rear deck using double-sided tape, wire Red (+) to L298N `12V`, Black (−) to L298N `GND`, link L298N `GND` ↔ Arduino `GND`, and insert 2× DMEGC 18650 cells.
+8. **Upload Arduino Program**: Connect Arduino UNO via USB, open [`autoracerl298n.ino`](./autoracerl298n.ino) in Arduino IDE, select **Arduino UNO**, and click **Upload**.
+9. **Field Test**: Place the robot on an open floor, slide the 18650 battery holder switch to **ON**, and watch it cruise smoothly at PWM `255` and steer around obstacles automatically!
 
 ---
 
 ## ✅ Pre-Flight Testing Checklist
 
-- [ ] Arduino UNO powers on (green LED lit)
-- [ ] L298N motor driver power LED lit steadily
-- [ ] Common ground connected between L298N GND and Arduino GND
-- [ ] 7.4V LiPo Battery polarity verified (`+` Red, `-` Black)
-- [ ] Both left N20 motors rotate forward when commanded
-- [ ] Both right N20 motors rotate forward when commanded
-- [ ] All 4 N20 gear motors securely fastened to chassis with 3D-printed clamps (`motor clamp.stl`)
-- [ ] All M2x10mm socket head cap bolts and stainless steel hex nuts tightened securely
-- [ ] All M3x10mm CSK countersunk hex screws seated flush and tightened securely
-- [ ] All 4 small wheels fitted with rubber bat grip tire sleeves, spinning freely without chassis contact
-- [ ] Left ultrasonic sensor displays accurate distance on Serial Monitor (D2/D3)
-- [ ] Center ultrasonic sensor displays accurate distance on Serial Monitor (D4/D5)
-- [ ] Right ultrasonic sensor displays accurate distance on Serial Monitor (D6/D7)
-- [ ] Robot cruises forward smoothly (PWM 255) when path is clear
-- [ ] Robot turns right when obstacle placed &lt; 17 cm near left sensor
-- [ ] Robot turns left when obstacle placed &lt; 17 cm near right sensor
-- [ ] Robot compares clearance and steers towards open side when obstacle &lt; 15 cm directly in front
+- [ ] 18650 battery holder switch was **OFF** during wiring and polarity (`+` Red, `−` Black) is verified
+- [ ] Arduino UNO powers on (green LED lit) and L298N power LED is lit steadily
+- [ ] Common ground connected between L298N `GND` and Arduino `GND`
+- [ ] All 4 BO gear motors securely fastened underneath MDF via steel L-clamps & M3 bolts/nuts
+- [ ] All 4 yellow 65 mm BO wheels spin freely without rubbing the MDF deck
+- [ ] All 3 HC-SR04 sensors seated firmly in the blue 3D-printed mount and reporting accurate distances on Serial Monitor (`D2–D7`)
+- [ ] Both left BO motors (`OUT1/2`) and both right BO motors (`OUT3/4`) spin forward when commanded
+- [ ] Robot cruises forward (`255, 255`), pivots right when Left `< 17 cm`, pivots left when Right `< 17 cm`, and chooses the wider lane when Front `< 15 cm`
 
 ---
 
 ## ⚠️ Safety & Battery Guidelines
 
-- **Polarity Warning**: Never reverse battery polarity. Reversing `+` and `-` will burn the L298N driver IC immediately.
-- **Common Ground Requirement**: Always ensure L298N GND and Arduino GND are connected together so logic signals have a reference point.
-- **Voltage Separation**: Never feed 7.4V directly into Arduino 5V or I/O pins (pins operate at 5V logic only).
-- **Mechanical Safety**: Keep fingers, hair, and loose wires away from the 4 spinning wheels and motor gears while powered.
-- **Safe Testing Area**: Test the robot on an open, flat floor away from staircases and table edges.
+- **Switch OFF While Wiring**: Always slide the 18650 holder switch to **OFF** before connecting or adjusting wires.
+- **Polarity Warning**: Never reverse battery `+` / `−` polarity — doing so will immediately damage the L298N module.
+- **Common Ground Requirement**: Always keep L298N `GND` connected to Arduino `GND`.
+- **Voltage Separation**: Never connect `7.4V` directly to Arduino `5V` or digital I/O pins.
+- **Safe Testing Area**: Test on a flat, open floor away from stairs or table edges.
 
 ---
 
 ## 👤 Author & License
 
 - **Author**: Mohd Zeeshan ([@Creativekhan123](https://github.com/Creativekhan123))
-- **Project**: Autonomous Racer Robot ("Fork Robot" — 4WD Edition)
-- **License**: [MIT License](LICENSE) &mdash; Free for educational, student, and personal use.
+- **Repository**: [Creativekhan123/RacerBot_Version3](https://github.com/Creativekhan123/RacerBot_Version3)
+- **License**: [MIT License](LICENSE) — Free for educational, student, and personal use.

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="boardBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <text x="400" y="64" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700">Solderless 400-Pin Breadboard</text>
+  <text x="400" y="96" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600">Half-Size Prototyping Board (82 x 55 mm)</text>
+
+  <!-- Main Breadboard Body -->
+  <g transform="translate(110, 145)">
+    <rect x="0" y="0" width="580" height="310" rx="14" fill="url(#boardBody)" stroke="#94a3b8" stroke-width="3"/>
+    <!-- Center DIP Trench -->
+    <rect x="18" y="143" width="544" height="24" rx="4" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+
+    <!-- Top Power Rail Lines -->
+    <line x1="28" y1="22" x2="552" y2="22" stroke="#ef4444" stroke-width="3"/>
+    <line x1="28" y1="62" x2="552" y2="62" stroke="#2563eb" stroke-width="3"/>
+    <text x="16" y="27" fill="#ef4444" font-family="monospace" font-size="14" font-weight="700">+</text>
+    <text x="16" y="66" fill="#2563eb" font-family="monospace" font-size="14" font-weight="700">-</text>
+
+    <!-- Bottom Power Rail Lines -->
+    <line x1="28" y1="248" x2="552" y2="248" stroke="#ef4444" stroke-width="3"/>
+    <line x1="28" y1="288" x2="552" y2="288" stroke="#2563eb" stroke-width="3"/>
+    <text x="16" y="253" fill="#ef4444" font-family="monospace" font-size="14" font-weight="700">+</text>
+    <text x="16" y="292" fill="#2563eb" font-family="monospace" font-size="14" font-weight="700">-</text>
+
+    <!-- Top Rail Holes -->
+    <g fill="#1e293b">
+      <rect x="44" y="31" width="6" height="6" rx="1"/><rect x="60" y="31" width="6" height="6" rx="1"/><rect x="76" y="31" width="6" height="6" rx="1"/><rect x="92" y="31" width="6" height="6" rx="1"/><rect x="108" y="31" width="6" height="6" rx="1"/>
+      <rect x="144" y="31" width="6" height="6" rx="1"/><rect x="160" y="31" width="6" height="6" rx="1"/><rect x="176" y="31" width="6" height="6" rx="1"/><rect x="192" y="31" width="6" height="6" rx="1"/><rect x="208" y="31" width="6" height="6" rx="1"/>
+      <rect x="244" y="31" width="6" height="6" rx="1"/><rect x="260" y="31" width="6" height="6" rx="1"/><rect x="276" y="31" width="6" height="6" rx="1"/><rect x="292" y="31" width="6" height="6" rx="1"/><rect x="308" y="31" width="6" height="6" rx="1"/>
+      <rect x="344" y="31" width="6" height="6" rx="1"/><rect x="360" y="31" width="6" height="6" rx="1"/><rect x="376" y="31" width="6" height="6" rx="1"/><rect x="392" y="31" width="6" height="6" rx="1"/><rect x="408" y="31" width="6" height="6" rx="1"/>
+      <rect x="444" y="31" width="6" height="6" rx="1"/><rect x="460" y="31" width="6" height="6" rx="1"/><rect x="476" y="31" width="6" height="6" rx="1"/><rect x="492" y="31" width="6" height="6" rx="1"/><rect x="508" y="31" width="6" height="6" rx="1"/>
+
+      <rect x="44" y="47" width="6" height="6" rx="1"/><rect x="60" y="47" width="6" height="6" rx="1"/><rect x="76" y="47" width="6" height="6" rx="1"/><rect x="92" y="47" width="6" height="6" rx="1"/><rect x="108" y="47" width="6" height="6" rx="1"/>
+      <rect x="144" y="47" width="6" height="6" rx="1"/><rect x="160" y="47" width="6" height="6" rx="1"/><rect x="176" y="47" width="6" height="6" rx="1"/><rect x="192" y="47" width="6" height="6" rx="1"/><rect x="208" y="47" width="6" height="6" rx="1"/>
+      <rect x="244" y="47" width="6" height="6" rx="1"/><rect x="260" y="47" width="6" height="6" rx="1"/><rect x="276" y="47" width="6" height="6" rx="1"/><rect x="292" y="47" width="6" height="6" rx="1"/><rect x="308" y="47" width="6" height="6" rx="1"/>
+      <rect x="344" y="47" width="6" height="6" rx="1"/><rect x="360" y="47" width="6" height="6" rx="1"/><rect x="376" y="47" width="6" height="6" rx="1"/><rect x="392" y="47" width="6" height="6" rx="1"/><rect x="408" y="47" width="6" height="6" rx="1"/>
+      <rect x="444" y="47" width="6" height="6" rx="1"/><rect x="460" y="47" width="6" height="6" rx="1"/><rect x="476" y="47" width="6" height="6" rx="1"/><rect x="492" y="47" width="6" height="6" rx="1"/><rect x="508" y="47" width="6" height="6" rx="1"/>
+    </g>
+
+    <!-- Main Tie-Point Matrix Representation -->
+    <g fill="#334155">
+      <rect x="36" y="82" width="508" height="50" rx="4" fill="none" stroke="#94a3b8" stroke-dasharray="6,10" stroke-width="6"/>
+      <rect x="36" y="96" width="508" height="22" rx="4" fill="none" stroke="#334155" stroke-dasharray="6,10" stroke-width="6"/>
+      <rect x="36" y="178" width="508" height="50" rx="4" fill="none" stroke="#94a3b8" stroke-dasharray="6,10" stroke-width="6"/>
+      <rect x="36" y="192" width="508" height="22" rx="4" fill="none" stroke="#334155" stroke-dasharray="6,10" stroke-width="6"/>
+    </g>
+
+    <!-- Bottom Rail Holes -->
+    <g fill="#1e293b">
+      <rect x="44" y="257" width="6" height="6" rx="1"/><rect x="60" y="257" width="6" height="6" rx="1"/><rect x="76" y="257" width="6" height="6" rx="1"/><rect x="92" y="257" width="6" height="6" rx="1"/><rect x="108" y="257" width="6" height="6" rx="1"/>
+      <rect x="144" y="257" width="6" height="6" rx="1"/><rect x="160" y="257" width="6" height="6" rx="1"/><rect x="176" y="257" width="6" height="6" rx="1"/><rect x="192" y="257" width="6" height="6" rx="1"/><rect x="208" y="257" width="6" height="6" rx="1"/>
+      <rect x="244" y="257" width="6" height="6" rx="1"/><rect x="260" y="257" width="6" height="6" rx="1"/><rect x="276" y="257" width="6" height="6" rx="1"/><rect x="292" y="257" width="6" height="6" rx="1"/><rect x="308" y="257" width="6" height="6" rx="1"/>
+      <rect x="344" y="257" width="6" height="6" rx="1"/><rect x="360" y="257" width="6" height="6" rx="1"/><rect x="376" y="257" width="6" height="6" rx="1"/><rect x="392" y="257" width="6" height="6" rx="1"/><rect x="408" y="257" width="6" height="6" rx="1"/>
+      <rect x="444" y="257" width="6" height="6" rx="1"/><rect x="460" y="257" width="6" height="6" rx="1"/><rect x="476" y="257" width="6" height="6" rx="1"/><rect x="492" y="257" width="6" height="6" rx="1"/><rect x="508" y="257" width="6" height="6" rx="1"/>
+
+      <rect x="44" y="273" width="6" height="6" rx="1"/><rect x="60" y="273" width="6" height="6" rx="1"/><rect x="76" y="273" width="6" height="6" rx="1"/><rect x="92" y="273" width="6" height="6" rx="1"/><rect x="108" y="273" width="6" height="6" rx="1"/>
+      <rect x="144" y="273" width="6" height="6" rx="1"/><rect x="160" y="273" width="6" height="6" rx="1"/><rect x="176" y="273" width="6" height="6" rx="1"/><rect x="192" y="273" width="6" height="6" rx="1"/><rect x="208" y="273" width="6" height="6" rx="1"/>
+      <rect x="244" y="273" width="6" height="6" rx="1"/><rect x="260" y="273" width="6" height="6" rx="1"/><rect x="276" y="273" width="6" height="6" rx="1"/><rect x="292" y="273" width="6" height="6" rx="1"/><rect x="308" y="273" width="6" height="6" rx="1"/>
+      <rect x="344" y="273" width="6" height="6" rx="1"/><rect x="360" y="273" width="6" height="6" rx="1"/><rect x="376" y="273" width="6" height="6" rx="1"/><rect x="392" y="273" width="6" height="6" rx="1"/><rect x="408" y="273" width="6" height="6" rx="1"/>
+      <rect x="444" y="273" width="6" height="6" rx="1"/><rect x="460" y="273" width="6" height="6" rx="1"/><rect x="476" y="273" width="6" height="6" rx="1"/><rect x="492" y="273" width="6" height="6" rx="1"/><rect x="508" y="273" width="6" height="6" rx="1"/>
+    </g>
+  </g>
+
+  <!-- Footer Badges -->
+  <g transform="translate(135, 495)">
+    <rect x="0" y="0" width="160" height="44" rx="22" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="80" y="27" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">400 Tie-Points</text>
+
+    <rect x="185" y="0" width="160" height="44" rx="22" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="265" y="27" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">Dual Power Rails</text>
+
+    <rect x="370" y="0" width="160" height="44" rx="22" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="450" y="27" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">2.54 mm Pitch</text>
+  </g>
+</svg>

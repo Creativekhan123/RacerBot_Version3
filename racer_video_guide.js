@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Autonomous Racer Robot — 4:20 Interactive 3D Video Guide Engine
-   8 Chapters (260s) | Voice Narration | Web Audio SFX | Code Sync | WebM Export
+   Autonomous Racer Robot — Interactive 3D Video Guide Engine
+   8 Chapters | Indian English Teacher Narration | Gentle Chimes | Code Sync | WebM Export
    ========================================================================== */
 
 (function (global) {
@@ -1084,7 +1084,7 @@
         var stepsHtml = [
           { t: '1. SENSE', d: '3× HC-SR04 Ultrasonic Radar (L/C/R)', on: panel.stage >= 1 },
           { t: '2. THINK', d: 'Arduino UNO 50 ms Avoidance Logic', on: panel.stage >= 1 },
-          { t: '3. ACT',   d: 'L298N + 4× N20 300 RPM 4WD Drive', on: panel.stage >= 2 }
+          { t: '3. ACT',   d: 'L298N + 4× 1:48 BO Motor 4WD Drive', on: panel.stage >= 2 }
         ].map(function (it, i) {
           var cls = it.on ? 'active' : '';
           return '<li class="rvg-asm-item ' + cls + '"><span class="rvg-asm-badge">' + (i + 1) + '</span><span><strong>' + it.t + '</strong> — ' + it.d + '</span></li>';
@@ -1326,7 +1326,7 @@
       }
 
       // ================================================================
-      // CHAPTER 2 (25 - 65s): ALL 14 COMPONENTS EXPLODED 3D SHOWCASE
+      // CHAPTER 2 (25 - 65s): CORE 13 ROBOT COMPONENTS EXPLODED 3D SHOWCASE
       // ================================================================
       else if (t < 65) {
         var c2 = t - 25;
@@ -1616,7 +1616,7 @@
       }
 
       // ================================================================
-      // CHAPTER 6 (175 - 198s): 7.4V LiPo POWER & COMMON GROUND SAFETY
+      // CHAPTER 6 (175 - 198s): 2x 18650 Li-Ion + SWITCH POWER & COMMON GROUND SAFETY
       // ================================================================
       else if (t < 198) {
         var c6 = t - 175;
