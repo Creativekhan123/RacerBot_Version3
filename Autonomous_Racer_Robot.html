@@ -6,9 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
     content="Teacher-friendly documentation for the Autonomous Racer Robot (Version 3 — MDF & BO Motor Edition): Arduino UNO, 3 HC-SR04 ultrasonic sensors, L298N driver, 4 BO motors with yellow wheels, and 2x 18650 Li-Ion power.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
+    rel="stylesheet">
   <title>Autonomous Racer Robot (Version 3) &mdash; Arduino Documentation</title>
   <style>
     *,
@@ -1376,7 +1378,7 @@
       border: 1px solid var(--card-border);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
       transition: background-color .25s ease, border-color .25s ease;
     }
 
@@ -1403,9 +1405,17 @@
       border-radius: 50%;
     }
 
-    .circuit-dot.red   { background: #ef4444; }
-    .circuit-dot.amber { background: #f59e0b; }
-    .circuit-dot.green { background: #10b981; }
+    .circuit-dot.red {
+      background: #ef4444;
+    }
+
+    .circuit-dot.amber {
+      background: #f59e0b;
+    }
+
+    .circuit-dot.green {
+      background: #10b981;
+    }
 
     .circuit-filename {
       font-size: 12px;
@@ -1520,7 +1530,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
       transition: all .15s;
     }
 
@@ -1541,7 +1551,7 @@
       padding: 4px 6px;
       text-align: center;
       font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
-      box-shadow: 0 1px 4px rgba(0,0,0,.1);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .1);
     }
 
     .circuit-hint {
@@ -1556,12 +1566,22 @@
       flex-wrap: wrap;
     }
 
-    .circuit-hint span { flex-shrink: 0; }
+    .circuit-hint span {
+      flex-shrink: 0;
+    }
 
     @media(max-width:600px) {
-      .circuit-viewport { min-height: 320px; }
-      .circuit-toolbar { padding: 10px 14px; }
-      .circuit-action-btn span { display: none; }
+      .circuit-viewport {
+        min-height: 320px;
+      }
+
+      .circuit-toolbar {
+        padding: 10px 14px;
+      }
+
+      .circuit-action-btn span {
+        display: none;
+      }
     }
 
     /* 3D MODEL VIEWER & INTERACTION (Card 6) */
@@ -1674,12 +1694,14 @@
       z-index: 999999 !important;
       border-radius: 0 !important;
       border: none !important;
-      background: #ffffff !important; /* Pure white background in Light Mode */
+      background: #ffffff !important;
+      /* Pure white background in Light Mode */
       margin: 0 !important;
     }
 
     [data-theme="dark"] .comp-card-media-3d.is-fullscreen {
-      background: #0a0e17 !important; /* Sleek black/dark background in Dark Mode */
+      background: #0a0e17 !important;
+      /* Sleek black/dark background in Dark Mode */
     }
 
     .comp-card-media-3d.is-fullscreen .viewer-exit-btn {
@@ -1755,7 +1777,9 @@
     }
 
     @keyframes modelSpin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     /* DOWNLOAD 3D PRINT FILES BUTTON */
@@ -1851,10 +1875,13 @@
     }
 
     @keyframes pulse-mark {
-      0%, 100% {
+
+      0%,
+      100% {
         opacity: 1;
         transform: scale(1);
       }
+
       50% {
         opacity: 0.85;
         transform: scale(0.95);
@@ -2011,7 +2038,6 @@
         page-break-inside: auto;
       }
     }
-
   </style>
   <script>
     (function () {
@@ -2083,13 +2109,18 @@
     <section id="overview">
       <div class="hero">
         <div class="hero-image">
-          <img src="Autonomous Racer Robot Poster.png?v=2" alt="Autonomous Racer Robot v3 — 4WD MDF Chassis with 18650 Li-Ion Power, BO Motors and Yellow BO Wheels" loading="eager">
+          <img src="Autonomous Racer Robot Poster.png?v=2"
+            alt="Autonomous Racer Robot v3 — 4WD MDF Chassis with 18650 Li-Ion Power, BO Motors and Yellow BO Wheels"
+            loading="eager">
         </div>
         <div class="hero-text">
           <span class="tag">Robotics Project &middot; Version 3 (MDF &amp; BO Motor Edition)</span>
           <h1>Autonomous Racer Robot</h1>
           <p class="subtitle">Also known as: <strong>Fork Robot (MDF + BO 4WD Edition)</strong></p>
-          <p class="desc">This robot uses an Arduino UNO, three forward ultrasonic sensors in a custom 3D-printed front mount, an L298N dual H-bridge motor driver module, four BO DC gear motors mounted underneath the laser-cut MDF chassis via metal L-clamps with yellow BO wheels, and two DMEGC 18650 Li-Ion cells in an enclosed switched holder to detect obstacles and navigate automatically.</p>
+          <p class="desc">This robot uses an Arduino UNO, three forward ultrasonic sensors in a custom 3D-printed front
+            mount, an L298N dual H-bridge motor driver module, four BO DC gear motors mounted underneath the laser-cut
+            MDF chassis via metal L-clamps with yellow BO wheels, and two DMEGC 18650 Li-Ion cells in an enclosed
+            switched holder to detect obstacles and navigate automatically.</p>
           <div class="badges">
             <span class="badge">Arduino UNO</span>
             <span class="badge">3 Ultrasonic Sensors + 3D Mount</span>
@@ -2109,9 +2140,13 @@
     <section id="video-guide">
       <div class="rvg-section-header">
         <h2>&#127916; Interactive 3D Build, Wiring &amp; Code Video Guide</h2>
-        <span class="rvg-duration-pill"><span class="rvg-duration-dot"></span> 8 Chapters &bull; Indian English Teacher &bull; Interactive 3D</span>
+        <span class="rvg-duration-pill"><span class="rvg-duration-dot"></span> 8 Chapters &bull; Indian English Teacher
+          &bull; Interactive 3D</span>
       </div>
-      <p>Watch the entire Autonomous Racer Robot (Version 3) come together in 3D &mdash; core robot components, under-MDF BO motors with steel L-clamps, 2&times; 18650 Li-Ion switched power holder, 3D-printed ultrasonic mount, pin-by-pin wiring, live Arduino code sync, and an autonomous obstacle course run. Pause and drag anytime to inspect any wire up close!</p>
+      <p>Watch the entire Autonomous Racer Robot (Version 3) come together in 3D &mdash; core robot components,
+        under-MDF BO motors with steel L-clamps, 2&times; 18650 Li-Ion switched power holder, 3D-printed ultrasonic
+        mount, pin-by-pin wiring, live Arduino code sync, and an autonomous obstacle course run. Pause and drag anytime
+        to inspect any wire up close!</p>
       <div id="racerVideoGuideMount"></div>
     </section>
 
@@ -2190,7 +2225,8 @@
             <tr>
               <td>9</td>
               <td>MDF 4WD Robot Chassis Platform</td>
-              <td>Laser-cut 125 &times; 180 mm wooden MDF baseplate with mounting slots for BO motors &amp; electronics</td>
+              <td>Laser-cut 125 &times; 180 mm wooden MDF baseplate with mounting slots for BO motors &amp; electronics
+              </td>
               <td>1</td>
               <td class="price">&#8377;150 &ndash; &#8377;300</td>
             </tr>
@@ -2218,35 +2254,40 @@
             <tr>
               <td>13</td>
               <td>M3 &times; 10mm Mounting Screws</td>
-              <td>Grade 10.9 M3 countersunk screws for securing Arduino UNO, L298N, BO motor clamps, and 3D sensor mount to MDF chassis</td>
+              <td>Grade 10.9 M3 countersunk screws for securing Arduino UNO, L298N, BO motor clamps, and 3D sensor mount
+                to MDF chassis</td>
               <td>As required</td>
               <td class="price">&#8377;30 &ndash; &#8377;60</td>
             </tr>
             <tr>
               <td>14</td>
               <td>M3 &times; 30mm Nut Bolts and Washers (10 Pcs)</td>
-              <td>Long M3 &times; 30 mm machine bolts with matching M3 hex nuts and washers (10 pcs set) for through-mounting BO motors &amp; L-clamps</td>
+              <td>Long M3 &times; 30 mm machine bolts with matching M3 hex nuts and washers (10 pcs set) for
+                through-mounting BO motors &amp; L-clamps</td>
               <td>1 Pack (10 pcs)</td>
               <td class="price">&#8377;40 &ndash; &#8377;80</td>
             </tr>
             <tr>
               <td>15</td>
               <td>INVENTO 40 pcs M3 Nuts</td>
-              <td>Zinc-plated M3 metric hex nuts (pack of 40) matching all M3 &times; 10 mm and M3 &times; 30 mm bolts</td>
+              <td>Zinc-plated M3 metric hex nuts (pack of 40) matching all M3 &times; 10 mm and M3 &times; 30 mm bolts
+              </td>
               <td>1 Pack (40 pcs)</td>
               <td class="price">&#8377;50 &ndash; &#8377;100</td>
             </tr>
             <tr>
               <td>16</td>
               <td>Solderless 400 Pin Breadboard</td>
-              <td>400 tie-points half-size solderless prototyping breadboard for clean 5V/GND &amp; sensor signal distribution</td>
+              <td>400 tie-points half-size solderless prototyping breadboard for clean 5V/GND &amp; sensor signal
+                distribution</td>
               <td>1</td>
               <td class="price">&#8377;50 &ndash; &#8377;100</td>
             </tr>
             <tr>
               <td>17</td>
               <td>Two in One Screw Driver</td>
-              <td>Taparia 810 reversible steel Phillips (+) &amp; flat-head (&minus;) screwdriver for L298N terminals &amp; M3 bolts</td>
+              <td>Taparia 810 reversible steel Phillips (+) &amp; flat-head (&minus;) screwdriver for L298N terminals
+                &amp; M3 bolts</td>
               <td>1</td>
               <td class="price">&#8377;50 &ndash; &#8377;90</td>
             </tr>
@@ -2272,9 +2313,7 @@
         <!-- CARD 1: Arduino UNO -->
         <div class="comp-card" id="card-c1">
           <div class="comp-card-media" onclick="toggleComp('c1')">
-            <img class="comp-img-large"
-              src="arduino_Uno.png"
-              alt="Arduino UNO Microcontroller Board" loading="lazy">
+            <img class="comp-img-large" src="arduino_Uno.png" alt="Arduino UNO Microcontroller Board" loading="lazy">
             <span class="comp-badge">Microcontroller &middot; Brain</span>
           </div>
           <div class="comp-card-body">
@@ -2308,7 +2347,8 @@
               </div>
             </div>
 
-            <a class="buy-btn" href="https://www.amazon.in/Arduino-Uno-Rev3-SMD-A000073/dp/B00CL79U6S" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn" href="https://www.amazon.in/Arduino-Uno-Rev3-SMD-A000073/dp/B00CL79U6S" target="_blank"
+              rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Amazon
             </a>
           </div>
@@ -2318,9 +2358,8 @@
         <!-- CARD 2: HC-SR04 Ultrasonic Sensors x3 -->
         <div class="comp-card" id="card-c2">
           <div class="comp-card-media" onclick="toggleComp('c2')">
-            <img class="comp-img-large"
-              src="ultrasonic_sensor.png"
-              alt="HC-SR04 Ultrasonic Sensor Module" loading="lazy">
+            <img class="comp-img-large" src="ultrasonic_sensor.png" alt="HC-SR04 Ultrasonic Sensor Module"
+              loading="lazy">
             <span class="comp-badge">Sensors &middot; 3-Way Radar</span>
           </div>
           <div class="comp-card-body">
@@ -2355,7 +2394,8 @@
               </div>
             </div>
 
-            <a class="buy-btn" href="https://www.amazon.in/REES52-Ultrasonic-Distance-Sensor-Arduino/dp/B01FDI6AHS" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn" href="https://www.amazon.in/REES52-Ultrasonic-Distance-Sensor-Arduino/dp/B01FDI6AHS"
+              target="_blank" rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Amazon
             </a>
           </div>
@@ -2365,8 +2405,7 @@
         <!-- CARD 3: DMEGC INR18650-29E Li-Ion Battery x2 -->
         <div class="comp-card" id="card-c3">
           <div class="comp-card-media" onclick="toggleComp('c3')">
-            <img class="comp-img-large"
-              src="DMEGC Lithium Battery.png"
+            <img class="comp-img-large" src="DMEGC Lithium Battery.png"
               alt="DMEGC INR18650-29E 3.7V 2900mAh Li-Ion Battery Cells" loading="lazy">
             <span class="comp-badge">Power &middot; 2&times; 18650 Li-Ion</span>
           </div>
@@ -2379,7 +2418,8 @@
               <button class="toggle-btn" id="btn-c3" onclick="event.stopPropagation();toggleComp('c3')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Two high-capacity DMEGC INR18650-29E lithium-ion cells wired in series inside our switched holder to deliver 7.4V nominal (8.4V charged) for long obstacle-avoidance runs.</p>
+            <p class="comp-desc">Two high-capacity DMEGC INR18650-29E lithium-ion cells wired in series inside our
+              switched holder to deliver 7.4V nominal (8.4V charged) for long obstacle-avoidance runs.</p>
             <div class="comp-tags">
               <span class="spec-tag">3.7V / Cell (7.4V 2S)</span>
               <span class="spec-tag">2900 mAh Capacity</span>
@@ -2390,15 +2430,18 @@
             <div class="comp-details" id="c3">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>Industrial-grade DMEGC 18650 lithium-ion cylindrical cells rated at 3.7V nominal and 2900mAh capacity each. Two cells in series supply ~7.4V (8.4V at full charge).</p>
+                <p>Industrial-grade DMEGC 18650 lithium-ion cylindrical cells rated at 3.7V nominal and 2900mAh capacity
+                  each. Two cells in series supply ~7.4V (8.4V at full charge).</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>Massive 2900mAh runtime compared to small 850mAh packs, zero voltage sag when driving all four BO gear motors, and easy drop-in swapping via the covered 18650 holder.</p>
+                <p>Massive 2900mAh runtime compared to small 850mAh packs, zero voltage sag when driving all four BO
+                  gear motors, and easy drop-in swapping via the covered 18650 holder.</p>
               </div>
             </div>
 
-            <a class="buy-btn" href="https://robu.in/product/dmegc-inr18650-29e-3-7v-2900mah-li-ion-battery/" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn" href="https://robu.in/product/dmegc-inr18650-29e-3-7v-2900mah-li-ion-battery/"
+              target="_blank" rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Robu.in
             </a>
           </div>
@@ -2408,8 +2451,7 @@
         <!-- CARD 3B: 18650 x 2 Battery Holder with Cover & ON/OFF Switch -->
         <div class="comp-card" id="card-c3b">
           <div class="comp-card-media" onclick="toggleComp('c3b')">
-            <img class="comp-img-large"
-              src="Battery Holder with Switch.png"
+            <img class="comp-img-large" src="Battery Holder with Switch.png"
               alt="18650 x 2 Battery Holder with Protective Cover and ON/OFF Switch" loading="lazy">
             <span class="comp-badge">Power &middot; Switched Case</span>
           </div>
@@ -2422,7 +2464,8 @@
               <button class="toggle-btn" id="btn-c3b" onclick="event.stopPropagation();toggleComp('c3b')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Enclosed matte-black ABS case holding two 18650 cells in series with heavy-duty red/black power leads, a protective sliding lid, and an integrated ON/OFF switch.</p>
+            <p class="comp-desc">Enclosed matte-black ABS case holding two 18650 cells in series with heavy-duty
+              red/black power leads, a protective sliding lid, and an integrated ON/OFF switch.</p>
             <div class="comp-tags">
               <span class="spec-tag">Fits 2&times; 18650 Cells</span>
               <span class="spec-tag">7.4V Series Output</span>
@@ -2432,15 +2475,18 @@
             <div class="comp-details" id="c3b">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>A rugged 2-slot 18650 battery box with nickel-plated spring contacts wired in series, pre-soldered Red (+) / Black (&minus;) wire leads, a snap-in cover, and a side ON/OFF power switch.</p>
+                <p>A rugged 2-slot 18650 battery box with nickel-plated spring contacts wired in series, pre-soldered
+                  Red (+) / Black (&minus;) wire leads, a snap-in cover, and a side ON/OFF power switch.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>Lets you power down the entire robot safely with one flick of a switch without unplugging wires from the L298N screw terminals, while protecting both 18650 cells neatly at the rear of the MDF deck.</p>
+                <p>Lets you power down the entire robot safely with one flick of a switch without unplugging wires from
+                  the L298N screw terminals, while protecting both 18650 cells neatly at the rear of the MDF deck.</p>
               </div>
             </div>
 
-            <a class="buy-btn" href="https://robu.in/product/18650-x-2-battery-holder-with-cover-and-on-off-switch/" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn" href="https://robu.in/product/18650-x-2-battery-holder-with-cover-and-on-off-switch/"
+              target="_blank" rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Robu.in
             </a>
           </div>
@@ -2450,9 +2496,8 @@
         <!-- CARD 4: L298N Motor Driver Module -->
         <div class="comp-card" id="card-c4">
           <div class="comp-card-media" onclick="toggleComp('c4')">
-            <img class="comp-img-large"
-              src="L298_Motor_Driver.jpg"
-              alt="L298N Dual H-Bridge Motor Driver Module" loading="lazy">
+            <img class="comp-img-large" src="L298_Motor_Driver.jpg" alt="L298N Dual H-Bridge Motor Driver Module"
+              loading="lazy">
             <span class="comp-badge">Driver &middot; Dual H-Bridge</span>
           </div>
           <div class="comp-card-body">
@@ -2486,7 +2531,9 @@
               </div>
             </div>
 
-            <a class="buy-btn" href="https://robu.in/product/l298n-2a-based-motor-driver-module-good-quality/?gad_source=1&amp;gad_campaignid=20387462343&amp;gbraid=0AAAAADvLFWdPHBJ4WOo7tem7nL7nw4T4g&amp;gclid=CjwKCAiAhqHXBhAXEiwATbksU4IZXTA4FEj_z3hYBTVaAXA_3XAA7-emdi2HB8lAHeeJk7ujOfHiMhoCWfEQAvD_BwE" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn"
+              href="https://robu.in/product/l298n-2a-based-motor-driver-module-good-quality/?gad_source=1&amp;gad_campaignid=20387462343&amp;gbraid=0AAAAADvLFWdPHBJ4WOo7tem7nL7nw4T4g&amp;gclid=CjwKCAiAhqHXBhAXEiwATbksU4IZXTA4FEj_z3hYBTVaAXA_3XAA7-emdi2HB8lAHeeJk7ujOfHiMhoCWfEQAvD_BwE"
+              target="_blank" rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Robu.in
             </a>
           </div>
@@ -2496,9 +2543,8 @@
         <!-- CARD 5: BO DC Gear Motors x4 -->
         <div class="comp-card" id="card-c5">
           <div class="comp-card-media" onclick="toggleComp('c5')">
-            <img class="comp-img-large"
-              src="BO_Motors.png"
-              alt="1:48 Single-Axis Strong Magnet EMC BO DC Gear Motors" loading="lazy">
+            <img class="comp-img-large" src="BO_Motors.png" alt="1:48 Single-Axis Strong Magnet EMC BO DC Gear Motors"
+              loading="lazy">
             <span class="comp-badge">Actuators &middot; 4WD BO Motors</span>
           </div>
           <div class="comp-card-body">
@@ -2510,7 +2556,8 @@
               <button class="toggle-btn" id="btn-c5" onclick="event.stopPropagation();toggleComp('c5')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Four strong-magnet 1:48 BO DC gear motors with black EMC interference-suppression capacitors mounted underneath the laser-cut MDF deck using steel L-clamps.</p>
+            <p class="comp-desc">Four strong-magnet 1:48 BO DC gear motors with black EMC interference-suppression
+              capacitors mounted underneath the laser-cut MDF deck using steel L-clamps.</p>
             <div class="comp-tags">
               <span class="spec-tag">1:48 Gear Ratio</span>
               <span class="spec-tag">Single-Axis Shaft</span>
@@ -2521,15 +2568,18 @@
             <div class="comp-details" id="c5">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>Single-axis 1:48 reduction BO geared DC motors featuring a strong-magnet 130-size motor with built-in black EMC cap to suppress electrical noise that could reset the Arduino.</p>
+                <p>Single-axis 1:48 reduction BO geared DC motors featuring a strong-magnet 130-size motor with built-in
+                  black EMC cap to suppress electrical noise that could reset the Arduino.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>Delivers smooth, high-torque 4WD propulsion while mounted cleanly underneath the MDF base via L-clamps so the top deck stays completely open for Arduino, L298N, and 18650 batteries.</p>
+                <p>Delivers smooth, high-torque 4WD propulsion while mounted cleanly underneath the MDF base via
+                  L-clamps so the top deck stays completely open for Arduino, L298N, and 18650 batteries.</p>
               </div>
             </div>
 
-            <a class="buy-btn" href="https://robu.in/product/1a48-bo-motor-single-axis-black-strong-magnet-emc/" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn" href="https://robu.in/product/1a48-bo-motor-single-axis-black-strong-magnet-emc/"
+              target="_blank" rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Robu.in
             </a>
           </div>
@@ -2539,9 +2589,8 @@
         <!-- CARD 5B: BO Motor Metal L-Bracket Clamps x4 -->
         <div class="comp-card" id="card-c6b">
           <div class="comp-card-media" onclick="toggleComp('c6b')">
-            <img class="comp-img-large"
-              src="bo_clamp.svg"
-              alt="BO Motor Metal L-Bracket Clamps (Under-MDF Mount)" loading="lazy">
+            <img class="comp-img-large" src="bo_clamp.jpg" alt="BO Motor Metal L-Bracket Clamps (Under-MDF Mount)"
+              loading="lazy">
             <span class="comp-badge">Hardware &middot; Motor Clamps &times;4</span>
           </div>
           <div class="comp-card-body">
@@ -2553,7 +2602,8 @@
               <button class="toggle-btn" id="btn-c6b" onclick="event.stopPropagation();toggleComp('c6b')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Heavy-duty galvanized steel L-bracket clamps bolt each BO motor squarely underneath the MDF chassis plate using M3 screws, locking the axles level.</p>
+            <p class="comp-desc">Heavy-duty galvanized steel L-bracket clamps bolt each BO motor squarely underneath the
+              MDF chassis plate using M3 screws, locking the axles level.</p>
             <div class="comp-tags">
               <span class="spec-tag">Galvanized Steel</span>
               <span class="spec-tag">M3 Bolt Pattern</span>
@@ -2563,17 +2613,21 @@
             <div class="comp-details" id="c6b">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>Precision bent L-shaped metal brackets with dual top MDF slots and side gearbox mounting holes plus a center axle cutout designed specifically for standard BO gearboxes.</p>
+                <p>Precision bent L-shaped metal brackets with dual top MDF slots and side gearbox mounting holes plus a
+                  center axle cutout designed specifically for standard BO gearboxes.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>Unlike hot glue that softens or shifts, steel L-clamps keep all four yellow BO motors rock-solid under the MDF chassis even after bumps against obstacles.</p>
+                <p>Unlike hot glue that softens or shifts, steel L-clamps keep all four yellow BO motors rock-solid
+                  under the MDF chassis even after bumps against obstacles.</p>
               </div>
             </div>
 
-            <button type="button" class="buy-btn buy-btn-pending" onclick="noticePendingBuyLink('BO Motor Mounting Clamps')">
-              <span class="buy-btn-icon">&#128279;</span> Buy Link Coming Soon
-            </button>
+            <a class="buy-btn"
+              href="https://probots.co.in/bo-motor-clamp.html?gad_source=1&amp;gad_campaignid=15283483193&amp;gbraid=0AAAAADyryWRTvKvpIrwmaJYydePp0qmws&amp;gclid=Cj0KCQiAz9nYBhDbARIsAHKZyovtQ3Jhdemf2QMAkc767zxtqjfSIz_dGEGd7V7049as1M3cqgEhUJsaAkFqEALw_wcB"
+              target="_blank" rel="noopener noreferrer">
+              <span class="buy-btn-icon">&#128722;</span> Buy on Probots.co.in
+            </a>
           </div>
         </div>
 
@@ -2581,9 +2635,7 @@
         <!-- CARD 6: Jumper Wires -->
         <div class="comp-card" id="card-c6">
           <div class="comp-card-media" onclick="toggleComp('c6')">
-            <img class="comp-img-large"
-              src="jumper_wires.png"
-              alt="Multi-Color DuPont Jumper Wires" loading="lazy">
+            <img class="comp-img-large" src="jumper_wires.png" alt="Multi-Color DuPont Jumper Wires" loading="lazy">
             <span class="comp-badge">Wiring &middot; Interconnects</span>
           </div>
           <div class="comp-card-body">
@@ -2617,7 +2669,9 @@
               </div>
             </div>
 
-            <a class="buy-btn" href="https://www.amazon.in/Fly-Robo-Breadboard-Wires-10cm-Male-Female-Female-Female/dp/B0CYLN6Z17" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn"
+              href="https://www.amazon.in/Fly-Robo-Breadboard-Wires-10cm-Male-Female-Female-Female/dp/B0CYLN6Z17"
+              target="_blank" rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Amazon
             </a>
           </div>
@@ -2627,9 +2681,8 @@
         <!-- CARD 7: Yellow BO Wheels x4 -->
         <div class="comp-card" id="card-c7">
           <div class="comp-card-media" onclick="toggleComp('c7')">
-            <img class="comp-img-large"
-              src="BO_Wheel.jpg"
-              alt="Yellow 65mm BO Robot Wheels with Black Rubber Tires" loading="lazy">
+            <img class="comp-img-large" src="BO_Wheel.jpg" alt="Yellow 65mm BO Robot Wheels with Black Rubber Tires"
+              loading="lazy">
             <span class="comp-badge">Wheels &middot; 65mm Yellow BO &times;4</span>
           </div>
           <div class="comp-card-body">
@@ -2641,7 +2694,8 @@
               <button class="toggle-btn" id="btn-c7" onclick="event.stopPropagation();toggleComp('c7')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Four classic yellow 65 mm BO robot wheels with deep-tread black rubber tires that press-fit straight onto BO motor shafts for instant, slip-free floor traction right out of the box.</p>
+            <p class="comp-desc">Four classic yellow 65 mm BO robot wheels with deep-tread black rubber tires that
+              press-fit straight onto BO motor shafts for instant, slip-free floor traction right out of the box.</p>
             <div class="comp-tags">
               <span class="spec-tag">65 mm Diameter</span>
               <span class="spec-tag">BO Motor Hub Fit</span>
@@ -2652,15 +2706,18 @@
             <div class="comp-details" id="c7">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>Standard 65 mm robotics drive wheels with bright yellow 5-spoke plastic rims and molded high-friction black rubber tires designed specifically for BO gear motor shafts.</p>
+                <p>Standard 65 mm robotics drive wheels with bright yellow 5-spoke plastic rims and molded high-friction
+                  black rubber tires designed specifically for BO gear motor shafts.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>Built-in rubber treads give strong floor traction on tiles, wood, and classroom floors right out of the box, while providing generous ground clearance for the MDF chassis.</p>
+                <p>Built-in rubber treads give strong floor traction on tiles, wood, and classroom floors right out of
+                  the box, while providing generous ground clearance for the MDF chassis.</p>
               </div>
             </div>
 
-            <a class="buy-btn" href="https://robu.in/product/robot-smart-car-wheel-tyre-bo-motor/" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn" href="https://robu.in/product/robot-smart-car-wheel-tyre-bo-motor/" target="_blank"
+              rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Robu.in
             </a>
           </div>
@@ -2670,9 +2727,7 @@
         <!-- CARD 8: Double-Sided Tape -->
         <div class="comp-card" id="card-c8">
           <div class="comp-card-media" onclick="toggleComp('c8')">
-            <img class="comp-img-large"
-              src="Double_sided_tape.png"
-              alt="Double Sided Tape" loading="lazy">
+            <img class="comp-img-large" src="Double_sided_tape.png" alt="Double Sided Tape" loading="lazy">
             <span class="comp-badge">Assembly &middot; Mounting</span>
           </div>
           <div class="comp-card-body">
@@ -2695,16 +2750,20 @@
             <div class="comp-details" id="c8">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>A thick, heavy-duty double-sided acrylic/foam mounting tape designed for high-strength bonding on MDF wood, 3D-printed plastic,
+                <p>A thick, heavy-duty double-sided acrylic/foam mounting tape designed for high-strength bonding on MDF
+                  wood, 3D-printed plastic,
                   and electronic circuit board surfaces.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>Allows rapid, clean, and vibration-absorbing mounting for the 18650 &times; 2 battery holder and electronics directly onto the MDF chassis.</p>
+                <p>Allows rapid, clean, and vibration-absorbing mounting for the 18650 &times; 2 battery holder and
+                  electronics directly onto the MDF chassis.</p>
               </div>
             </div>
 
-            <a class="buy-btn" href="https://www.amazon.in/NUOVI-Double-Sided-Heavy-Duty-Furniture-Decoration/dp/B0F2N1VTHD/ref=sr_1_6_mod_primary_new?crid=299XB7XPXRR83&amp;dib=eyJ2IjoiMSJ9.-10EyllwjhTQ0ZDl5_F04hdTce9prldFKl8b8990W63zuNwQFRMRxUR9Doldva9dw3awXpVyGdK1U6SIj4frGyUQpohTOTqz01C8sGk3Ey2-AujvWG1DGW8a-ZzEOEZx_MC-DdsGV2ju7-bJAFcIPT-Oda34c6TveRRSo7_mlOxYVNHTQyzux7iXbmfI1wI1YbFAxw4q8vyTFvUAHNRaUBDmAGc4bb2UOhSLNM_T4vj0jJpUnrRMOd8zuF4FqkTFUp1IX64PopVjMVJ04sm3JUTh41A1Yko2w5IjRfmpZnY.hD4sn07MQDxlraNNErsuSVizTGAelmyClUTp7IlavTY&amp;dib_tag=se&amp;keywords=double+sided+tape&amp;qid=1789456007&amp;sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&amp;sprefix=double+sided+tape%2Caps%2C253&amp;sr=8-6" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn"
+              href="https://www.amazon.in/NUOVI-Double-Sided-Heavy-Duty-Furniture-Decoration/dp/B0F2N1VTHD/ref=sr_1_6_mod_primary_new?crid=299XB7XPXRR83&amp;dib=eyJ2IjoiMSJ9.-10EyllwjhTQ0ZDl5_F04hdTce9prldFKl8b8990W63zuNwQFRMRxUR9Doldva9dw3awXpVyGdK1U6SIj4frGyUQpohTOTqz01C8sGk3Ey2-AujvWG1DGW8a-ZzEOEZx_MC-DdsGV2ju7-bJAFcIPT-Oda34c6TveRRSo7_mlOxYVNHTQyzux7iXbmfI1wI1YbFAxw4q8vyTFvUAHNRaUBDmAGc4bb2UOhSLNM_T4vj0jJpUnrRMOd8zuF4FqkTFUp1IX64PopVjMVJ04sm3JUTh41A1Yko2w5IjRfmpZnY.hD4sn07MQDxlraNNErsuSVizTGAelmyClUTp7IlavTY&amp;dib_tag=se&amp;keywords=double+sided+tape&amp;qid=1789456007&amp;sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&amp;sprefix=double+sided+tape%2Caps%2C253&amp;sr=8-6"
+              target="_blank" rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Amazon
             </a>
           </div>
@@ -2714,22 +2773,11 @@
         <!-- CARD 9: 3D-Printed Front Ultrasonic Sensor Mount (front part.STL) -->
         <div class="comp-card" id="card-c9">
           <div class="comp-card-media comp-card-media-3d" id="media-c9">
-            <model-viewer
-              id="frontMountModelViewer"
-              src="3D_Models/front_part.glb"
-              alt="Interactive 3D Model of Front Ultrasonic Sensor Mount (front part.STL)"
-              camera-controls
-              touch-action="pan-y"
-              auto-rotate
-              auto-rotate-delay="1200"
-              rotation-per-second="22deg"
-              shadow-intensity="1.2"
-              shadow-softness="0.6"
-              exposure="1.15"
-              interaction-prompt="auto"
-              loading="eager"
-              reveal="auto"
-              ar-status="not-presenting">
+            <model-viewer id="frontMountModelViewer" src="3D_Models/front_part.glb"
+              alt="Interactive 3D Model of Front Ultrasonic Sensor Mount (front part.STL)" camera-controls
+              touch-action="pan-y" auto-rotate auto-rotate-delay="1200" rotation-per-second="22deg"
+              shadow-intensity="1.2" shadow-softness="0.6" exposure="1.15" interaction-prompt="auto" loading="eager"
+              reveal="auto" ar-status="not-presenting">
               <div slot="poster" class="model-loading-placeholder">
                 <div class="model-spinner"></div>
                 <span>Loading 3D Model (front part.STL)...</span>
@@ -2738,17 +2786,23 @@
 
             <span class="comp-badge">3D Print &middot; front part.STL</span>
 
-            <button type="button" class="viewer-fullscreen-btn" id="frontMountFullscreenBtn" onclick="toggle3DFullscreen(event, 'media-c9')" aria-label="Toggle Fullscreen" title="Inspect 3D model in fullscreen">
-              <svg class="icon-expand" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+            <button type="button" class="viewer-fullscreen-btn" id="frontMountFullscreenBtn"
+              onclick="toggle3DFullscreen(event, 'media-c9')" aria-label="Toggle Fullscreen"
+              title="Inspect 3D model in fullscreen">
+              <svg class="icon-expand" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
               </svg>
-              <svg class="icon-compress" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-                <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14L3 21"/>
+              <svg class="icon-compress" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14L3 21" />
               </svg>
             </button>
 
-            <button type="button" class="viewer-exit-btn" id="frontMountExitBtn" onclick="exit3DFullscreen(event, 'media-c9')" aria-label="Exit fullscreen" title="Exit fullscreen mode">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" class="viewer-exit-btn" id="frontMountExitBtn"
+              onclick="exit3DFullscreen(event, 'media-c9')" aria-label="Exit fullscreen" title="Exit fullscreen mode">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
               </svg>
@@ -2768,7 +2822,9 @@
               <button class="toggle-btn" id="btn-c9" onclick="event.stopPropagation();toggleComp('c9')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Custom 3D-printable front ultrasonic sensor bumper (125 mm &times; 50 mm &times; 44 mm) that mounts onto the MDF base and holds all three HC-SR04 sensors at exact Left, Center, and Right angles.</p>
+            <p class="comp-desc">Custom 3D-printable front ultrasonic sensor bumper (125 mm &times; 50 mm &times; 44 mm)
+              that mounts onto the MDF base and holds all three HC-SR04 sensors at exact Left, Center, and Right angles.
+            </p>
             <div class="comp-tags">
               <span class="spec-tag">front part.STL</span>
               <span class="spec-tag">125 &times; 50 &times; 44 mm</span>
@@ -2778,15 +2834,18 @@
             <div class="comp-details" id="c9">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>A precision 3D-printable front bumper bracket with six circular cutouts engineered to hold three HC-SR04 ultrasonic sensors cleanly at the front of the MDF chassis.</p>
+                <p>A precision 3D-printable front bumper bracket with six circular cutouts engineered to hold three
+                  HC-SR04 ultrasonic sensors cleanly at the front of the MDF chassis.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>3D Printing Recommendations</h4>
-                <p>Print in PLA or PETG at <strong>0.20 mm layer height</strong> and <strong>25&ndash;40% infill</strong>. Bolts directly onto the front edge of the laser-cut MDF base.</p>
+                <p>Print in PLA or PETG at <strong>0.20 mm layer height</strong> and <strong>25&ndash;40%
+                    infill</strong>. Bolts directly onto the front edge of the laser-cut MDF base.</p>
               </div>
             </div>
 
-            <a class="buy-btn comp-download-btn" href="3D_Models/front part.STL" download="front part.STL" title="Download front part.STL 3D Print File">
+            <a class="buy-btn comp-download-btn" href="3D_Models/front part.STL" download="front part.STL"
+              title="Download front part.STL 3D Print File">
               <span class="buy-btn-icon">&#128190;</span> Download Front Part (.STL)
             </a>
           </div>
@@ -2796,8 +2855,7 @@
         <!-- CARD 10: Laser-Cut MDF Chassis Base (Flat pattern - mdf base.DXF) -->
         <div class="comp-card" id="card-c10">
           <div class="comp-card-media" onclick="toggleComp('c10')">
-            <img class="comp-img-large"
-              src="mdf_base_preview.svg?v=2"
+            <img class="comp-img-large" src="mdf_base_preview.svg?v=2"
               alt="2D Laser-Cut Blueprint of MDF Chassis Base (Flat pattern - mdf base.DXF)" loading="lazy">
             <span class="comp-badge">2D Laser Cut &middot; MDF Base (.DXF)</span>
           </div>
@@ -2810,7 +2868,9 @@
               <button class="toggle-btn" id="btn-c10" onclick="event.stopPropagation();toggleComp('c10')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Ready-to-cut 1:1 2D DXF blueprint (125 mm &times; 180 mm) for laser-cutting the rigid MDF robot baseplate with all mounting holes and cutouts for BO motors, electronics, and the front 3D sensor mount.</p>
+            <p class="comp-desc">Ready-to-cut 1:1 2D DXF blueprint (125 mm &times; 180 mm) for laser-cutting the rigid
+              MDF robot baseplate with all mounting holes and cutouts for BO motors, electronics, and the front 3D
+              sensor mount.</p>
             <div class="comp-tags">
               <span class="spec-tag">Flat pattern - mdf base.DXF</span>
               <span class="spec-tag">125 &times; 180 mm</span>
@@ -2820,15 +2880,18 @@
             <div class="comp-details" id="c10">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>A standard 2D CAD DXF vector file containing the exact outer profile, BO motor mounting slots, and M3 screw hole pattern for cutting the chassis on any laser cutter or CNC router.</p>
+                <p>A standard 2D CAD DXF vector file containing the exact outer profile, BO motor mounting slots, and M3
+                  screw hole pattern for cutting the chassis on any laser cutter or CNC router.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Laser Cutting Tip</h4>
-                <p>Import directly into RDWorks, LightBurn, or AutoCAD at <strong>1:1 millimeter scale</strong> and cut from a 3 mm to 5 mm MDF sheet.</p>
+                <p>Import directly into RDWorks, LightBurn, or AutoCAD at <strong>1:1 millimeter scale</strong> and cut
+                  from a 3 mm to 5 mm MDF sheet.</p>
               </div>
             </div>
 
-            <a class="buy-btn comp-download-btn" href="3D_Models/Flat pattern - mdf base.DXF" download="Flat pattern - mdf base.DXF" title="Download Flat pattern - mdf base.DXF Laser-Cut CAD File">
+            <a class="buy-btn comp-download-btn" href="3D_Models/Flat pattern - mdf base.DXF"
+              download="Flat pattern - mdf base.DXF" title="Download Flat pattern - mdf base.DXF Laser-Cut CAD File">
               <span class="buy-btn-icon">&#128190;</span> Download MDF Base (.DXF)
             </a>
           </div>
@@ -2838,9 +2901,7 @@
         <!-- CARD 11: M3 x 10mm Mounting Screws -->
         <div class="comp-card" id="card-c14">
           <div class="comp-card-media" onclick="toggleComp('c14')">
-            <img class="comp-img-large"
-              src="m3_csk_screws.jpg"
-              alt="M3 x 10mm Mounting Screws" loading="lazy">
+            <img class="comp-img-large" src="m3_csk_screws.jpg" alt="M3 x 10mm Mounting Screws" loading="lazy">
             <span class="comp-badge">Fasteners &middot; M3 Hardware</span>
           </div>
           <div class="comp-card-body">
@@ -2852,7 +2913,8 @@
               <button class="toggle-btn" id="btn-c14" onclick="event.stopPropagation();toggleComp('c14')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">M3 machine screws used to fasten the Arduino UNO, L298N driver, BO motor mounts, and the 3D-printed ultrasonic holder securely onto the MDF chassis.</p>
+            <p class="comp-desc">M3 machine screws used to fasten the Arduino UNO, L298N driver, BO motor mounts, and
+              the 3D-printed ultrasonic holder securely onto the MDF chassis.</p>
             <div class="comp-tags">
               <span class="spec-tag">M3 Metric (3mm Dia.)</span>
               <span class="spec-tag">10mm Length</span>
@@ -2862,15 +2924,19 @@
             <div class="comp-details" id="c14">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>Durable Grade 10.9 M3 countersunk screws that sit flush with the MDF baseplate and secure electronic boards and the 3D-printed sensor holder firmly.</p>
+                <p>Durable Grade 10.9 M3 countersunk screws that sit flush with the MDF baseplate and secure electronic
+                  boards and the 3D-printed sensor holder firmly.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>Prevents any board or sensor mount from shifting during high-speed turns while keeping the underside of the MDF chassis clean and snag-free.</p>
+                <p>Prevents any board or sensor mount from shifting during high-speed turns while keeping the underside
+                  of the MDF chassis clean and snag-free.</p>
               </div>
             </div>
 
-            <a class="buy-btn" href="https://onlyscrews.in/products/m3-x-10mm-hex-allen-csk-high-tensile10-9-black-oxide-screw-dia-3mm-length-10mm?currency=INR&amp;country=IN&amp;variant=51455871484217&amp;stkn=6e84ebfba1b8&amp;utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=Inderans_Campaign&amp;utm_content=Other_than_fasteners_wala_copy&amp;gad_source=1&amp;gad_campaignid=22229905346&amp;gclid=EAIaIQobChMIh7HMhZfrlwMVhYhmAh0E0QY9EAQYBSABEgKS3_D_BwE" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn"
+              href="https://onlyscrews.in/products/m3-x-10mm-hex-allen-csk-high-tensile10-9-black-oxide-screw-dia-3mm-length-10mm?currency=INR&amp;country=IN&amp;variant=51455871484217&amp;stkn=6e84ebfba1b8&amp;utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=Inderans_Campaign&amp;utm_content=Other_than_fasteners_wala_copy&amp;gad_source=1&amp;gad_campaignid=22229905346&amp;gclid=EAIaIQobChMIh7HMhZfrlwMVhYhmAh0E0QY9EAQYBSABEgKS3_D_BwE"
+              target="_blank" rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on OnlyScrews.in
             </a>
           </div>
@@ -2879,9 +2945,8 @@
         <!-- CARD 15: M3 x 30mm Nut Bolts and Washers (10 Pcs) -->
         <div class="comp-card" id="card-c15">
           <div class="comp-card-media" onclick="toggleComp('c15')">
-            <img class="comp-img-large"
-              src="m3_30mm_screws.png"
-              alt="M3 x 30mm Nut Bolts and Washers (10 Pcs)" loading="lazy">
+            <img class="comp-img-large" src="m3_30mm_screws.png" alt="M3 x 30mm Nut Bolts and Washers (10 Pcs)"
+              loading="lazy">
             <span class="comp-badge">Fasteners &middot; M3 &times; 30mm Set</span>
           </div>
           <div class="comp-card-body">
@@ -2893,7 +2958,8 @@
               <button class="toggle-btn" id="btn-c15" onclick="event.stopPropagation();toggleComp('c15')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">10-piece set of 30 mm M3 bolts with matching hex nuts and washers, designed to pass completely through the yellow BO motor gearbox and metal L-bracket clamp for rigid fastening.</p>
+            <p class="comp-desc">10-piece set of 30 mm M3 bolts with matching hex nuts and washers, designed to pass
+              completely through the yellow BO motor gearbox and metal L-bracket clamp for rigid fastening.</p>
             <div class="comp-tags">
               <span class="spec-tag">M3 Metric (3mm Dia.)</span>
               <span class="spec-tag">30mm Length</span>
@@ -2903,15 +2969,18 @@
             <div class="comp-details" id="c15">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>A 10-piece robotics fastener pack containing M3 &times; 30 mm machine bolts paired with matching M3 nuts and washers.</p>
+                <p>A 10-piece robotics fastener pack containing M3 &times; 30 mm machine bolts paired with matching M3
+                  nuts and washers.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>Standard 10 mm screws are too short to span across the full width of a BO motor gearbox; 30 mm M3 bolts with washers pass cleanly through both gearbox holes and the steel clamp without loosening.</p>
+                <p>Standard 10 mm screws are too short to span across the full width of a BO motor gearbox; 30 mm M3
+                  bolts with washers pass cleanly through both gearbox holes and the steel clamp without loosening.</p>
               </div>
             </div>
 
-            <a class="buy-btn" href="https://www.amazon.in/Mifra-electronics-30mm-Bolts-Washers/dp/B0CMGL269G" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn" href="https://www.amazon.in/Mifra-electronics-30mm-Bolts-Washers/dp/B0CMGL269G"
+              target="_blank" rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Amazon
             </a>
           </div>
@@ -2920,9 +2989,8 @@
         <!-- CARD 16: INVENTO 40 pcs M3 Nuts -->
         <div class="comp-card" id="card-c16">
           <div class="comp-card-media" onclick="toggleComp('c16')">
-            <img class="comp-img-large"
-              src="m3_hex_nuts.png"
-              alt="INVENTO 40 pcs M3 Zinc-Plated Hex Nuts" loading="lazy">
+            <img class="comp-img-large" src="m3_hex_nuts.png" alt="INVENTO 40 pcs M3 Zinc-Plated Hex Nuts"
+              loading="lazy">
             <span class="comp-badge">Fasteners &middot; 40 pcs M3 Nuts</span>
           </div>
           <div class="comp-card-body">
@@ -2934,7 +3002,8 @@
               <button class="toggle-btn" id="btn-c16" onclick="event.stopPropagation();toggleComp('c16')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Pack of 40 durable zinc-plated M3 metric hex nuts to lock all M3 &times; 10 mm and M3 &times; 30 mm screws tightly across the MDF chassis, BO motor clamps, and 3D-printed front mount.</p>
+            <p class="comp-desc">Pack of 40 durable zinc-plated M3 metric hex nuts to lock all M3 &times; 10 mm and M3
+              &times; 30 mm screws tightly across the MDF chassis, BO motor clamps, and 3D-printed front mount.</p>
             <div class="comp-tags">
               <span class="spec-tag">M3 Metric Thread</span>
               <span class="spec-tag">Zinc-Plated Steel</span>
@@ -2944,15 +3013,19 @@
             <div class="comp-details" id="c16">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>Standard M3 internal-thread hexagonal steel nuts with a rust-resistant zinc coating, supplied in a convenient 40-piece pack for robotics builds.</p>
+                <p>Standard M3 internal-thread hexagonal steel nuts with a rust-resistant zinc coating, supplied in a
+                  convenient 40-piece pack for robotics builds.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>Pairs directly with our M3 &times; 10 mm and M3 &times; 30 mm screws to lock every mechanical joint securely against motor vibration.</p>
+                <p>Pairs directly with our M3 &times; 10 mm and M3 &times; 30 mm screws to lock every mechanical joint
+                  securely against motor vibration.</p>
               </div>
             </div>
 
-            <a class="buy-btn" href="https://www.amazon.in/Invento-Nuts-Zinc-Plated-Projects/dp/B073ZB26FN/ref=asc_df_B073ZB26FN?mcid=92f796159064397cb06eb85e66213e3b&amp;tag=googleshopdes-21&amp;linkCode=df0&amp;hvadid=709963085501&amp;hvpos=&amp;hvnetw=g&amp;hvrand=6888592132855511275&amp;hvpone=&amp;hvptwo=&amp;hvqmt=&amp;hvdev=c&amp;hvdvcmdl=&amp;hvlocint=&amp;hvlocphy=9062058&amp;hvtargid=pla-842712478534&amp;hvcampaign=21596143144&amp;psc=1&amp;hvocijid=6888592132855511275-B073ZB26FN-&amp;hvexpln=0&amp;gad_source=4" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn"
+              href="https://www.amazon.in/Invento-Nuts-Zinc-Plated-Projects/dp/B073ZB26FN/ref=asc_df_B073ZB26FN?mcid=92f796159064397cb06eb85e66213e3b&amp;tag=googleshopdes-21&amp;linkCode=df0&amp;hvadid=709963085501&amp;hvpos=&amp;hvnetw=g&amp;hvrand=6888592132855511275&amp;hvpone=&amp;hvptwo=&amp;hvqmt=&amp;hvdev=c&amp;hvdvcmdl=&amp;hvlocint=&amp;hvlocphy=9062058&amp;hvtargid=pla-842712478534&amp;hvcampaign=21596143144&amp;psc=1&amp;hvocijid=6888592132855511275-B073ZB26FN-&amp;hvexpln=0&amp;gad_source=4"
+              target="_blank" rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Amazon
             </a>
           </div>
@@ -2961,9 +3034,7 @@
         <!-- CARD 17: Solderless 400 Pin Breadboard -->
         <div class="comp-card" id="card-c17">
           <div class="comp-card-media" onclick="toggleComp('c17')">
-            <img class="comp-img-large"
-              src="breadboard_400pin.svg"
-              alt="Solderless 400 Pin Breadboard" loading="lazy">
+            <img class="comp-img-large" src="breadboard_400pin.svg" alt="Solderless 400 Pin Breadboard" loading="lazy">
             <span class="comp-badge">Prototyping &middot; 400 Tie-Points</span>
           </div>
           <div class="comp-card-body">
@@ -2975,7 +3046,8 @@
               <button class="toggle-btn" id="btn-c17" onclick="event.stopPropagation();toggleComp('c17')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Compact 400-tie-point solderless breadboard with dual red/blue power rails for cleanly distributing shared 5V and GND lines to all three HC-SR04 sensors without soldering.</p>
+            <p class="comp-desc">Compact 400-tie-point solderless breadboard with dual red/blue power rails for cleanly
+              distributing shared 5V and GND lines to all three HC-SR04 sensors without soldering.</p>
             <div class="comp-tags">
               <span class="spec-tag">400 Tie-Points</span>
               <span class="spec-tag">82 &times; 55 mm</span>
@@ -2985,15 +3057,19 @@
             <div class="comp-details" id="c17">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>A standard half-size white ABS solderless breadboard featuring 300 central tie-points and 100 power-bus tie-points with self-adhesive backing for easy mounting on the MDF chassis.</p>
+                <p>A standard half-size white ABS solderless breadboard featuring 300 central tie-points and 100
+                  power-bus tie-points with self-adhesive backing for easy mounting on the MDF chassis.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>Makes sharing Arduino 5V and common GND across all three ultrasonic sensors and the L298N super neat, reliable, and 100% solder-free.</p>
+                <p>Makes sharing Arduino 5V and common GND across all three ultrasonic sensors and the L298N super neat,
+                  reliable, and 100% solder-free.</p>
               </div>
             </div>
 
-            <a class="buy-btn" href="https://robu.in/product/solderless-400-pin-breadboard-normal-quality-without-packing/?gad_source=1&amp;gad_campaignid=17427802703&amp;gbraid=0AAAAADvLFWe0juV7Zu5Wv-lcB1h3vIFD7&amp;gclid=Cj0KCQiAz9nYBhDbARIsAHKZyotAWQlOBE7sFVnnB590OiLOJ8LdJAFADVxZNW9qXJALu-BU9NSUdUoaAoFzEALw_wcB" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn"
+              href="https://robu.in/product/solderless-400-pin-breadboard-normal-quality-without-packing/?gad_source=1&amp;gad_campaignid=17427802703&amp;gbraid=0AAAAADvLFWe0juV7Zu5Wv-lcB1h3vIFD7&amp;gclid=Cj0KCQiAz9nYBhDbARIsAHKZyotAWQlOBE7sFVnnB590OiLOJ8LdJAFADVxZNW9qXJALu-BU9NSUdUoaAoFzEALw_wcB"
+              target="_blank" rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Robu.in
             </a>
           </div>
@@ -3002,9 +3078,8 @@
         <!-- CARD 18: Two in One Screw Driver -->
         <div class="comp-card" id="card-c18">
           <div class="comp-card-media" onclick="toggleComp('c18')">
-            <img class="comp-img-large"
-              src="screwdriver_2in1.jpg"
-              alt="Taparia 810 Steel Two in One Screw Driver" loading="lazy">
+            <img class="comp-img-large" src="screwdriver_2in1.jpg" alt="Taparia 810 Steel Two in One Screw Driver"
+              loading="lazy">
             <span class="comp-badge">Tools &middot; Reversible Driver</span>
           </div>
           <div class="comp-card-body">
@@ -3016,7 +3091,8 @@
               <button class="toggle-btn" id="btn-c18" onclick="event.stopPropagation();toggleComp('c18')"
                 aria-label="Toggle details">Details &#9662;</button>
             </div>
-            <p class="comp-desc">Compact Taparia 810 steel two-in-one reversible screwdriver with both Phillips (+) and flat-head (&minus;) tips for tightening L298N wire terminals and assembling M3 chassis hardware.</p>
+            <p class="comp-desc">Compact Taparia 810 steel two-in-one reversible screwdriver with both Phillips (+) and
+              flat-head (&minus;) tips for tightening L298N wire terminals and assembling M3 chassis hardware.</p>
             <div class="comp-tags">
               <span class="spec-tag">Phillips + Flat-Head</span>
               <span class="spec-tag">Hardened Steel Blade</span>
@@ -3026,15 +3102,19 @@
             <div class="comp-details" id="c18">
               <div class="comp-detail-box">
                 <h4>What is it?</h4>
-                <p>A dual-tip reversible hand screwdriver with a hardened nickel-chrome steel shaft (Phillips on one end, slotted flat-head on the other) and an insulated green cellulose acetate handle.</p>
+                <p>A dual-tip reversible hand screwdriver with a hardened nickel-chrome steel shaft (Phillips on one
+                  end, slotted flat-head on the other) and an insulated green cellulose acetate handle.</p>
               </div>
               <div class="comp-detail-box">
                 <h4>Why do we use it?</h4>
-                <p>One tool handles both the L298N blue screw terminal blocks and every M3 Phillips bolt on the robot without needing a full toolbox.</p>
+                <p>One tool handles both the L298N blue screw terminal blocks and every M3 Phillips bolt on the robot
+                  without needing a full toolbox.</p>
               </div>
             </div>
 
-            <a class="buy-btn" href="https://robu.in/product/taparia-810-steel-two-in-one-screw-driver-green-and-silver/?gad_source=4&amp;gad_campaignid=20387462343&amp;gbraid=0AAAAADvLFWfEBJ5o5yJV3d3At1iq3jYK2&amp;gclid=Cj0KCQiAz9nYBhDbARIsAHKZyosbIYxerP_dGjwe7xCIifaZ48Jv2e7E3Cya7XXHHZ-yKOGia8zlJaUaAtUQEALw_wcB" target="_blank" rel="noopener noreferrer">
+            <a class="buy-btn"
+              href="https://robu.in/product/taparia-810-steel-two-in-one-screw-driver-green-and-silver/?gad_source=4&amp;gad_campaignid=20387462343&amp;gbraid=0AAAAADvLFWfEBJ5o5yJV3d3At1iq3jYK2&amp;gclid=Cj0KCQiAz9nYBhDbARIsAHKZyosbIYxerP_dGjwe7xCIifaZ48Jv2e7E3Cya7XXHHZ-yKOGia8zlJaUaAtUQEALw_wcB"
+              target="_blank" rel="noopener noreferrer">
               <span class="buy-btn-icon">&#128722;</span> Buy on Robu.in
             </a>
           </div>
@@ -3046,8 +3126,9 @@
     <!-- SECTION 4: HOW IT WORKS -->
     <section id="how-it-works">
       <h2>How the Robot Works</h2>
-      <p>The robot continuously reads its three ultrasonic sensors and uses that information to steer its 4WD drivetrain away from obstacles.</p>
-      
+      <p>The robot continuously reads its three ultrasonic sensors and uses that information to steer its 4WD drivetrain
+        away from obstacles.</p>
+
       <!-- Top Row: Architecture Flow + Sensor Positions & Decision Rules -->
       <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin-top:20px">
         <div class="flow" style="flex:0 0 220px">
@@ -3072,16 +3153,22 @@
               <div class="sensor-box">CENTER<span class="sensor-label">TRIG D4 / ECHO D5</span></div>
               <div class="sensor-box">RIGHT<span class="sensor-label">TRIG D6 / ECHO D7</span></div>
             </div>
-            <p style="font-size:13px;color:var(--text-muted)">The <strong>center sensor</strong> detects obstacles directly ahead. The <strong>left</strong> and <strong>right sensors</strong> detect obstacles on either side in the angled bumper.</p>
+            <p style="font-size:13px;color:var(--text-muted)">The <strong>center sensor</strong> detects obstacles
+              directly ahead. The <strong>left</strong> and <strong>right sensors</strong> detect obstacles on either
+              side in the angled bumper.</p>
           </div>
 
           <div class="card" style="margin-bottom:0">
             <h3>Decision Rules (from the code)</h3>
             <ul style="font-size:13.5px;margin-top:10px;line-height:1.6">
-              <li><strong>Front Obstacle (Center &lt; 15 cm)</strong>: Compare clearances and steer towards the open side &mdash; if Left &gt; Right, pivot turn left (left 0, right 255); if Right &gt; Left, pivot turn right (left 255, right 0).</li>
+              <li><strong>Front Obstacle (Center &lt; 15 cm)</strong>: Compare clearances and steer towards the open
+                side &mdash; if Left &gt; Right, pivot turn left (left 0, right 255); if Right &gt; Left, pivot turn
+                right (left 255, right 0).</li>
               <li><strong>Left Obstacle Evade (Left &lt; 17 cm)</strong>: Pivot turn right (left 200, right 0 PWM).</li>
-              <li><strong>Right Obstacle Evade (Right &lt; 17 cm)</strong>: Pivot turn left (left 0, right 255 PWM).</li>
-              <li><strong>Clear Path</strong>: Move forward at full speed PWM <strong>255</strong> on all four wheels.</li>
+              <li><strong>Right Obstacle Evade (Right &lt; 17 cm)</strong>: Pivot turn left (left 0, right 255 PWM).
+              </li>
+              <li><strong>Clear Path</strong>: Move forward at full speed PWM <strong>255</strong> on all four wheels.
+              </li>
             </ul>
           </div>
         </div>
@@ -3090,7 +3177,8 @@
       <!-- Bottom Row: Full-Width Autonomous Decision Matrix -->
       <div class="card" style="margin-top:24px;width:100%">
         <h3 style="margin-bottom:6px">&#129518; Autonomous Decision Matrix</h3>
-        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px">Real-time obstacle evaluation matrix executed in the 50 ms loop in <code>autoracerl298n.ino</code>:</p>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px">Real-time obstacle evaluation matrix
+          executed in the 50 ms loop in <code>autoracerl298n.ino</code>:</p>
         <div style="overflow-x:auto">
           <table class="wiring-table" style="font-size:13.5px;width:100%">
             <thead>
@@ -3128,8 +3216,10 @@
                 <td style="white-space:nowrap"><strong>Front Obstacle / Corner</strong></td>
                 <td>Center &lt; 15 cm</td>
                 <td>Compare clearance &amp; steer away (Left &gt; Right: Turn Left, Right &gt; Left: Turn Right)</td>
-                <td style="text-align:center;line-height:2">If Left &gt; Right: <span class="pin-badge">STOP (0)</span><br/>If Right &gt; Left: <span class="pin-badge">FORWARD (255)</span></td>
-                <td style="text-align:center;line-height:2">If Left &gt; Right: <span class="pin-badge">FORWARD (255)</span><br/>If Right &gt; Left: <span class="pin-badge">STOP (0)</span></td>
+                <td style="text-align:center;line-height:2">If Left &gt; Right: <span class="pin-badge">STOP
+                    (0)</span><br />If Right &gt; Left: <span class="pin-badge">FORWARD (255)</span></td>
+                <td style="text-align:center;line-height:2">If Left &gt; Right: <span class="pin-badge">FORWARD
+                    (255)</span><br />If Right &gt; Left: <span class="pin-badge">STOP (0)</span></td>
               </tr>
             </tbody>
           </table>
@@ -3140,7 +3230,8 @@
     <!-- SECTION 5: CONNECTIONS -->
     <section id="connections">
       <h2>Connections &amp; Wiring</h2>
-      <p>The tables below show how each component connects to the Arduino UNO and the L298N motor driver. Pin numbers are taken directly from the Arduino program.</p>
+      <p>The tables below show how each component connects to the Arduino UNO and the L298N motor driver. Pin numbers
+        are taken directly from the Arduino program.</p>
 
       <h3 style="margin:20px 0 12px">&#128268; Ultrasonic Sensor Wiring</h3>
       <div style="overflow-x:auto;margin-bottom:24px">
@@ -3309,7 +3400,8 @@
     <!-- SECTION 5b: CIRCUIT DIAGRAM -->
     <section id="circuit">
       <h2>&#128444;&#65039; Circuit Diagram</h2>
-      <p>The interactive circuit diagram below shows all component connections. Use the zoom controls or click <strong>Full Screen</strong> to inspect pin-level wiring in detail.</p>
+      <p>The interactive circuit diagram below shows all component connections. Use the zoom controls or click
+        <strong>Full Screen</strong> to inspect pin-level wiring in detail.</p>
 
       <div class="circuit-wrapper">
         <!-- Toolbar -->
@@ -3330,10 +3422,12 @@
             <button class="circuit-action-btn" onclick="circuitReset()" title="Reset zoom">
               &#8635; <span>Reset</span>
             </button>
-            <button class="circuit-action-btn primary" onclick="circuitFullscreen()" id="circuitFsBtn" title="Full screen">
+            <button class="circuit-action-btn primary" onclick="circuitFullscreen()" id="circuitFsBtn"
+              title="Full screen">
               &#9974;&#65039; <span>Full Screen</span>
             </button>
-            <a class="circuit-action-btn" href="circuit_image.png" download="circuit_image.png" title="Download Diagram">
+            <a class="circuit-action-btn" href="circuit_image.png" download="circuit_image.png"
+              title="Download Diagram">
               &#8595; <span>Download</span>
             </a>
           </div>
@@ -3341,31 +3435,32 @@
 
         <!-- Circuit Image Viewport -->
         <div class="circuit-viewport" id="circuitViewport" onclick="handleViewportClick(event)">
-          <img src="circuit_image.png"
-               id="circuitImg"
-               alt="Autonomous Racer Robot 4WD Full Circuit Diagram — Arduino UNO, L298N Motor Driver, Ultrasonic Sensors, BO Motors, 2x 18650 Li-Ion Batteries &amp; Switched Holder"
-               draggable="false"
-               loading="lazy" />
+          <img src="circuit_image.png" id="circuitImg"
+            alt="Autonomous Racer Robot 4WD Full Circuit Diagram — Arduino UNO, L298N Motor Driver, Ultrasonic Sensors, BO Motors, 2x 18650 Li-Ion Batteries &amp; Switched Holder"
+            draggable="false" loading="lazy" />
 
           <!-- Zoom Controls (overlay) -->
           <div class="circuit-zoom-controls">
             <button class="zoom-btn" onclick="event.stopPropagation();circuitZoomIn()" title="Zoom in">+</button>
             <div class="circuit-zoom-badge" id="circuitZoomLabel">100%</div>
-            <button class="zoom-btn" onclick="event.stopPropagation();circuitZoomOut()" title="Zoom out">&minus;</button>
+            <button class="zoom-btn" onclick="event.stopPropagation();circuitZoomOut()"
+              title="Zoom out">&minus;</button>
           </div>
         </div>
 
         <!-- Hint bar -->
         <div class="circuit-hint">
           <span>&#128161;</span>
-          <span>Scroll to zoom &bull; Click &amp; drag to pan &bull; Double-click for full screen &bull; Press <strong>Esc</strong> to exit</span>
+          <span>Scroll to zoom &bull; Click &amp; drag to pan &bull; Double-click for full screen &bull; Press
+            <strong>Esc</strong> to exit</span>
         </div>
       </div>
     </section>
     <!-- SECTION 6: CODE -->
     <section id="code">
       <h2>Arduino Program</h2>
-      <p>Upload this program to the Arduino UNO using the Arduino IDE. Built entirely with standard built-in Arduino functions &mdash; no external libraries required.</p>
+      <p>Upload this program to the Arduino UNO using the Arduino IDE. Built entirely with standard built-in Arduino
+        functions &mdash; no external libraries required.</p>
       <div class="code-wrap">
         <div class="code-header">
           <div style="display:flex;align-items:center;gap:8px">
@@ -3373,7 +3468,8 @@
             <span>Autonomous_Racer_Robot.ino</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
-            <button class="download-btn" onclick="downloadInoCode()" id="dlCodeBtn" title="Download Arduino sketch file">&#128190; Download .ino</button>
+            <button class="download-btn" onclick="downloadInoCode()" id="dlCodeBtn"
+              title="Download Arduino sketch file">&#128190; Download .ino</button>
             <button class="copy-btn" onclick="copyCode()" id="copyBtn">&#128203; Copy Code</button>
           </div>
         </div>
@@ -3539,63 +3635,79 @@ float getDistance(int trigPin, int echoPin) {
           <div class="step-num"></div>
           <div class="step-content">
             <h3>Prepare the Laser-Cut MDF Chassis</h3>
-            <p>Lay out the laser-cut 125 &times; 180 mm MDF baseplate and identify the mounting layout from front to rear: 3D-printed front ultrasonic holder at the nose, Arduino UNO front-center, L298N driver mid-rear, 18650 &times; 2 switched battery holder across the rear edge, and four under-chassis BO motor slots.</p>
+            <p>Lay out the laser-cut 125 &times; 180 mm MDF baseplate and identify the mounting layout from front to
+              rear: 3D-printed front ultrasonic holder at the nose, Arduino UNO front-center, L298N driver mid-rear,
+              18650 &times; 2 switched battery holder across the rear edge, and four under-chassis BO motor slots.</p>
           </div>
         </li>
         <li>
           <div class="step-num"></div>
           <div class="step-content">
             <h3>Attach 4&times; BO Motors, Steel L-Clamps &amp; Yellow BO Wheels Underneath</h3>
-            <p>Fasten the four yellow BO DC gear motors underneath the four corners of the MDF chassis using the galvanized steel L-bracket clamps and M3 bolts (gearboxes facing outward, silver motor cans pointed inward along the chassis). Then press-fit each 65 mm yellow BO wheel onto its white motor shaft.</p>
+            <p>Fasten the four yellow BO DC gear motors underneath the four corners of the MDF chassis using the
+              galvanized steel L-bracket clamps and M3 bolts (gearboxes facing outward, silver motor cans pointed inward
+              along the chassis). Then press-fit each 65 mm yellow BO wheel onto its white motor shaft.</p>
           </div>
         </li>
         <li>
           <div class="step-num"></div>
           <div class="step-content">
             <h3>Mount Arduino UNO (Front-Center) &amp; L298N Driver (Mid-Rear)</h3>
-            <p>Secure the Arduino UNO right behind the front ultrasonic mount with its USB-B/DC ports facing right and digital headers facing backward toward the L298N. Place the L298N mid-rear with its black heatsink toward the battery holder and its screw terminals/IN pins facing forward toward the Arduino.</p>
+            <p>Secure the Arduino UNO right behind the front ultrasonic mount with its USB-B/DC ports facing right and
+              digital headers facing backward toward the L298N. Place the L298N mid-rear with its black heatsink toward
+              the battery holder and its screw terminals/IN pins facing forward toward the Arduino.</p>
           </div>
         </li>
         <li>
           <div class="step-num"></div>
           <div class="step-content">
             <h3>Install the 3D-Printed Ultrasonic Mount &amp; 3&times; HC-SR04 Sensors</h3>
-            <p>Attach the custom 3D-printed 3-way angled ultrasonic holder to the front edge of the MDF chassis and insert the three HC-SR04 ultrasonic sensors (Left, Center, Right), ensuring they face horizontally outward.</p>
+            <p>Attach the custom 3D-printed 3-way angled ultrasonic holder to the front edge of the MDF chassis and
+              insert the three HC-SR04 ultrasonic sensors (Left, Center, Right), ensuring they face horizontally
+              outward.</p>
           </div>
         </li>
         <li>
           <div class="step-num"></div>
           <div class="step-content">
             <h3>Connect Sensor Wires</h3>
-            <p>Connect sensor VCC to Arduino 5V, GND to GND, Left TRIG/ECHO to D2/D3, Center TRIG/ECHO to D4/D5, and Right TRIG/ECHO to D6/D7 using DuPont jumper wires.</p>
+            <p>Connect sensor VCC to Arduino 5V, GND to GND, Left TRIG/ECHO to D2/D3, Center TRIG/ECHO to D4/D5, and
+              Right TRIG/ECHO to D6/D7 using DuPont jumper wires.</p>
           </div>
         </li>
         <li>
           <div class="step-num"></div>
           <div class="step-content">
             <h3>Connect BO Motor Wires to L298N</h3>
-            <p>Wire the two left BO motors in parallel to OUT1 &amp; OUT2 terminals. Wire the two right BO motors in parallel to OUT3 &amp; OUT4. Connect L298N logic inputs IN1&rarr;D9, IN2&rarr;D8, IN3&rarr;D11, and IN4&rarr;D12 on the Arduino.</p>
+            <p>Wire the two left BO motors in parallel to OUT1 &amp; OUT2 terminals. Wire the two right BO motors in
+              parallel to OUT3 &amp; OUT4. Connect L298N logic inputs IN1&rarr;D9, IN2&rarr;D8, IN3&rarr;D11, and
+              IN4&rarr;D12 on the Arduino.</p>
           </div>
         </li>
         <li>
           <div class="step-num"></div>
           <div class="step-content">
             <h3>Mount Switched 18650 Battery Holder &amp; Connect 7.4V Power</h3>
-            <p>Keep the holder&rsquo;s ON/OFF slide switch in the <strong>OFF</strong> position while wiring. Mount the 18650 &times; 2 battery holder across the rear edge of the MDF deck using heavy-duty double-sided tape, connect Red (+) to L298N 12V, Black (&minus;) to L298N GND, link L298N GND to Arduino GND, and snap in 2&times; DMEGC 18650 cells. <strong>Verify polarity before closing the cover!</strong></p>
+            <p>Keep the holder&rsquo;s ON/OFF slide switch in the <strong>OFF</strong> position while wiring. Mount the
+              18650 &times; 2 battery holder across the rear edge of the MDF deck using heavy-duty double-sided tape,
+              connect Red (+) to L298N 12V, Black (&minus;) to L298N GND, link L298N GND to Arduino GND, and snap in
+              2&times; DMEGC 18650 cells. <strong>Verify polarity before closing the cover!</strong></p>
           </div>
         </li>
         <li>
           <div class="step-num"></div>
           <div class="step-content">
             <h3>Upload the Arduino Program</h3>
-            <p>Connect the Arduino to your computer via USB, open <code>autoracerl298n.ino</code> in the Arduino IDE, select <strong>Arduino UNO</strong> board and COM port, and click <strong>Upload</strong>.</p>
+            <p>Connect the Arduino to your computer via USB, open <code>autoracerl298n.ino</code> in the Arduino IDE,
+              select <strong>Arduino UNO</strong> board and COM port, and click <strong>Upload</strong>.</p>
           </div>
         </li>
         <li>
           <div class="step-num"></div>
           <div class="step-content">
             <h3>Test the Robot</h3>
-            <p>Place the robot on a clear floor, slide the 18650 battery holder switch to <strong>ON</strong>, and observe it cruising forward smoothly at PWM 255 and steering away from obstacles when detected!</p>
+            <p>Place the robot on a clear floor, slide the 18650 battery holder switch to <strong>ON</strong>, and
+              observe it cruising forward smoothly at PWM 255 and steering away from obstacles when detected!</p>
           </div>
         </li>
       </ol>
@@ -3617,59 +3729,73 @@ float getDistance(int trigPin, int echoPin) {
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">Common ground connected between L298N GND and Arduino GND</span>
+              onclick="toggleCheck(this.previousElementSibling)">Common ground connected between L298N GND and Arduino
+              GND</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">2&times; 18650 battery holder polarity verified (+ Red, &minus; Black) with switch OFF while wiring</span>
+              onclick="toggleCheck(this.previousElementSibling)">2&times; 18650 battery holder polarity verified (+ Red,
+              &minus; Black) with switch OFF while wiring</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">Both left BO motors rotate forward when commanded</span>
+              onclick="toggleCheck(this.previousElementSibling)">Both left BO motors rotate forward when
+              commanded</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">Both right BO motors rotate forward when commanded</span>
+              onclick="toggleCheck(this.previousElementSibling)">Both right BO motors rotate forward when
+              commanded</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">All 4 BO gear motors securely fastened underneath the MDF chassis via steel L-clamps</span>
+              onclick="toggleCheck(this.previousElementSibling)">All 4 BO gear motors securely fastened underneath the
+              MDF chassis via steel L-clamps</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">All 4 yellow BO wheels firmly fitted on shafts and spinning freely without rubbing</span>
+              onclick="toggleCheck(this.previousElementSibling)">All 4 yellow BO wheels firmly fitted on shafts and
+              spinning freely without rubbing</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">3D-printed ultrasonic mount securely bolted to the MDF front with all 3 sensors level</span>
+              onclick="toggleCheck(this.previousElementSibling)">3D-printed ultrasonic mount securely bolted to the MDF
+              front with all 3 sensors level</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">Left ultrasonic sensor reports accurate distance on Serial Monitor (D2/D3)</span>
+              onclick="toggleCheck(this.previousElementSibling)">Left ultrasonic sensor reports accurate distance on
+              Serial Monitor (D2/D3)</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">Center ultrasonic sensor reports accurate distance on Serial Monitor (D4/D5)</span>
+              onclick="toggleCheck(this.previousElementSibling)">Center ultrasonic sensor reports accurate distance on
+              Serial Monitor (D4/D5)</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">Right ultrasonic sensor reports accurate distance on Serial Monitor (D6/D7)</span>
+              onclick="toggleCheck(this.previousElementSibling)">Right ultrasonic sensor reports accurate distance on
+              Serial Monitor (D6/D7)</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">Robot cruises forward smoothly at PWM 255 when path is clear</span>
+              onclick="toggleCheck(this.previousElementSibling)">Robot cruises forward smoothly at PWM 255 when path is
+              clear</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">Robot turns right when obstacle placed &lt; 17 cm near left sensor</span>
+              onclick="toggleCheck(this.previousElementSibling)">Robot turns right when obstacle placed &lt; 17 cm near
+              left sensor</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">Robot turns left when obstacle placed &lt; 17 cm near right sensor</span>
+              onclick="toggleCheck(this.previousElementSibling)">Robot turns left when obstacle placed &lt; 17 cm near
+              right sensor</span>
           </li>
           <li>
             <div class="check-box" onclick="toggleCheck(this)"></div><span class="checklist-label"
-              onclick="toggleCheck(this.previousElementSibling)">Robot compares clearance and steers towards open side when front obstacle is &lt; 15 cm</span>
+              onclick="toggleCheck(this.previousElementSibling)">Robot compares clearance and steers towards open side
+              when front obstacle is &lt; 15 cm</span>
           </li>
         </ul>
       </div>
@@ -3679,7 +3805,9 @@ float getDistance(int trigPin, int echoPin) {
     <section id="safety">
       <h2>Safety Notes</h2>
       <div class="safety-card">
-        <div class="safety-item"><span class="warn-icon">&#9888;&#65039;</span><span>Keep the 18650 battery holder ON/OFF slide switch in the <strong>OFF</strong> position while wiring, and check polarity (+ Red, &minus; Black) before powering on. Reversed polarity can permanently damage components.</span></div>
+        <div class="safety-item"><span class="warn-icon">&#9888;&#65039;</span><span>Keep the 18650 battery holder
+            ON/OFF slide switch in the <strong>OFF</strong> position while wiring, and check polarity (+ Red, &minus;
+            Black) before powering on. Reversed polarity can permanently damage components.</span></div>
         <div class="safety-item"><span class="warn-icon">&#9888;&#65039;</span><span>Do not short-circuit the battery
             terminals. Never let bare wires touch both terminals at the same time.</span></div>
         <div class="safety-item"><span class="warn-icon">&#9888;&#65039;</span><span>Do not connect the 7.4V
@@ -3851,36 +3979,36 @@ float getDistance(int trigPin, int echoPin) {
       var current = document.documentElement.getAttribute('data-theme') || 'light';
       updateThemeUI(current);
 
-    // Scroll-Spy and Back-to-Top Listener
-    window.addEventListener('scroll', function () {
-      var scrollPos = window.scrollY + 140;
-      var sections = document.querySelectorAll('section[id]');
-      var navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+      // Scroll-Spy and Back-to-Top Listener
+      window.addEventListener('scroll', function () {
+        var scrollPos = window.scrollY + 140;
+        var sections = document.querySelectorAll('section[id]');
+        var navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
 
-      sections.forEach(function (sec) {
-        var top = sec.offsetTop;
-        var height = sec.offsetHeight;
-        var id = sec.getAttribute('id');
-        if (scrollPos >= top && scrollPos < top + height) {
-          navLinks.forEach(function (link) {
-            if (link.getAttribute('href') === '#' + id) {
-              link.classList.add('active');
-            } else {
-              link.classList.remove('active');
-            }
-          });
+        sections.forEach(function (sec) {
+          var top = sec.offsetTop;
+          var height = sec.offsetHeight;
+          var id = sec.getAttribute('id');
+          if (scrollPos >= top && scrollPos < top + height) {
+            navLinks.forEach(function (link) {
+              if (link.getAttribute('href') === '#' + id) {
+                link.classList.add('active');
+              } else {
+                link.classList.remove('active');
+              }
+            });
+          }
+        });
+
+        var btt = document.getElementById('backToTopBtn');
+        if (btt) {
+          if (window.scrollY > 400) btt.classList.add('visible');
+          else btt.classList.remove('visible');
         }
       });
 
-      var btt = document.getElementById('backToTopBtn');
-      if (btt) {
-        if (window.scrollY > 400) btt.classList.add('visible');
-        else btt.classList.remove('visible');
-      }
-    });
-
-    // Load saved checklist state
-    loadChecklistState();
+      // Load saved checklist state
+      loadChecklistState();
 
 
       if (window.matchMedia) {
@@ -3905,11 +4033,11 @@ float getDistance(int trigPin, int echoPin) {
 
       function init() {
         img = document.getElementById('circuitImg');
-        vp  = document.getElementById('circuitViewport');
+        vp = document.getElementById('circuitViewport');
         if (!img || !vp) return;
 
         // Mouse pan
-        vp.addEventListener('mousedown', function(e) {
+        vp.addEventListener('mousedown', function (e) {
           if (e.target === img || e.target === vp) {
             isPanning = true;
             startX = e.clientX - translateX;
@@ -3917,56 +4045,56 @@ float getDistance(int trigPin, int echoPin) {
             vp.style.cursor = 'grabbing';
           }
         });
-        document.addEventListener('mousemove', function(e) {
+        document.addEventListener('mousemove', function (e) {
           if (!isPanning) return;
           translateX = e.clientX - startX;
           translateY = e.clientY - startY;
           applyTransform();
         });
-        document.addEventListener('mouseup', function() {
+        document.addEventListener('mouseup', function () {
           isPanning = false;
           if (vp) vp.style.cursor = vp.classList.contains('fullscreen') ? 'zoom-out' : 'grab';
         });
 
         // Touch pan
         var touchStartX = 0, touchStartY = 0;
-        vp.addEventListener('touchstart', function(e) {
+        vp.addEventListener('touchstart', function (e) {
           if (e.touches.length === 1) {
             touchStartX = e.touches[0].clientX - translateX;
             touchStartY = e.touches[0].clientY - translateY;
           }
-        }, {passive: true});
-        vp.addEventListener('touchmove', function(e) {
+        }, { passive: true });
+        vp.addEventListener('touchmove', function (e) {
           if (e.touches.length === 1) {
             translateX = e.touches[0].clientX - touchStartX;
             translateY = e.touches[0].clientY - touchStartY;
             applyTransform();
           }
-        }, {passive: true});
+        }, { passive: true });
 
         // Wheel zoom
-        vp.addEventListener('wheel', function(e) {
+        vp.addEventListener('wheel', function (e) {
           e.preventDefault();
           var delta = e.deltaY < 0 ? STEP : -STEP;
           setScale(scale + delta);
-        }, {passive: false});
+        }, { passive: false });
 
         // Double-click fullscreen
-        vp.addEventListener('dblclick', function(e) {
+        vp.addEventListener('dblclick', function (e) {
           if (!vp.classList.contains('fullscreen')) {
             circuitFullscreen();
           }
         });
 
         // Esc key
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') exitFullscreen();
         });
       }
 
       function applyTransform() {
         if (!img) return;
-        img.style.transform = 'scale(' + scale + ') translate(' + (translateX/scale) + 'px,' + (translateY/scale) + 'px)';
+        img.style.transform = 'scale(' + scale + ') translate(' + (translateX / scale) + 'px,' + (translateY / scale) + 'px)';
         var label = document.getElementById('circuitZoomLabel');
         if (label) label.textContent = Math.round(scale * 100) + '%';
       }
@@ -3985,13 +4113,13 @@ float getDistance(int trigPin, int echoPin) {
         circuitReset();
       }
 
-      window.circuitZoomIn   = function() { setScale(scale + STEP); };
-      window.circuitZoomOut  = function() { setScale(scale - STEP); };
-      window.circuitReset    = function() {
+      window.circuitZoomIn = function () { setScale(scale + STEP); };
+      window.circuitZoomOut = function () { setScale(scale - STEP); };
+      window.circuitReset = function () {
         scale = 1; translateX = 0; translateY = 0;
         applyTransform();
       };
-      window.circuitFullscreen = function() {
+      window.circuitFullscreen = function () {
         if (!vp) return;
         var isFs = vp.classList.toggle('fullscreen');
         document.body.style.overflow = isFs ? 'hidden' : '';
@@ -3999,7 +4127,7 @@ float getDistance(int trigPin, int echoPin) {
         if (btn) btn.innerHTML = isFs ? '&#x2715; <span>Exit</span>' : '&#9974;&#65039; <span>Full Screen</span>';
         if (!isFs) circuitReset();
       };
-      window.handleViewportClick = function(e) {
+      window.handleViewportClick = function (e) {
         if (vp && vp.classList.contains('fullscreen')) {
           if (e.target === vp) exitFullscreen();
         }
@@ -4011,7 +4139,7 @@ float getDistance(int trigPin, int echoPin) {
         init();
       }
     })();
-  
+
     /* 3D MODEL VIEWER CONTROLS & FULLSCREEN MANAGER */
     function toggle3DFullscreen(e, targetId) {
       if (e) {
@@ -4130,10 +4258,11 @@ float getDistance(int trigPin, int echoPin) {
         }
       });
     })();
-</script>
+  </script>
 
   <!-- Back to Top Floating Button -->
-  <button id="backToTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Back to top" title="Back to top">&#8593;</button>
+  <button id="backToTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Back to top"
+    title="Back to top">&#8593;</button>
 
   <!-- Three.js Offline Engine + ElevenLabs Narration & Studio SFX Manifests + Interactive 3D Video Guide -->
   <script src="3D_Models/three.min.js"></script>
@@ -4155,4 +4284,3 @@ float getDistance(int trigPin, int echoPin) {
 </body>
 
 </html>
-

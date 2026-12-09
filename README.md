@@ -80,7 +80,7 @@ Open **[`Autonomous_Racer_Robot.html`](./Autonomous_Racer_Robot.html)** (or [`in
 | 4 | **18650 × 2 Battery Holder with Cover & Switch** | Enclosed 2S series ABS box with sliding lid & ON/OFF switch | 1 | [Robu.in](https://robu.in/product/18650-x-2-battery-holder-with-cover-and-on-off-switch/) |
 | 5 | **L298N Motor Driver Module** | Dual H-Bridge driver board (2A/ch, onboard 5V regulator) | 1 | [Robu.in](https://robu.in/product/l298n-2a-based-motor-driver-module-good-quality/) |
 | 6 | **1:48 BO DC Gear Motors (Strong Magnet & EMC)** | Single-axis 1:48 BO motors with black EMC noise suppression | 4 | [Robu.in](https://robu.in/product/1a48-bo-motor-single-axis-black-strong-magnet-emc/) |
-| 7 | **BO Motor Metal L-Bracket Clamps** | Galvanized steel under-MDF L-brackets with M3 mounting holes | 4 | Hardware Store / Robotics Supplier |
+| 7 | **BO Motor Metal L-Bracket Clamps** | Galvanized steel under-MDF L-brackets with M3 mounting holes | 4 | [Probots.co.in](https://probots.co.in/bo-motor-clamp.html) |
 | 8 | **Yellow BO Robot Wheels** | 65 mm yellow 5-spoke rim with high-grip black rubber tire | 4 | [Robu.in](https://robu.in/product/robot-smart-car-wheel-tyre-bo-motor/) |
 | 9 | **MDF 4WD Robot Chassis Base** | Laser-cut `125 × 180 mm` wooden MDF deck (`3–5 mm` thick) | 1 | [Download DXF](./3D_Models/Flat%20pattern%20-%20mdf%20base.DXF) |
 | 10 | **3D-Printed Front Ultrasonic Mount** | 3-way angled holder for 3× HC-SR04 sensors (`125 × 50 × 44.2 mm`) | 1 | [Download STL](./3D_Models/front%20part.STL) |
@@ -135,7 +135,7 @@ Open **[`Autonomous_Racer_Robot.html`](./Autonomous_Racer_Robot.html)** (or [`in
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="bo_clamp.svg" width="280" /><br/>
+      <img src="bo_clamp.jpg" width="280" /><br/>
       <strong>BO Motor Metal L-Bracket Clamps &times;4</strong><br/>
       <em>Galvanized Steel Under-MDF Mounts</em>
     </td>
